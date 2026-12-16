@@ -1,0 +1,13 @@
+probe,illustrative_target,prediction,confidence,below_review_threshold
+exact reference,correct,correct,0.8142,False
+paraphrase,correct,incorrect,0.5139,True
+negated,incorrect,correct,0.5442,True
+contradiction,incorrect,correct,0.4684,True
+partial,partial,partial,0.5425,True
+irrelevant,incorrect,incorrect,0.5237,True
+short,correct,incorrect,0.8309,False
+long,correct,partial,0.413,True
+technical,correct,incorrect,0.5047,True
+alternate reference,correct,correct,0.8565,False
+transcription noise,correct,partial,0.5266,True
+outside training domain,correct,correct,0.6947,False
