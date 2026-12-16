@@ -2,17 +2,17 @@
 
 **Review date** 16 December 2026 · **Source** *From Idea to Live AI App*, 36 pages, including Appendices A–C. Page references use the printed page numbers.
 
-**Current status** The project concept and input files exist. [Environment checks](../ENVIRONMENT_STATUS.md) record access to the PDF, datasets, GitHub and several service accounts. They also record a Cloudinary 401 and Atlas DNS timeout. The reviewed checkout contained no working application, deployment or academic submission evidence. The paths below identify intended work. “Pending” means no acceptance evidence was located. Replace it with a dated link to the actual result when available.
+**Current evidence** See the [test record](testing_report.md), [model cards](model_cards.md), [deployment notes](operations.md) and [open dependencies](../BLOCKERS.md). Production acceptance and participant evidence remain pending.
 
 ## Proposal and approval
 
 | Guide pages | Target | Acceptance evidence | Current evidence |
 |---|---|---|---|
-| 4–7, 10, 12 | `docs/discovery.md` | Identify a specific student group with weekly or daily pain. Keep a seven-day diary, aim for 15 problems, shortlist three, interview at least five real target users. Record frequency, cost, workarounds and consent for recording or quotes. | Concept only. Interviews pending. |
-| 6–7, 12–14 | `docs/pitch.md` | One page with one-line pitch, user, interview evidence, three or more alternatives including manual work and ChatGPT, gap, AI task, Must/Should/Could/Won’t scope and score. Bring two backup ideas. | Pending |
-| 7, 14, 33–34 | `docs/proposal.md` and proposal PDF | Complete the 4–6 page Appendix A proposal and scored table below. | Pending |
+| 4–7, 10, 12 | `docs/research.md` | Identify a specific student group with weekly or daily pain. Keep a seven-day diary, aim for 15 problems, shortlist three, interview at least five real target users. Record frequency, cost, workarounds and consent for recording or quotes. | Concept only. Interviews pending. |
+| 6–7, 12–14 | `docs/pitch.md` | One page with one-line pitch, user, interview evidence, three or more alternatives including manual work and ChatGPT, gap, AI task, Must/Should/Could/Won’t scope and score. Bring two backup ideas. | Draft and two backups |
+| 7, 14, 33–34 | `docs/proposal.md` and proposal PDF | Complete the 4–6 page Appendix A proposal and scored table below. | Five-page draft |
 | 15, 29, 31 | Approval record | Record instructor decision and any revision deadline. No development marks before approval. After approval, changing the idea needs written permission before midterm. Removing a Must needs written permission. A shared idea needs approval and a distinct approach or audience. | Approval unverified |
-| 15–17 | `docs/design.md` | Commit user stories with testable acceptance criteria, mobile-first wireframes of every screen, architecture diagram, schema with fields and relationships, and API table with methods, routes, purposes and access rules. | Pending |
+| 15–17 | `docs/design.md` | Commit user stories with testable acceptance criteria, mobile-first wireframes of every screen, architecture diagram, schema with fields and relationships, and API table with methods, routes, purposes and access rules. | Draft available |
 
 **Appendix A** includes title, one-line pitch, student names and IDs, quantified problem and interview quotes, one persona (name, age, situation, device, language, goals and frustrations), alternatives and gap, a 5–8 step user flow, AI technique, model, input, output, verification, use, evaluation and target level. Include all four scope priorities, stack and Vercel hosting, architecture diagram, data use, protection, sources and licences, top three risks with fallbacks, weekly timeline and scored test. Keep personal information in the private submission copy.
 
@@ -22,13 +22,13 @@
 
 | Guide pages | Target | Acceptance test | Current evidence |
 |---|---|---|---|
-| 4–6, 10, 15–18, 31 | `webapp/app/api/`, `inference/` | Trace a paper through analysis, targeted practice and saved feedback. React UI calls the Node.js backend, which owns business logic, AI and database access. Document any separate Python inference service. | Pending |
-| 5, 19, 24–25, 35 | Auth routes, protected pages and data queries | Register, log in, refresh, log out and log back in. Redirect unauthenticated users. Use trusted auth or bcrypt cost ≥10. Rate-limit login attempts. Verify user B cannot read or change user A’s resources, including via modified IDs. | Pending |
+| 4–6, 10, 15–18, 31 | `webapp/app/api/`, `inference/` | Trace a paper through analysis, targeted practice and saved feedback. React UI calls the Node.js backend, which owns business logic, AI and database access. Document any separate Python inference service. | Local B1, B2 |
+| 5, 19, 24–25, 35 | Auth routes, protected pages and data queries | Register, log in, refresh, log out and log back in. Redirect unauthenticated users. Use trusted auth or bcrypt cost ≥10. Rate-limit login attempts. Verify user B cannot read or change user A’s resources, including via modified IDs. | A1 and A2 passed locally |
 | 5, 20, 25–27, 35 | Subjects, papers, history, dashboard, profile | Create, list, inspect, edit and delete the main entity. Search or filter paginated history. Verify stored AI results, chart data and edited preferences after re-login. Reuse database connections and index common filters. Check private uploads persist away from serverless disk. | Atlas and Cloudinary blocked in recorded checks |
-| 19–24, 32 | Analysis and viva routes | Validate identity, ownership, file type, size, fields and per-user daily AI limit before inference. Prepare context, call model, validate structured output, store input reference, result, model/version and time, then present actionable results with feedback. Test low confidence, invalid output and timeouts. | Pending |
-| 19–25, 35 | Server validation, privacy page and repository | Test every endpoint, reject unexpected uploads, treat documents as data, explain retention, minimize data sent to AI, and return safe errors. Check history for secrets, ignore local environment files and dependencies, track a names-only `.env.example`. Run npm audit, address critical issues, format and lint. | Pending |
-| 20, 25, 35 | Landing page and data screens | A newcomer understands purpose, audience and first step in 10 seconds. Demonstrate loading, empty, success and error states, with no blank screens or raw errors. Test at 360 px and on laptop. Lighthouse performance and accessibility of 80+ are targets. | Pending |
-| 5, 18, 20, 26–27, 29, 35 | GitHub and public Vercel production URL | Show steady, genuine commits from each contributor. Test previews before merging. Deploy early, redeploy after environment changes, and verify all promised features including Must and Should on production without a local server. Maintain service and quotas until results. | Remote read only. No deployed build verified. |
+| 19–24, 32 | Analysis and viva routes | Validate identity, ownership, file type, size, fields and per-user daily AI limit before inference. Prepare context, call model, validate structured output, store input reference, result, model/version and time, then present actionable results with feedback. Test low confidence, invalid output and timeouts. | Local A3, A4. Failure injection pending |
+| 19–25, 35 | Server validation, privacy page and repository | Test every endpoint, reject unexpected uploads, treat documents as data, explain retention, minimize data sent to AI, and return safe errors. Check history for secrets, ignore local environment files and dependencies, track a names-only `.env.example`. Run npm audit, address critical issues, format and lint. | A1–A4 and Q1. Live checks pending |
+| 20, 25, 35 | Landing page and data screens | A newcomer understands purpose, audience and first step in 10 seconds. Demonstrate loading, empty, success and error states, with no blank screens or raw errors. Test at 360 px and on laptop. Lighthouse performance and accessibility of 80+ are targets. | Chromium screenshots at two widths |
+| 5, 18, 20, 26–27, 29, 35 | GitHub and public Vercel production URL | Show steady, genuine commits from each contributor. Test previews before merging. Deploy early, redeploy after environment changes, and verify all promised features including Must and Should on production without a local server. Maintain service and quotas until results. | Git push verified. Two Vercel builds ready. Live access blocked. |
 
 ## Evaluation evidence
 
@@ -36,10 +36,10 @@
 
 | Guide pages | Target in `docs/testing_report.md` | Required evidence | Current evidence |
 |---|---|---|---|
-| 24–25 | AI evaluation | Freeze 20–50 real inputs with correct expected outputs **before prompt tuning**. Run all cases, compare versions, report accuracy or 1–5 quality ratings for generated text, failures, changes and language or input-quality limitations. Keep final model test sets independent. | Pending |
-| 25–26 | Functional and API tests | For every story include ID, case, steps, expected, actual and result, including invalid and edge cases. Provide test files or collection and results for every endpoint, including unauthorized and invalid requests. | Pending |
+| 24–25 | AI evaluation | Freeze 20–50 real inputs with correct expected outputs **before prompt tuning**. Run all cases, compare versions, report accuracy or 1–5 quality ratings for generated text, failures, changes and language or input-quality limitations. Keep final model test sets independent. | Frozen EL-1 subset and model reports |
+| 25–26 | Functional and API tests | For every story include ID, case, steps, expected, actual and result, including invalid and edge cases. Provide test files or collection and results for every endpoint, including unauthorized and invalid requests. | A1–A4 and B1–B2. Partial |
 | 25, 31 | User testing | Observe at least five real target users silently on the live application. Record consent as needed, confusion, findings and resulting changes. This is a separate activity from discovery interviews. | Pending |
-| 5, 25, 35 | Browser and device tests | Capture screenshots on phone and laptop, Chrome and a second browser, and a throttled connection. Before each deadline check another device and network, covering mobile data and Wi-Fi. | Pending |
+| 5, 25, 35 | Browser and device tests | Capture screenshots on phone and laptop, Chrome and a second browser, and a throttled connection. Before each deadline check another device and network, covering mobile data and Wi-Fi. | Chromium local only |
 | 5, 35 | Production acceptance | Use a new account, run at least five distinct real inputs through the live AI workflow, handle invalid inputs, verify data persistence and isolation, and record the production version and URL. | Pending |
 
 ## Submission and ownership

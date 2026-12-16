@@ -43,3 +43,7 @@ The initial HTTPS attempts received proxy 403 responses. After the six domain gr
 Check that the three Cloudinary vault entries belong to the same active product environment and have Admin API access. Atlas requires working SRV DNS and a supported TCP route to its nodes. The domain grant alone has not resolved the DNS failure.
 
 In this workspace, after activation, run `python /workspace/.examlens/verify.py` to repeat service checks.
+
+## 16 December follow-up · supersedes initial setup
+
+Git push succeeded and remote main was read back. The CPU exports passed digest verification. The HF private repository lists both reports and both sidecars. Weight upload is blocked. Kaggle authentication and quota passed. No matching dataset or notebook was listed after the upload timed out. Cloudinary identified an API secret mismatch and local Atlas SRV timed out. Vercel marked both deployments READY while cloud policy blocked the URLs. See [blockers](BLOCKERS.md) and [tests](docs/testing_report.md). A private AUTH_SECRET was generated. Test data and secrets are excluded from Git.

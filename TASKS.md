@@ -1,0 +1,12 @@
+# Acceptance checklist
+- [x] Verify archived checksums, ASAG consistency and V3 exclusions.
+- [x] Recover CPU models, metrics, plots and a private backup.
+- [x] Compare review policies on validation only.
+- [x] Stage a train/validation-only Kaggle bundle locally.
+- [x] Build and exercise the study workflow with real CPU inference locally.
+- [x] Deploy two Vercel builds and verify ready state via API.
+- [ ] Verify Hugging Face model weight transfer.
+- [ ] Submit one Kaggle run, recover checkpoint and compare validation performance.
+- [ ] Test Whisper, semantic matching and production OCR.
+- [ ] Verify Atlas and Cloudinary in production. Exercise all live features.
+- [ ] Complete research, instructor approval, device tests, evaluator handoff, recorded demo and student review.

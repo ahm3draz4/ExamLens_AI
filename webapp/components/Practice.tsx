@@ -48,7 +48,10 @@ export function Practice({
     };
   }, []);
   useEffect(() => {
-    if (question && voice && speak) read(question.text);
+    if (question && voice && speak && window.speechSynthesis) {
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(question.text));
+    }
   }, [question, voice, speak]);
   async function next() {
     setBusy("Choosing a question…");

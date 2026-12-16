@@ -20,3 +20,11 @@ Finished the missing workspace practice flow, microphone capture, transcript rev
 ## Production build checkpoint
 Vercel reports READY for the web deployment at https://examlens-ai.vercel.app and the inference deployment at https://examlens-ai-grader.vercel.app. Both aliases returned CONNECT 403 from the workspace proxy before reaching the sites, including outside the command sandbox. No live application pass. Vercel holds production secrets in sensitive environment settings. Cloudinary keys were withheld because the provider reported an API secret mismatch. MongoDB URI set on Vercel, authentication and connectivity there unverified.
 Browser test passed on Chromium at 1390 and 360 px, including a generated five-question PDF, written and typed viva attempts, saved preferences, history after login and local persistence. 12 Python tests passed. npm audit reported no known vulnerabilities. Fixed pre-hydration form submission and duplicate TypeScript property before the successful deployment. Never treat the local SQLite adapter as proof of Atlas access.
+
+## Quality checkpoint
+Final local production build, TypeScript and ESLint passed. Evidence and limitations are in docs/testing_report.md. Re-run the private HF hash checker before any retry. Use the validation-only Kaggle workflow. Check the draft grants and vault error in BLOCKERS.md before claiming production readiness.
+
+## Documentation checkpoint
+The five-page proposal, pitch, ten-page report and ten presentation slides are in docs. The report and slides are drafts. The corrected study copy in /workspace/artifacts/ExamLens_study_guide.pdf preserves the original in ExamLens_AI_inputs. Real user research, approval and a live recording are outstanding. See TASKS.md, BLOCKERS.md and docs/operations.md.
+
+Last Kaggle check after the validation-only upload timeout found zero matching datasets and zero matching kernels. No job identifier, GPU training result or transformer checkpoint exists. Next check the five pending domain grants against the active runtime. Re-read the Kaggle inventory and HF digests. If access is live, run the private pipeline exactly once and verify the two live URLs. Do not retrain CPU models or touch independent test sets.

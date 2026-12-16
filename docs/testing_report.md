@@ -1,0 +1,23 @@
+# Verification record · 16 December 2026
+
+## Test environment
+Python 3.12 with the exported CPU models, FastAPI at 127.0.0.1:7860, Next.js 16 on Node 24. Browser and API tests used an isolated development instance on port 3157 with the SQLite and file adapters enabled. Only synthetic user accounts and a generated PDF were used in this test. A successful local case does not establish production behavior.
+
+| ID / story | Procedure and expected result | Observed | Status |
+|---|---|---|---|
+| A1 / S1 | Register, reject duplicate, reject invalid credentials, enforce rate limit, revoke cookie on logout | HTTP 409, 401 and 429, protected requests denied after logout | Pass |
+| A2 / S2 | Create, edit, reopen and delete subject. Repeat as another account | Persisted edits, unauthorized references returned 404 | Pass |
+| A3 / S3–6 | Upload invalid/oversize inputs. Analyze repeated questions. Grade before and after reference entry | Rejected with 415/413 and 422, duplicates linked, graded after reference | Pass |
+| A4 / S8–9 | Select another question with exclusions, store a rating, then delete the paper | Distinct question, second account denied, original history cleared on deletion | Pass |
+| B1 / S1–6 | Chromium registration, subject creation, PDF extraction and review | Five questions, visible analysis, saved reference and written attempt | Pass |
+| B2 / S7–10 | Typed viva, end session, rename user and sign in again | Two saved attempts and updated name visible at 360 px | Pass |
+| P1 | Verify both checksums, reload predictors, test input schemas, PDF extraction, similarity, grade behavior, private API authorization and invalid audio | 12 Python tests passed including five CPU tests | Pass |
+| Q1 | Build production, check TypeScript, lint app and audit dependencies | Build and lint passed, npm audit reported zero known vulnerabilities | Pass |
+| R1 | Ask Kaggle to stage a minimized private bundle | Transfer blocked. No confirmed training receipt | Blocked |
+| R2 | Load both Vercel URLs and exercise production workflows | Deployments READY, Cloud proxy rejected CONNECT before HTTP reached either URL | Blocked |
+| R3 | Retry Cloudinary and Atlas | API secret mismatch and SRV DNS failure respectively | Blocked |
+
+Three Node test suites passed with no skips. [API cases](../webapp/tests/api.test.mjs), [model tests](../ml/tests/test_cpu_models.py), [service tests](../inference/test_api.py), [browser journey](../webapp/tests/browser.py) and [screenshots](screens/) are supplied. The browser run covered Chromium at 1390 × 925 and 360 × 800. A temporary form submission before hydration was caught using a disposable synthetic account. The form now uses POST and waits for client readiness. A duplicate field in the inference schema failed the first web deployment. Removing the duplicate restored type checking and the Vercel build.
+
+## Outstanding evidence
+Run successful Whisper transcription, MiniLM semantic matching, failure injection for timeouts and malformed responses, scanned-page OCR, large paginated histories, every live endpoint, another browser, a slow network, a second physical device, mobile data and Wi-Fi. Observe at least five actual target users on the live link. Do not claim user impact from automated tests. The [frozen case study](evaluation/results.md) uses a subset of existing held-out results. The latest review policy uses only the validation set.

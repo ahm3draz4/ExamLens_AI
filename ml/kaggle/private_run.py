@@ -105,12 +105,14 @@ def run(action):
         stage(owner)
         if action == "stage":
             return "Field reduction and staging checks passed"
+        require(not any(row.ref == f"{owner}/{NAME}" for row in api.dataset_list(mine=True,search=NAME)), "dataset already exists")
         result = api.dataset_create_new(str(DATA), public=False, quiet=True, convert_to_csv=False)
         require(not result.error, "Kaggle dataset creation rejected")
         return "Private dataset creation accepted"
     if action == "data":
         return "Private dataset v1 " + verify_dataset(api, owner)
     if action == "submit":
+        require(not (WORK/"submission.lock").exists(),"existing lock, inspect status before resubmitting")
         require(verify_dataset(api, owner) == "ready", "private dataset must be ready")
         existing = api.kernels_list(mine=True, search=JOB_TITLE)
         require(not any(k and k.ref == target for k in existing or []), "kernel already exists")
