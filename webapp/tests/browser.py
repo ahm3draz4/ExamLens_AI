@@ -1,0 +1,68 @@
+"""Run with Python Playwright on a local server using synthetic accounts only."""
+from playwright.sync_api import sync_playwright
+import os,secrets,pathlib,io,sys
+from reportlab.pdfgen.canvas import Canvas
+url='http://127.0.0.1:'+str(int(os.getenv('TEST_PORT','3157')))
+output=pathlib.Path('docs/screens')
+output.mkdir(exist_ok=True,parents=True)
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--disable-dev-shm-usage'])
+ page=browser.new_page(viewport={'width':1390,'height':925})
+ page.set_default_timeout(20000)
+ errors=[]
+ page.on("pageerror",lambda e:errors.append(type(e).__name__))
+ def go(path):
+  print(path,flush=True)
+  page.goto(url+path,wait_until='domcontentloaded',timeout=60000)
+ def visible(t):page.get_by_text(t,exact=True).first.wait_for()
+ def click(t):page.get_by_role('button',name=t,exact=True).first.click()
+ def snap(name):
+  page.evaluate("document.fonts.ready")
+  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+  page.screenshot(path=str(output/(name+'.png')),animations="disabled")
+ go('/')
+ snap('home')
+ page.set_viewport_size({'width':360,'height':800});snap('mobile')
+ page.set_viewport_size({'width':1390,'height':925})
+ go('/register')
+ page.fill('[name=name]','Study Demo')
+ email=secrets.token_hex(10)+'@example.test'
+ password=secrets.token_urlsafe(18)
+ page.fill('[name=email]',email)
+ page.fill('[name=password]',password)
+ click('Create account')
+ visible('Hello, Study')
+ go('/subjects')
+ page.fill('[name=name]','Computer science')
+ click('Add subject')
+ visible('Subject added.')
+ go('/papers')
+ page.fill('[name=title]','Revision worksheet')
+ buf=io.BytesIO();c=Canvas(buf)
+ for i,s in enumerate(['What does TCP provide to applications?', 'Describe how TCP uses flow control.', 'Define a context switch in an operating system.','What is the difference between a process and a thread?', 'What is a binary search tree?']):
+  c.drawString(40,745-24*i,str(i+1)+'. '+s)
+ c.save()
+ page.set_input_files('[type=file]',dict(name='paper.pdf',mimeType='application/pdf',buffer=buf.getvalue()))
+ click('Analyze paper')
+ page.get_by_text('5 questions found',exact=False).first.wait_for()
+ go('/analysis');visible('Revision priorities');snap('analysis')
+ go('/questions');click('Edit & add reference')
+ page.fill('[name=reference]','TCP provides a reliable ordered byte stream.')
+ click('Save changes');visible('Changes saved.')
+ for mode in ['written','viva']:
+  go('/'+mode)
+  click('Start '+('practice' if mode=='written' else 'viva'))
+  page.locator('textarea').fill('TCP provides a reliable ordered byte stream.')
+  click('Check answer')
+  visible('Reference answer')
+  click('Finish session')
+  visible('Session complete')
+ go('/settings');page.fill('[name=name]','Practice Demo');click('Save changes');visible('Preferences saved.')
+ click('Log out');page.wait_for_url(url+'/login')
+ page.fill('[name=email]',email);page.fill('[name=password]',password);click('Log in')
+ visible('Hello, Practice');snap('dashboard')
+ page.set_viewport_size({'width':360,'height':800});snap('dashboard-mobile')
+ go('/history');visible('2 answers');snap('history-mobile')
+ assert not errors,errors
+ print('PASS two sessions, PDF, subject, settings, login persistence and mobile layout')
+ browser.close()

@@ -1,0 +1,12 @@
+**
+!ml/
+!ml/requirements.txt
+!ml/scripts/
+!ml/scripts/examlens_models.py
+!ml/models/
+!ml/models/**/
+!ml/models/**/model.joblib
+!ml/models/**/model.sha256
+!inference/
+!inference/*.py
+!inference/requirements.txt

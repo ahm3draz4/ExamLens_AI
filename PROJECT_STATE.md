@@ -4,3 +4,15 @@
 - The remote main branch matched local commit 246ca90 after 64e62b8. The saved V3 report records 18,988 Parquet rows compared, 20,767 V3 rows and 735 exclusions. Originals remain outside Git.
 - Recovered both CPU pipelines under ml/models. Each SHA-256 matched its sidecar and the digest in ml/results/*/metrics.json. Validation macro F1 was 92.32% for topics and 50.35% for grading. Previously recorded independent results were 89.15% and 45.97%. Confusion matrices and selection tables are saved. No retraining or new test-set evaluation at recovery.
 - Kaggle account search found no matching dataset or notebook. Free GPU time available at check was 30 hours. Private staging and HF transfer being checked. Resume with the most recent checkpoint below, never blindly resubmit.
+
+## Artifact checkpoint
+CPU reports, charts and reproducibility code pushed in Git. Both weight files are private in this workspace. Hugging Face repo examlens-ai-cpu-v3 exists privately but signed LFS PUT hit proxy 403. Kaggle v3 staging timed out, no submission receipt. The network draft requires activation. Recheck remote status before any upload. Cloudinary returned 401, Atlas SRV lookup failed. Next, finish missing practice component and styles, validate grading and exercise real integrations.
+
+## Application build
+Finished the missing workspace practice flow, microphone capture, transcript review, adaptive progression, session summary and responsive style sheet. Next.js 16.5.2 production build and TypeScript passed. Database and file adapters use local-only storage during development. Production must never select these adapters. Cloudinary specifically reports API secret mismatch. Next run end-to-end and validation checks.
+
+## Validation and service checkpoint
+- The private HF repo lists all nine CPU metadata files, including both metrics and SHA-256 sidecars. The LFS weight objects still need transfer. Verified the private CPU backup at /workspace/artifacts/ExamLens_CPU_v3.tar.gz against disk.
+- Staged a train/validation-only bundle and re-pinned the Kaggle notebook. No holdouts in scratch/kaggle-validation. Verified DistilBERT revision. No run or transformer scores yet.
+- Selected validation decision weights [1, 1, 0.9] on 1,614 answers. Macro F1 50.35% to 50.47%, accuracy 51.36% to 50.99%. Added transparent reference checks and explicit review. Independent results remain those of the frozen CPU models.
+- Three API suites passed on localhost with real model inference and development storage. Vercel team plan checked as Hobby. No paid hardware. Next verify browser and cloud deployments.

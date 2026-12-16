@@ -1,0 +1,79 @@
+import { z } from "zod";
+
+export class Fault extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export function fail(status: number, message: string): never {
+  throw new Fault(status, message);
+}
+export const local =
+  process.env.NODE_ENV !== "production" && process.env.EXAMLENS_LOCAL === "1";
+export function requireSetting(key: string) {
+  const value = process.env[key];
+  if (!value) fail(503, "This service has not been configured.");
+  return value;
+}
+export const title = z.string().trim().min(1).max(120);
+export const content = z.string().trim().min(1).max(4000);
+export const confidence = z.number().min(0).max(1).nullable();
+export type Subject = { id: string; name: string; syllabus?: string[] };
+export type Paper = {
+  id: string;
+  subjectId: string;
+  title: string;
+  createdAt: string;
+  file: boolean;
+  incompletePages: number[];
+};
+export type Question = {
+  id: string;
+  subjectId: string;
+  paperId: string;
+  page: number | null;
+  text: string;
+  topic: string;
+  reference: string;
+  confidence: number | null;
+  similarIds: string[];
+  modelVersion: string;
+  source?: string;
+};
+export type Attempt = {
+  id: string;
+  questionId: string;
+  topic: string;
+  answer: string;
+  label: "correct" | "partial" | "incorrect";
+  modelVersion: string;
+  review: boolean;
+  confidence: number | null;
+  mode: "written" | "viva";
+  feedback: string;
+  createdAt: string;
+  rating?: { helpful: boolean; comment?: string };
+  question: string;
+  reference: string;
+};
+export type Account = {
+  _id: string;
+  revision: number;
+  name: string;
+  email: string;
+  passwordHash: string;
+  speak: boolean;
+  session: string;
+  expires: number;
+  subjects: Subject[];
+  papers: Paper[];
+  questions: Question[];
+  attempts: Attempt[];
+};
+export function byId<T extends { id: string }>(rows: T[], id: string): T {
+  return rows.find((r) => r.id === id) ?? fail(404, "Record not found.");
+}
