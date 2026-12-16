@@ -128,7 +128,6 @@ export function similar(texts: string[]) {
           z.object({ i: index, j: index, score: z.number().min(-1).max(1) }),
         )
         .max(10000),
-      model_version: title,
     }),
   );
 }

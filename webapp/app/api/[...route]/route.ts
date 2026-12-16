@@ -73,7 +73,10 @@ async function dispatch(req: NextRequest, context: Context) {
         papers: user.papers,
         questions,
         attempts: user.attempts,
-        topics: rankTopics(user, req.nextUrl.searchParams.get("subjectId") || undefined),
+        topics: rankTopics(
+          user,
+          req.nextUrl.searchParams.get("subjectId") || undefined,
+        ),
       });
     case "GET subjects":
       return json({ subjects: user.subjects });

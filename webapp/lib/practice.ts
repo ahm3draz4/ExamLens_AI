@@ -130,7 +130,7 @@ export async function analyze(user: Account, questions: Question[]) {
     try {
       const { pairs, model_version } = await similar(batch.map((q) => q.text));
       for (const { i, j } of pairs) link(batch[i], batch[j]);
-      if(model_version.startsWith("char-"))return "lexical";
+      if (model_version.startsWith("char-")) return "lexical";
     } catch (err) {
       if (err instanceof Fault && err.status === 503) return "exact";
       throw err;

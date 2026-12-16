@@ -35,7 +35,7 @@ with sync_playwright() as pw:
  go('/subjects')
  page.fill('[name=name]','Computer science')
  click('Add subject')
- visible('Subject added.')
+ page.get_by_text('Subject added.',exact=False).first.wait_for()
  go('/papers')
  page.fill('[name=title]','Revision worksheet')
  buf=io.BytesIO();c=Canvas(buf)
