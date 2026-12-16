@@ -1,0 +1,20 @@
+{
+  "cross_split_group_ids": 0,
+  "gate_quarantined_source_rows": [
+    42,
+    321,
+    665,
+    839,
+    1135,
+    1354,
+    1740,
+    2115,
+    2134,
+    2141,
+    2154,
+    2211,
+    2232
+  ],
+  "grading_shared_reference_quarantined_train_rows": 115,
+  "semantic_independence_certified": false
+}

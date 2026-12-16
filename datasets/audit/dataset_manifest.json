@@ -1,0 +1,52 @@
+{
+  "classification/test": {
+    "sha256": "0f8c8557efc98b2a0be985c6c51514d0d9400841c3ce78431421818dc6b06f80",
+    "v2_sha256": "0f8c8557efc98b2a0be985c6c51514d0d9400841c3ce78431421818dc6b06f80",
+    "rows": 329
+  },
+  "classification/train": {
+    "sha256": "1f8660386559cd67e2643906c629f974555c65b468bfe01cc7ad23b293738202",
+    "v2_sha256": "0e18f5d50ad9fa1bc0a303b25c11d17a722ac4ae8d62ed49da7dc159949a944e",
+    "rows": 1630
+  },
+  "classification/validation": {
+    "sha256": "e74fd3db710e05af35a68f962d16226949168e5737faaf58358e3ba3fa87478a",
+    "v2_sha256": "2b904f1b093fec674f3d69482fbaf5b6cf1115db30f7f314711dba2f81496e79",
+    "rows": 327
+  },
+  "fine_topics/test": {
+    "sha256": "cfd85b706c659c253b07b677d10fbef0b8d5f461ae5726fba548c2a2e2783d99",
+    "v2_sha256": "cfd85b706c659c253b07b677d10fbef0b8d5f461ae5726fba548c2a2e2783d99",
+    "rows": 443
+  },
+  "fine_topics/train": {
+    "sha256": "c72f275505d139575ad09fc74f22dac87f29bc06f592cc2968b6b1509316f5b2",
+    "v2_sha256": "c72f275505d139575ad09fc74f22dac87f29bc06f592cc2968b6b1509316f5b2",
+    "rows": 2213
+  },
+  "fine_topics/validation": {
+    "sha256": "1e69a9f28077816b5e75032e98631575bd261c0195c7b17b4258990b268cbfc5",
+    "v2_sha256": "1e69a9f28077816b5e75032e98631575bd261c0195c7b17b4258990b268cbfc5",
+    "rows": 442
+  },
+  "grading/test": {
+    "sha256": "3ebbae16db3ec7cd0afd48c2eb8481c19430d45a217d8fcab2fcf06d4bd2dc43",
+    "v2_sha256": "3ebbae16db3ec7cd0afd48c2eb8481c19430d45a217d8fcab2fcf06d4bd2dc43",
+    "rows": 1882
+  },
+  "grading/test_unseen_domains": {
+    "sha256": "80d9d6c20332ea27c0c9fd77393ff82927d26d3530ee1c3f0ca991b2636e48e6",
+    "v2_sha256": "80d9d6c20332ea27c0c9fd77393ff82927d26d3530ee1c3f0ca991b2636e48e6",
+    "rows": 4228
+  },
+  "grading/train": {
+    "sha256": "5442a3f892a5ad41c740c55a94774f0868349c32d9c4f2295187d2678ec7339e",
+    "v2_sha256": "7cc892412b7256527ecc8a1f38249de8436551b1c927500edaa671a4615044a7",
+    "rows": 7659
+  },
+  "grading/validation": {
+    "sha256": "694cd3d38c2ef064589a6b4515051661a7c38149e24e41514ed3a21d988feca5",
+    "v2_sha256": "694cd3d38c2ef064589a6b4515051661a7c38149e24e41514ed3a21d988feca5",
+    "rows": 1614
+  }
+}

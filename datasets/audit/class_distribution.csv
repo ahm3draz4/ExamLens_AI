@@ -1,0 +1,118 @@
+corpus,split,label,count
+classification,test,Computer Networks,42
+classification,test,Computer Organization and Architecture,37
+classification,test,Digital Logic,41
+classification,test,General Aptitude,41
+classification,test,Mathematics,43
+classification,test,Operating System,41
+classification,test,Programming and Data Structure,42
+classification,test,Theory of Computation,42
+classification,train,Computer Networks,208
+classification,train,Computer Organization and Architecture,179
+classification,train,Digital Logic,210
+classification,train,General Aptitude,208
+classification,train,Mathematics,211
+classification,train,Operating System,200
+classification,train,Programming and Data Structure,208
+classification,train,Theory of Computation,206
+classification,validation,Computer Networks,41
+classification,validation,Computer Organization and Architecture,37
+classification,validation,Digital Logic,41
+classification,validation,General Aptitude,42
+classification,validation,Mathematics,43
+classification,validation,Operating System,41
+classification,validation,Programming and Data Structure,41
+classification,validation,Theory of Computation,41
+fine_topics,test,Data Structures / Binary Search Tree,35
+fine_topics,test,Data Structures / Doubly Linked List,15
+fine_topics,test,Data Structures / Graph,20
+fine_topics,test,Data Structures / Hashing,24
+fine_topics,test,Data Structures / Lists,3
+fine_topics,test,Data Structures / Nodes,2
+fine_topics,test,Data Structures / Pointers,2
+fine_topics,test,Data Structures / Python Review,41
+fine_topics,test,Data Structures / Queues,4
+fine_topics,test,Data Structures / Recursion,23
+fine_topics,test,Data Structures / Singly Linked List,4
+fine_topics,test,Data Structures / Stacks,28
+fine_topics,test,Introduction to Computers and Research / Data,74
+fine_topics,test,Introduction to Computers and Research / Documentation,19
+fine_topics,test,Introduction to Computers and Research / Excel,10
+fine_topics,test,Introduction to Computers and Research / Flow Chart,5
+fine_topics,test,Introduction to Computers and Research / G-Slides,2
+fine_topics,test,Introduction to Computers and Research / Graphs,24
+fine_topics,test,Introduction to Computers and Research / Presentation,19
+fine_topics,test,Introduction to Computers and Research / Print,5
+fine_topics,test,Introduction to Computers and Research / Python Coding,26
+fine_topics,test,Introduction to Computers and Research / Questionnaire,12
+fine_topics,test,Introduction to Computers and Research / Referencing,6
+fine_topics,test,Introduction to Computers and Research / Research Paper,23
+fine_topics,test,Introduction to Computers and Research / Research Question,8
+fine_topics,test,Introduction to Computers and Research / Trace Table,3
+fine_topics,test,Introduction to Computers and Research / Variables,6
+fine_topics,train,Data Structures / Binary Search Tree,178
+fine_topics,train,Data Structures / Doubly Linked List,75
+fine_topics,train,Data Structures / Graph,100
+fine_topics,train,Data Structures / Hashing,115
+fine_topics,train,Data Structures / Lists,15
+fine_topics,train,Data Structures / Nodes,10
+fine_topics,train,Data Structures / Pointers,11
+fine_topics,train,Data Structures / Python Review,209
+fine_topics,train,Data Structures / Queues,16
+fine_topics,train,Data Structures / Recursion,116
+fine_topics,train,Data Structures / Singly Linked List,23
+fine_topics,train,Data Structures / Stacks,140
+fine_topics,train,Introduction to Computers and Research / Data,373
+fine_topics,train,Introduction to Computers and Research / Documentation,95
+fine_topics,train,Introduction to Computers and Research / Excel,52
+fine_topics,train,Introduction to Computers and Research / Flow Chart,24
+fine_topics,train,Introduction to Computers and Research / G-Slides,5
+fine_topics,train,Introduction to Computers and Research / Graphs,121
+fine_topics,train,Introduction to Computers and Research / Presentation,93
+fine_topics,train,Introduction to Computers and Research / Print,29
+fine_topics,train,Introduction to Computers and Research / Python Coding,128
+fine_topics,train,Introduction to Computers and Research / Questionnaire,56
+fine_topics,train,Introduction to Computers and Research / Referencing,30
+fine_topics,train,Introduction to Computers and Research / Research Paper,112
+fine_topics,train,Introduction to Computers and Research / Research Question,41
+fine_topics,train,Introduction to Computers and Research / Trace Table,18
+fine_topics,train,Introduction to Computers and Research / Variables,28
+fine_topics,validation,Data Structures / Binary Search Tree,36
+fine_topics,validation,Data Structures / Doubly Linked List,15
+fine_topics,validation,Data Structures / Graph,19
+fine_topics,validation,Data Structures / Hashing,24
+fine_topics,validation,Data Structures / Lists,3
+fine_topics,validation,Data Structures / Nodes,2
+fine_topics,validation,Data Structures / Pointers,2
+fine_topics,validation,Data Structures / Python Review,42
+fine_topics,validation,Data Structures / Queues,4
+fine_topics,validation,Data Structures / Recursion,24
+fine_topics,validation,Data Structures / Singly Linked List,5
+fine_topics,validation,Data Structures / Stacks,28
+fine_topics,validation,Introduction to Computers and Research / Data,75
+fine_topics,validation,Introduction to Computers and Research / Documentation,19
+fine_topics,validation,Introduction to Computers and Research / Excel,10
+fine_topics,validation,Introduction to Computers and Research / Flow Chart,5
+fine_topics,validation,Introduction to Computers and Research / G-Slides,1
+fine_topics,validation,Introduction to Computers and Research / Graphs,24
+fine_topics,validation,Introduction to Computers and Research / Presentation,18
+fine_topics,validation,Introduction to Computers and Research / Print,5
+fine_topics,validation,Introduction to Computers and Research / Python Coding,25
+fine_topics,validation,Introduction to Computers and Research / Questionnaire,11
+fine_topics,validation,Introduction to Computers and Research / Referencing,6
+fine_topics,validation,Introduction to Computers and Research / Research Paper,22
+fine_topics,validation,Introduction to Computers and Research / Research Question,9
+fine_topics,validation,Introduction to Computers and Research / Trace Table,3
+fine_topics,validation,Introduction to Computers and Research / Variables,5
+grading,test,correct,757
+grading,test,incorrect,585
+grading,test,partial,540
+grading,test_unseen_domains,correct,1705
+grading,test_unseen_domains,incorrect,1630
+grading,test_unseen_domains,partial,893
+grading,train,correct,3271
+grading,train,incorrect,2161
+grading,train,partial,2227
+grading,validation,correct,641
+grading,validation,incorrect,447
+grading,validation,partial,526

@@ -1,0 +1,736 @@
+task,split,source_row_in_split,reason
+classification,train,222,cross-split question or template candidate
+classification,train,458,cross-split question or template candidate
+classification,train,579,cross-split question or template candidate
+classification,train,791,cross-split question or template candidate
+classification,train,934,cross-split question or template candidate
+classification,train,1203,cross-split question or template candidate
+classification,train,1439,cross-split question or template candidate
+classification,train,1451,cross-split question or template candidate
+classification,train,1457,cross-split question or template candidate
+classification,train,1465,cross-split question or template candidate
+classification,train,1510,cross-split question or template candidate
+classification,validation,7,cross-split question or template candidate
+classification,validation,305,cross-split question or template candidate
+grading,external_test,1,DigiKlausur response reuse scope unresolved
+grading,external_test,2,DigiKlausur response reuse scope unresolved
+grading,external_test,3,DigiKlausur response reuse scope unresolved
+grading,external_test,4,DigiKlausur response reuse scope unresolved
+grading,external_test,5,DigiKlausur response reuse scope unresolved
+grading,external_test,6,DigiKlausur response reuse scope unresolved
+grading,external_test,7,DigiKlausur response reuse scope unresolved
+grading,external_test,8,DigiKlausur response reuse scope unresolved
+grading,external_test,9,DigiKlausur response reuse scope unresolved
+grading,external_test,10,DigiKlausur response reuse scope unresolved
+grading,external_test,11,DigiKlausur response reuse scope unresolved
+grading,external_test,12,DigiKlausur response reuse scope unresolved
+grading,external_test,13,DigiKlausur response reuse scope unresolved
+grading,external_test,14,DigiKlausur response reuse scope unresolved
+grading,external_test,15,DigiKlausur response reuse scope unresolved
+grading,external_test,16,DigiKlausur response reuse scope unresolved
+grading,external_test,17,DigiKlausur response reuse scope unresolved
+grading,external_test,18,DigiKlausur response reuse scope unresolved
+grading,external_test,19,DigiKlausur response reuse scope unresolved
+grading,external_test,20,DigiKlausur response reuse scope unresolved
+grading,external_test,21,DigiKlausur response reuse scope unresolved
+grading,external_test,22,DigiKlausur response reuse scope unresolved
+grading,external_test,23,DigiKlausur response reuse scope unresolved
+grading,external_test,24,DigiKlausur response reuse scope unresolved
+grading,external_test,25,DigiKlausur response reuse scope unresolved
+grading,external_test,26,DigiKlausur response reuse scope unresolved
+grading,external_test,27,DigiKlausur response reuse scope unresolved
+grading,external_test,28,DigiKlausur response reuse scope unresolved
+grading,external_test,29,DigiKlausur response reuse scope unresolved
+grading,external_test,30,DigiKlausur response reuse scope unresolved
+grading,external_test,31,DigiKlausur response reuse scope unresolved
+grading,external_test,32,DigiKlausur response reuse scope unresolved
+grading,external_test,33,DigiKlausur response reuse scope unresolved
+grading,external_test,34,DigiKlausur response reuse scope unresolved
+grading,external_test,35,DigiKlausur response reuse scope unresolved
+grading,external_test,36,DigiKlausur response reuse scope unresolved
+grading,external_test,37,DigiKlausur response reuse scope unresolved
+grading,external_test,38,DigiKlausur response reuse scope unresolved
+grading,external_test,39,DigiKlausur response reuse scope unresolved
+grading,external_test,40,DigiKlausur response reuse scope unresolved
+grading,external_test,41,DigiKlausur response reuse scope unresolved
+grading,external_test,42,DigiKlausur response reuse scope unresolved
+grading,external_test,43,DigiKlausur response reuse scope unresolved
+grading,external_test,44,DigiKlausur response reuse scope unresolved
+grading,external_test,45,DigiKlausur response reuse scope unresolved
+grading,external_test,46,DigiKlausur response reuse scope unresolved
+grading,external_test,47,DigiKlausur response reuse scope unresolved
+grading,external_test,48,DigiKlausur response reuse scope unresolved
+grading,external_test,49,DigiKlausur response reuse scope unresolved
+grading,external_test,50,DigiKlausur response reuse scope unresolved
+grading,external_test,51,DigiKlausur response reuse scope unresolved
+grading,external_test,52,DigiKlausur response reuse scope unresolved
+grading,external_test,53,DigiKlausur response reuse scope unresolved
+grading,external_test,54,DigiKlausur response reuse scope unresolved
+grading,external_test,55,DigiKlausur response reuse scope unresolved
+grading,external_test,56,DigiKlausur response reuse scope unresolved
+grading,external_test,57,DigiKlausur response reuse scope unresolved
+grading,external_test,58,DigiKlausur response reuse scope unresolved
+grading,external_test,59,DigiKlausur response reuse scope unresolved
+grading,external_test,60,DigiKlausur response reuse scope unresolved
+grading,external_test,61,DigiKlausur response reuse scope unresolved
+grading,external_test,62,DigiKlausur response reuse scope unresolved
+grading,external_test,63,DigiKlausur response reuse scope unresolved
+grading,external_test,64,DigiKlausur response reuse scope unresolved
+grading,external_test,65,DigiKlausur response reuse scope unresolved
+grading,external_test,66,DigiKlausur response reuse scope unresolved
+grading,external_test,67,DigiKlausur response reuse scope unresolved
+grading,external_test,68,DigiKlausur response reuse scope unresolved
+grading,external_test,69,DigiKlausur response reuse scope unresolved
+grading,external_test,70,DigiKlausur response reuse scope unresolved
+grading,external_test,71,DigiKlausur response reuse scope unresolved
+grading,external_test,72,DigiKlausur response reuse scope unresolved
+grading,external_test,73,DigiKlausur response reuse scope unresolved
+grading,external_test,74,DigiKlausur response reuse scope unresolved
+grading,external_test,75,DigiKlausur response reuse scope unresolved
+grading,external_test,76,DigiKlausur response reuse scope unresolved
+grading,external_test,77,DigiKlausur response reuse scope unresolved
+grading,external_test,78,DigiKlausur response reuse scope unresolved
+grading,external_test,79,DigiKlausur response reuse scope unresolved
+grading,external_test,80,DigiKlausur response reuse scope unresolved
+grading,external_test,81,DigiKlausur response reuse scope unresolved
+grading,external_test,82,DigiKlausur response reuse scope unresolved
+grading,external_test,83,DigiKlausur response reuse scope unresolved
+grading,external_test,84,DigiKlausur response reuse scope unresolved
+grading,external_test,85,DigiKlausur response reuse scope unresolved
+grading,external_test,86,DigiKlausur response reuse scope unresolved
+grading,external_test,87,DigiKlausur response reuse scope unresolved
+grading,external_test,88,DigiKlausur response reuse scope unresolved
+grading,external_test,89,DigiKlausur response reuse scope unresolved
+grading,external_test,90,DigiKlausur response reuse scope unresolved
+grading,external_test,91,DigiKlausur response reuse scope unresolved
+grading,external_test,92,DigiKlausur response reuse scope unresolved
+grading,external_test,93,DigiKlausur response reuse scope unresolved
+grading,external_test,94,DigiKlausur response reuse scope unresolved
+grading,external_test,95,DigiKlausur response reuse scope unresolved
+grading,external_test,96,DigiKlausur response reuse scope unresolved
+grading,external_test,97,DigiKlausur response reuse scope unresolved
+grading,external_test,98,DigiKlausur response reuse scope unresolved
+grading,external_test,99,DigiKlausur response reuse scope unresolved
+grading,external_test,100,DigiKlausur response reuse scope unresolved
+grading,external_test,101,DigiKlausur response reuse scope unresolved
+grading,external_test,102,DigiKlausur response reuse scope unresolved
+grading,external_test,103,DigiKlausur response reuse scope unresolved
+grading,external_test,104,DigiKlausur response reuse scope unresolved
+grading,external_test,105,DigiKlausur response reuse scope unresolved
+grading,external_test,106,DigiKlausur response reuse scope unresolved
+grading,external_test,107,DigiKlausur response reuse scope unresolved
+grading,external_test,108,DigiKlausur response reuse scope unresolved
+grading,external_test,109,DigiKlausur response reuse scope unresolved
+grading,external_test,110,DigiKlausur response reuse scope unresolved
+grading,external_test,111,DigiKlausur response reuse scope unresolved
+grading,external_test,112,DigiKlausur response reuse scope unresolved
+grading,external_test,113,DigiKlausur response reuse scope unresolved
+grading,external_test,114,DigiKlausur response reuse scope unresolved
+grading,external_test,115,DigiKlausur response reuse scope unresolved
+grading,external_test,116,DigiKlausur response reuse scope unresolved
+grading,external_test,117,DigiKlausur response reuse scope unresolved
+grading,external_test,118,DigiKlausur response reuse scope unresolved
+grading,external_test,119,DigiKlausur response reuse scope unresolved
+grading,external_test,120,DigiKlausur response reuse scope unresolved
+grading,external_test,121,DigiKlausur response reuse scope unresolved
+grading,external_test,122,DigiKlausur response reuse scope unresolved
+grading,external_test,123,DigiKlausur response reuse scope unresolved
+grading,external_test,124,DigiKlausur response reuse scope unresolved
+grading,external_test,125,DigiKlausur response reuse scope unresolved
+grading,external_test,126,DigiKlausur response reuse scope unresolved
+grading,external_test,127,DigiKlausur response reuse scope unresolved
+grading,external_test,128,DigiKlausur response reuse scope unresolved
+grading,external_test,129,DigiKlausur response reuse scope unresolved
+grading,external_test,130,DigiKlausur response reuse scope unresolved
+grading,external_test,131,DigiKlausur response reuse scope unresolved
+grading,external_test,132,DigiKlausur response reuse scope unresolved
+grading,external_test,133,DigiKlausur response reuse scope unresolved
+grading,external_test,134,DigiKlausur response reuse scope unresolved
+grading,external_test,135,DigiKlausur response reuse scope unresolved
+grading,external_test,136,DigiKlausur response reuse scope unresolved
+grading,external_test,137,DigiKlausur response reuse scope unresolved
+grading,external_test,138,DigiKlausur response reuse scope unresolved
+grading,external_test,139,DigiKlausur response reuse scope unresolved
+grading,external_test,140,DigiKlausur response reuse scope unresolved
+grading,external_test,141,DigiKlausur response reuse scope unresolved
+grading,external_test,142,DigiKlausur response reuse scope unresolved
+grading,external_test,143,DigiKlausur response reuse scope unresolved
+grading,external_test,144,DigiKlausur response reuse scope unresolved
+grading,external_test,145,DigiKlausur response reuse scope unresolved
+grading,external_test,146,DigiKlausur response reuse scope unresolved
+grading,external_test,147,DigiKlausur response reuse scope unresolved
+grading,external_test,148,DigiKlausur response reuse scope unresolved
+grading,external_test,149,DigiKlausur response reuse scope unresolved
+grading,external_test,150,DigiKlausur response reuse scope unresolved
+grading,external_test,151,DigiKlausur response reuse scope unresolved
+grading,external_test,152,DigiKlausur response reuse scope unresolved
+grading,external_test,153,DigiKlausur response reuse scope unresolved
+grading,external_test,154,DigiKlausur response reuse scope unresolved
+grading,external_test,155,DigiKlausur response reuse scope unresolved
+grading,external_test,156,DigiKlausur response reuse scope unresolved
+grading,external_test,157,DigiKlausur response reuse scope unresolved
+grading,external_test,158,DigiKlausur response reuse scope unresolved
+grading,external_test,159,DigiKlausur response reuse scope unresolved
+grading,external_test,160,DigiKlausur response reuse scope unresolved
+grading,external_test,161,DigiKlausur response reuse scope unresolved
+grading,external_test,162,DigiKlausur response reuse scope unresolved
+grading,external_test,163,DigiKlausur response reuse scope unresolved
+grading,external_test,164,DigiKlausur response reuse scope unresolved
+grading,external_test,165,DigiKlausur response reuse scope unresolved
+grading,external_test,166,DigiKlausur response reuse scope unresolved
+grading,external_test,167,DigiKlausur response reuse scope unresolved
+grading,external_test,168,DigiKlausur response reuse scope unresolved
+grading,external_test,169,DigiKlausur response reuse scope unresolved
+grading,external_test,170,DigiKlausur response reuse scope unresolved
+grading,external_test,171,DigiKlausur response reuse scope unresolved
+grading,external_test,172,DigiKlausur response reuse scope unresolved
+grading,external_test,173,DigiKlausur response reuse scope unresolved
+grading,external_test,174,DigiKlausur response reuse scope unresolved
+grading,external_test,175,DigiKlausur response reuse scope unresolved
+grading,external_test,176,DigiKlausur response reuse scope unresolved
+grading,external_test,177,DigiKlausur response reuse scope unresolved
+grading,external_test,178,DigiKlausur response reuse scope unresolved
+grading,external_test,179,DigiKlausur response reuse scope unresolved
+grading,external_test,180,DigiKlausur response reuse scope unresolved
+grading,external_test,181,DigiKlausur response reuse scope unresolved
+grading,external_test,182,DigiKlausur response reuse scope unresolved
+grading,external_test,183,DigiKlausur response reuse scope unresolved
+grading,external_test,184,DigiKlausur response reuse scope unresolved
+grading,external_test,185,DigiKlausur response reuse scope unresolved
+grading,external_test,186,DigiKlausur response reuse scope unresolved
+grading,external_test,187,DigiKlausur response reuse scope unresolved
+grading,external_test,188,DigiKlausur response reuse scope unresolved
+grading,external_test,189,DigiKlausur response reuse scope unresolved
+grading,external_test,190,DigiKlausur response reuse scope unresolved
+grading,external_test,191,DigiKlausur response reuse scope unresolved
+grading,external_test,192,DigiKlausur response reuse scope unresolved
+grading,external_test,193,DigiKlausur response reuse scope unresolved
+grading,external_test,194,DigiKlausur response reuse scope unresolved
+grading,external_test,195,DigiKlausur response reuse scope unresolved
+grading,external_test,196,DigiKlausur response reuse scope unresolved
+grading,external_test,197,DigiKlausur response reuse scope unresolved
+grading,external_test,198,DigiKlausur response reuse scope unresolved
+grading,external_test,199,DigiKlausur response reuse scope unresolved
+grading,external_test,200,DigiKlausur response reuse scope unresolved
+grading,external_test,201,DigiKlausur response reuse scope unresolved
+grading,external_test,202,DigiKlausur response reuse scope unresolved
+grading,external_test,203,DigiKlausur response reuse scope unresolved
+grading,external_test,204,DigiKlausur response reuse scope unresolved
+grading,external_test,205,DigiKlausur response reuse scope unresolved
+grading,external_test,206,DigiKlausur response reuse scope unresolved
+grading,external_test,207,DigiKlausur response reuse scope unresolved
+grading,external_test,208,DigiKlausur response reuse scope unresolved
+grading,external_test,209,DigiKlausur response reuse scope unresolved
+grading,external_test,210,DigiKlausur response reuse scope unresolved
+grading,external_test,211,DigiKlausur response reuse scope unresolved
+grading,external_test,212,DigiKlausur response reuse scope unresolved
+grading,external_test,213,DigiKlausur response reuse scope unresolved
+grading,external_test,214,DigiKlausur response reuse scope unresolved
+grading,external_test,215,DigiKlausur response reuse scope unresolved
+grading,external_test,216,DigiKlausur response reuse scope unresolved
+grading,external_test,217,DigiKlausur response reuse scope unresolved
+grading,external_test,218,DigiKlausur response reuse scope unresolved
+grading,external_test,219,DigiKlausur response reuse scope unresolved
+grading,external_test,220,DigiKlausur response reuse scope unresolved
+grading,external_test,221,DigiKlausur response reuse scope unresolved
+grading,external_test,222,DigiKlausur response reuse scope unresolved
+grading,external_test,223,DigiKlausur response reuse scope unresolved
+grading,external_test,224,DigiKlausur response reuse scope unresolved
+grading,external_test,225,DigiKlausur response reuse scope unresolved
+grading,external_test,226,DigiKlausur response reuse scope unresolved
+grading,external_test,227,DigiKlausur response reuse scope unresolved
+grading,external_test,228,DigiKlausur response reuse scope unresolved
+grading,external_test,229,DigiKlausur response reuse scope unresolved
+grading,external_test,230,DigiKlausur response reuse scope unresolved
+grading,external_test,231,DigiKlausur response reuse scope unresolved
+grading,external_test,232,DigiKlausur response reuse scope unresolved
+grading,external_test,233,DigiKlausur response reuse scope unresolved
+grading,external_test,234,DigiKlausur response reuse scope unresolved
+grading,external_test,235,DigiKlausur response reuse scope unresolved
+grading,external_test,236,DigiKlausur response reuse scope unresolved
+grading,external_test,237,DigiKlausur response reuse scope unresolved
+grading,external_test,238,DigiKlausur response reuse scope unresolved
+grading,external_test,239,DigiKlausur response reuse scope unresolved
+grading,external_test,240,DigiKlausur response reuse scope unresolved
+grading,external_test,241,DigiKlausur response reuse scope unresolved
+grading,external_test,242,DigiKlausur response reuse scope unresolved
+grading,external_test,243,DigiKlausur response reuse scope unresolved
+grading,external_test,244,DigiKlausur response reuse scope unresolved
+grading,external_test,245,DigiKlausur response reuse scope unresolved
+grading,external_test,246,DigiKlausur response reuse scope unresolved
+grading,external_test,247,DigiKlausur response reuse scope unresolved
+grading,external_test,248,DigiKlausur response reuse scope unresolved
+grading,external_test,249,DigiKlausur response reuse scope unresolved
+grading,external_test,250,DigiKlausur response reuse scope unresolved
+grading,external_test,251,DigiKlausur response reuse scope unresolved
+grading,external_test,252,DigiKlausur response reuse scope unresolved
+grading,external_test,253,DigiKlausur response reuse scope unresolved
+grading,external_test,254,DigiKlausur response reuse scope unresolved
+grading,external_test,255,DigiKlausur response reuse scope unresolved
+grading,external_test,256,DigiKlausur response reuse scope unresolved
+grading,external_test,257,DigiKlausur response reuse scope unresolved
+grading,external_test,258,DigiKlausur response reuse scope unresolved
+grading,external_test,259,DigiKlausur response reuse scope unresolved
+grading,external_test,260,DigiKlausur response reuse scope unresolved
+grading,external_test,261,DigiKlausur response reuse scope unresolved
+grading,external_test,262,DigiKlausur response reuse scope unresolved
+grading,external_test,263,DigiKlausur response reuse scope unresolved
+grading,external_test,264,DigiKlausur response reuse scope unresolved
+grading,external_test,265,DigiKlausur response reuse scope unresolved
+grading,external_test,266,DigiKlausur response reuse scope unresolved
+grading,external_test,267,DigiKlausur response reuse scope unresolved
+grading,external_test,268,DigiKlausur response reuse scope unresolved
+grading,external_test,269,DigiKlausur response reuse scope unresolved
+grading,external_test,270,DigiKlausur response reuse scope unresolved
+grading,external_test,271,DigiKlausur response reuse scope unresolved
+grading,external_test,272,DigiKlausur response reuse scope unresolved
+grading,external_test,273,DigiKlausur response reuse scope unresolved
+grading,external_test,274,DigiKlausur response reuse scope unresolved
+grading,external_test,275,DigiKlausur response reuse scope unresolved
+grading,external_test,276,DigiKlausur response reuse scope unresolved
+grading,external_test,277,DigiKlausur response reuse scope unresolved
+grading,external_test,278,DigiKlausur response reuse scope unresolved
+grading,external_test,279,DigiKlausur response reuse scope unresolved
+grading,external_test,280,DigiKlausur response reuse scope unresolved
+grading,external_test,281,DigiKlausur response reuse scope unresolved
+grading,external_test,282,DigiKlausur response reuse scope unresolved
+grading,external_test,283,DigiKlausur response reuse scope unresolved
+grading,external_test,284,DigiKlausur response reuse scope unresolved
+grading,external_test,285,DigiKlausur response reuse scope unresolved
+grading,external_test,286,DigiKlausur response reuse scope unresolved
+grading,external_test,287,DigiKlausur response reuse scope unresolved
+grading,external_test,288,DigiKlausur response reuse scope unresolved
+grading,external_test,289,DigiKlausur response reuse scope unresolved
+grading,external_test,290,DigiKlausur response reuse scope unresolved
+grading,external_test,291,DigiKlausur response reuse scope unresolved
+grading,external_test,292,DigiKlausur response reuse scope unresolved
+grading,external_test,293,DigiKlausur response reuse scope unresolved
+grading,external_test,294,DigiKlausur response reuse scope unresolved
+grading,external_test,295,DigiKlausur response reuse scope unresolved
+grading,external_test,296,DigiKlausur response reuse scope unresolved
+grading,external_test,297,DigiKlausur response reuse scope unresolved
+grading,external_test,298,DigiKlausur response reuse scope unresolved
+grading,external_test,299,DigiKlausur response reuse scope unresolved
+grading,external_test,300,DigiKlausur response reuse scope unresolved
+grading,external_test,301,DigiKlausur response reuse scope unresolved
+grading,external_test,302,DigiKlausur response reuse scope unresolved
+grading,external_test,303,DigiKlausur response reuse scope unresolved
+grading,external_test,304,DigiKlausur response reuse scope unresolved
+grading,external_test,305,DigiKlausur response reuse scope unresolved
+grading,external_test,306,DigiKlausur response reuse scope unresolved
+grading,external_test,307,DigiKlausur response reuse scope unresolved
+grading,external_test,308,DigiKlausur response reuse scope unresolved
+grading,external_test,309,DigiKlausur response reuse scope unresolved
+grading,external_test,310,DigiKlausur response reuse scope unresolved
+grading,external_test,311,DigiKlausur response reuse scope unresolved
+grading,external_test,312,DigiKlausur response reuse scope unresolved
+grading,external_test,313,DigiKlausur response reuse scope unresolved
+grading,external_test,314,DigiKlausur response reuse scope unresolved
+grading,external_test,315,DigiKlausur response reuse scope unresolved
+grading,external_test,316,DigiKlausur response reuse scope unresolved
+grading,external_test,317,DigiKlausur response reuse scope unresolved
+grading,external_test,318,DigiKlausur response reuse scope unresolved
+grading,external_test,319,DigiKlausur response reuse scope unresolved
+grading,external_test,320,DigiKlausur response reuse scope unresolved
+grading,external_test,321,DigiKlausur response reuse scope unresolved
+grading,external_test,322,DigiKlausur response reuse scope unresolved
+grading,external_test,323,DigiKlausur response reuse scope unresolved
+grading,external_test,324,DigiKlausur response reuse scope unresolved
+grading,external_test,325,DigiKlausur response reuse scope unresolved
+grading,external_test,326,DigiKlausur response reuse scope unresolved
+grading,external_test,327,DigiKlausur response reuse scope unresolved
+grading,external_test,328,DigiKlausur response reuse scope unresolved
+grading,external_test,329,DigiKlausur response reuse scope unresolved
+grading,external_test,330,DigiKlausur response reuse scope unresolved
+grading,external_test,331,DigiKlausur response reuse scope unresolved
+grading,external_test,332,DigiKlausur response reuse scope unresolved
+grading,external_test,333,DigiKlausur response reuse scope unresolved
+grading,external_test,334,DigiKlausur response reuse scope unresolved
+grading,external_test,335,DigiKlausur response reuse scope unresolved
+grading,external_test,336,DigiKlausur response reuse scope unresolved
+grading,external_test,337,DigiKlausur response reuse scope unresolved
+grading,external_test,338,DigiKlausur response reuse scope unresolved
+grading,external_test,339,DigiKlausur response reuse scope unresolved
+grading,external_test,340,DigiKlausur response reuse scope unresolved
+grading,external_test,341,DigiKlausur response reuse scope unresolved
+grading,external_test,342,DigiKlausur response reuse scope unresolved
+grading,external_test,343,DigiKlausur response reuse scope unresolved
+grading,external_test,344,DigiKlausur response reuse scope unresolved
+grading,external_test,345,DigiKlausur response reuse scope unresolved
+grading,external_test,346,DigiKlausur response reuse scope unresolved
+grading,external_test,347,DigiKlausur response reuse scope unresolved
+grading,external_test,348,DigiKlausur response reuse scope unresolved
+grading,external_test,349,DigiKlausur response reuse scope unresolved
+grading,external_test,350,DigiKlausur response reuse scope unresolved
+grading,external_test,351,DigiKlausur response reuse scope unresolved
+grading,external_test,352,DigiKlausur response reuse scope unresolved
+grading,external_test,353,DigiKlausur response reuse scope unresolved
+grading,external_test,354,DigiKlausur response reuse scope unresolved
+grading,external_test,355,DigiKlausur response reuse scope unresolved
+grading,external_test,356,DigiKlausur response reuse scope unresolved
+grading,external_test,357,DigiKlausur response reuse scope unresolved
+grading,external_test,358,DigiKlausur response reuse scope unresolved
+grading,external_test,359,DigiKlausur response reuse scope unresolved
+grading,external_test,360,DigiKlausur response reuse scope unresolved
+grading,external_test,361,DigiKlausur response reuse scope unresolved
+grading,external_test,362,DigiKlausur response reuse scope unresolved
+grading,external_test,363,DigiKlausur response reuse scope unresolved
+grading,external_test,364,DigiKlausur response reuse scope unresolved
+grading,external_test,365,DigiKlausur response reuse scope unresolved
+grading,external_test,366,DigiKlausur response reuse scope unresolved
+grading,external_test,367,DigiKlausur response reuse scope unresolved
+grading,external_test,368,DigiKlausur response reuse scope unresolved
+grading,external_test,369,DigiKlausur response reuse scope unresolved
+grading,external_test,370,DigiKlausur response reuse scope unresolved
+grading,external_test,371,DigiKlausur response reuse scope unresolved
+grading,external_test,372,DigiKlausur response reuse scope unresolved
+grading,external_test,373,DigiKlausur response reuse scope unresolved
+grading,external_test,374,DigiKlausur response reuse scope unresolved
+grading,external_test,375,DigiKlausur response reuse scope unresolved
+grading,external_test,376,DigiKlausur response reuse scope unresolved
+grading,external_test,377,DigiKlausur response reuse scope unresolved
+grading,external_test,378,DigiKlausur response reuse scope unresolved
+grading,external_test,379,DigiKlausur response reuse scope unresolved
+grading,external_test,380,DigiKlausur response reuse scope unresolved
+grading,external_test,381,DigiKlausur response reuse scope unresolved
+grading,external_test,382,DigiKlausur response reuse scope unresolved
+grading,external_test,383,DigiKlausur response reuse scope unresolved
+grading,external_test,384,DigiKlausur response reuse scope unresolved
+grading,external_test,385,DigiKlausur response reuse scope unresolved
+grading,external_test,386,DigiKlausur response reuse scope unresolved
+grading,external_test,387,DigiKlausur response reuse scope unresolved
+grading,external_test,388,DigiKlausur response reuse scope unresolved
+grading,external_test,389,DigiKlausur response reuse scope unresolved
+grading,external_test,390,DigiKlausur response reuse scope unresolved
+grading,external_test,391,DigiKlausur response reuse scope unresolved
+grading,external_test,392,DigiKlausur response reuse scope unresolved
+grading,external_test,393,DigiKlausur response reuse scope unresolved
+grading,external_test,394,DigiKlausur response reuse scope unresolved
+grading,external_test,395,DigiKlausur response reuse scope unresolved
+grading,external_test,396,DigiKlausur response reuse scope unresolved
+grading,external_test,397,DigiKlausur response reuse scope unresolved
+grading,external_test,398,DigiKlausur response reuse scope unresolved
+grading,external_test,399,DigiKlausur response reuse scope unresolved
+grading,external_test,400,DigiKlausur response reuse scope unresolved
+grading,external_test,401,DigiKlausur response reuse scope unresolved
+grading,external_test,402,DigiKlausur response reuse scope unresolved
+grading,external_test,403,DigiKlausur response reuse scope unresolved
+grading,external_test,404,DigiKlausur response reuse scope unresolved
+grading,external_test,405,DigiKlausur response reuse scope unresolved
+grading,external_test,406,DigiKlausur response reuse scope unresolved
+grading,external_test,407,DigiKlausur response reuse scope unresolved
+grading,external_test,408,DigiKlausur response reuse scope unresolved
+grading,external_test,409,DigiKlausur response reuse scope unresolved
+grading,external_test,410,DigiKlausur response reuse scope unresolved
+grading,external_test,411,DigiKlausur response reuse scope unresolved
+grading,external_test,412,DigiKlausur response reuse scope unresolved
+grading,external_test,413,DigiKlausur response reuse scope unresolved
+grading,external_test,414,DigiKlausur response reuse scope unresolved
+grading,external_test,415,DigiKlausur response reuse scope unresolved
+grading,external_test,416,DigiKlausur response reuse scope unresolved
+grading,external_test,417,DigiKlausur response reuse scope unresolved
+grading,external_test,418,DigiKlausur response reuse scope unresolved
+grading,external_test,419,DigiKlausur response reuse scope unresolved
+grading,external_test,420,DigiKlausur response reuse scope unresolved
+grading,external_test,421,DigiKlausur response reuse scope unresolved
+grading,external_test,422,DigiKlausur response reuse scope unresolved
+grading,external_test,423,DigiKlausur response reuse scope unresolved
+grading,external_test,424,DigiKlausur response reuse scope unresolved
+grading,external_test,425,DigiKlausur response reuse scope unresolved
+grading,external_test,426,DigiKlausur response reuse scope unresolved
+grading,external_test,427,DigiKlausur response reuse scope unresolved
+grading,external_test,428,DigiKlausur response reuse scope unresolved
+grading,external_test,429,DigiKlausur response reuse scope unresolved
+grading,external_test,430,DigiKlausur response reuse scope unresolved
+grading,external_test,431,DigiKlausur response reuse scope unresolved
+grading,external_test,432,DigiKlausur response reuse scope unresolved
+grading,external_test,433,DigiKlausur response reuse scope unresolved
+grading,external_test,434,DigiKlausur response reuse scope unresolved
+grading,external_test,435,DigiKlausur response reuse scope unresolved
+grading,external_test,436,DigiKlausur response reuse scope unresolved
+grading,external_test,437,DigiKlausur response reuse scope unresolved
+grading,external_test,438,DigiKlausur response reuse scope unresolved
+grading,external_test,439,DigiKlausur response reuse scope unresolved
+grading,external_test,440,DigiKlausur response reuse scope unresolved
+grading,external_test,441,DigiKlausur response reuse scope unresolved
+grading,external_test,442,DigiKlausur response reuse scope unresolved
+grading,external_test,443,DigiKlausur response reuse scope unresolved
+grading,external_test,444,DigiKlausur response reuse scope unresolved
+grading,external_test,445,DigiKlausur response reuse scope unresolved
+grading,external_test,446,DigiKlausur response reuse scope unresolved
+grading,external_test,447,DigiKlausur response reuse scope unresolved
+grading,external_test,448,DigiKlausur response reuse scope unresolved
+grading,external_test,449,DigiKlausur response reuse scope unresolved
+grading,external_test,450,DigiKlausur response reuse scope unresolved
+grading,external_test,451,DigiKlausur response reuse scope unresolved
+grading,external_test,452,DigiKlausur response reuse scope unresolved
+grading,external_test,453,DigiKlausur response reuse scope unresolved
+grading,external_test,454,DigiKlausur response reuse scope unresolved
+grading,external_test,455,DigiKlausur response reuse scope unresolved
+grading,external_test,456,DigiKlausur response reuse scope unresolved
+grading,external_test,457,DigiKlausur response reuse scope unresolved
+grading,external_test,458,DigiKlausur response reuse scope unresolved
+grading,external_test,459,DigiKlausur response reuse scope unresolved
+grading,external_test,460,DigiKlausur response reuse scope unresolved
+grading,external_test,461,DigiKlausur response reuse scope unresolved
+grading,external_test,462,DigiKlausur response reuse scope unresolved
+grading,external_test,463,DigiKlausur response reuse scope unresolved
+grading,external_test,464,DigiKlausur response reuse scope unresolved
+grading,external_test,465,DigiKlausur response reuse scope unresolved
+grading,external_test,466,DigiKlausur response reuse scope unresolved
+grading,external_test,467,DigiKlausur response reuse scope unresolved
+grading,external_test,468,DigiKlausur response reuse scope unresolved
+grading,external_test,469,DigiKlausur response reuse scope unresolved
+grading,external_test,470,DigiKlausur response reuse scope unresolved
+grading,external_test,471,DigiKlausur response reuse scope unresolved
+grading,external_test,472,DigiKlausur response reuse scope unresolved
+grading,external_test,473,DigiKlausur response reuse scope unresolved
+grading,external_test,474,DigiKlausur response reuse scope unresolved
+grading,external_test,475,DigiKlausur response reuse scope unresolved
+grading,external_test,476,DigiKlausur response reuse scope unresolved
+grading,external_test,477,DigiKlausur response reuse scope unresolved
+grading,external_test,478,DigiKlausur response reuse scope unresolved
+grading,external_test,479,DigiKlausur response reuse scope unresolved
+grading,external_test,480,DigiKlausur response reuse scope unresolved
+grading,external_test,481,DigiKlausur response reuse scope unresolved
+grading,external_test,482,DigiKlausur response reuse scope unresolved
+grading,external_test,483,DigiKlausur response reuse scope unresolved
+grading,external_test,484,DigiKlausur response reuse scope unresolved
+grading,external_test,485,DigiKlausur response reuse scope unresolved
+grading,external_test,486,DigiKlausur response reuse scope unresolved
+grading,external_test,487,DigiKlausur response reuse scope unresolved
+grading,external_test,488,DigiKlausur response reuse scope unresolved
+grading,external_test,489,DigiKlausur response reuse scope unresolved
+grading,external_test,490,DigiKlausur response reuse scope unresolved
+grading,external_test,491,DigiKlausur response reuse scope unresolved
+grading,external_test,492,DigiKlausur response reuse scope unresolved
+grading,external_test,493,DigiKlausur response reuse scope unresolved
+grading,external_test,494,DigiKlausur response reuse scope unresolved
+grading,external_test,495,DigiKlausur response reuse scope unresolved
+grading,external_test,496,DigiKlausur response reuse scope unresolved
+grading,external_test,497,DigiKlausur response reuse scope unresolved
+grading,external_test,498,DigiKlausur response reuse scope unresolved
+grading,external_test,499,DigiKlausur response reuse scope unresolved
+grading,external_test,500,DigiKlausur response reuse scope unresolved
+grading,external_test,501,DigiKlausur response reuse scope unresolved
+grading,external_test,502,DigiKlausur response reuse scope unresolved
+grading,external_test,503,DigiKlausur response reuse scope unresolved
+grading,external_test,504,DigiKlausur response reuse scope unresolved
+grading,external_test,505,DigiKlausur response reuse scope unresolved
+grading,external_test,506,DigiKlausur response reuse scope unresolved
+grading,external_test,507,DigiKlausur response reuse scope unresolved
+grading,external_test,508,DigiKlausur response reuse scope unresolved
+grading,external_test,509,DigiKlausur response reuse scope unresolved
+grading,external_test,510,DigiKlausur response reuse scope unresolved
+grading,external_test,511,DigiKlausur response reuse scope unresolved
+grading,external_test,512,DigiKlausur response reuse scope unresolved
+grading,external_test,513,DigiKlausur response reuse scope unresolved
+grading,external_test,514,DigiKlausur response reuse scope unresolved
+grading,external_test,515,DigiKlausur response reuse scope unresolved
+grading,external_test,516,DigiKlausur response reuse scope unresolved
+grading,external_test,517,DigiKlausur response reuse scope unresolved
+grading,external_test,518,DigiKlausur response reuse scope unresolved
+grading,external_test,519,DigiKlausur response reuse scope unresolved
+grading,external_test,520,DigiKlausur response reuse scope unresolved
+grading,external_test,521,DigiKlausur response reuse scope unresolved
+grading,external_test,522,DigiKlausur response reuse scope unresolved
+grading,external_test,523,DigiKlausur response reuse scope unresolved
+grading,external_test,524,DigiKlausur response reuse scope unresolved
+grading,external_test,525,DigiKlausur response reuse scope unresolved
+grading,external_test,526,DigiKlausur response reuse scope unresolved
+grading,external_test,527,DigiKlausur response reuse scope unresolved
+grading,external_test,528,DigiKlausur response reuse scope unresolved
+grading,external_test,529,DigiKlausur response reuse scope unresolved
+grading,external_test,530,DigiKlausur response reuse scope unresolved
+grading,external_test,531,DigiKlausur response reuse scope unresolved
+grading,external_test,532,DigiKlausur response reuse scope unresolved
+grading,external_test,533,DigiKlausur response reuse scope unresolved
+grading,external_test,534,DigiKlausur response reuse scope unresolved
+grading,external_test,535,DigiKlausur response reuse scope unresolved
+grading,external_test,536,DigiKlausur response reuse scope unresolved
+grading,external_test,537,DigiKlausur response reuse scope unresolved
+grading,external_test,538,DigiKlausur response reuse scope unresolved
+grading,external_test,539,DigiKlausur response reuse scope unresolved
+grading,external_test,540,DigiKlausur response reuse scope unresolved
+grading,external_test,541,DigiKlausur response reuse scope unresolved
+grading,external_test,542,DigiKlausur response reuse scope unresolved
+grading,external_test,543,DigiKlausur response reuse scope unresolved
+grading,external_test,544,DigiKlausur response reuse scope unresolved
+grading,external_test,545,DigiKlausur response reuse scope unresolved
+grading,external_test,546,DigiKlausur response reuse scope unresolved
+grading,external_test,547,DigiKlausur response reuse scope unresolved
+grading,external_test,548,DigiKlausur response reuse scope unresolved
+grading,external_test,549,DigiKlausur response reuse scope unresolved
+grading,external_test,550,DigiKlausur response reuse scope unresolved
+grading,external_test,551,DigiKlausur response reuse scope unresolved
+grading,external_test,552,DigiKlausur response reuse scope unresolved
+grading,external_test,553,DigiKlausur response reuse scope unresolved
+grading,external_test,554,DigiKlausur response reuse scope unresolved
+grading,external_test,555,DigiKlausur response reuse scope unresolved
+grading,external_test,556,DigiKlausur response reuse scope unresolved
+grading,external_test,557,DigiKlausur response reuse scope unresolved
+grading,external_test,558,DigiKlausur response reuse scope unresolved
+grading,external_test,559,DigiKlausur response reuse scope unresolved
+grading,external_test,560,DigiKlausur response reuse scope unresolved
+grading,external_test,561,DigiKlausur response reuse scope unresolved
+grading,external_test,562,DigiKlausur response reuse scope unresolved
+grading,external_test,563,DigiKlausur response reuse scope unresolved
+grading,external_test,564,DigiKlausur response reuse scope unresolved
+grading,external_test,565,DigiKlausur response reuse scope unresolved
+grading,external_test,566,DigiKlausur response reuse scope unresolved
+grading,external_test,567,DigiKlausur response reuse scope unresolved
+grading,external_test,568,DigiKlausur response reuse scope unresolved
+grading,external_test,569,DigiKlausur response reuse scope unresolved
+grading,external_test,570,DigiKlausur response reuse scope unresolved
+grading,external_test,571,DigiKlausur response reuse scope unresolved
+grading,external_test,572,DigiKlausur response reuse scope unresolved
+grading,external_test,573,DigiKlausur response reuse scope unresolved
+grading,external_test,574,DigiKlausur response reuse scope unresolved
+grading,external_test,575,DigiKlausur response reuse scope unresolved
+grading,external_test,576,DigiKlausur response reuse scope unresolved
+grading,external_test,577,DigiKlausur response reuse scope unresolved
+grading,external_test,578,DigiKlausur response reuse scope unresolved
+grading,external_test,579,DigiKlausur response reuse scope unresolved
+grading,external_test,580,DigiKlausur response reuse scope unresolved
+grading,external_test,581,DigiKlausur response reuse scope unresolved
+grading,external_test,582,DigiKlausur response reuse scope unresolved
+grading,external_test,583,DigiKlausur response reuse scope unresolved
+grading,external_test,584,DigiKlausur response reuse scope unresolved
+grading,external_test,585,DigiKlausur response reuse scope unresolved
+grading,external_test,586,DigiKlausur response reuse scope unresolved
+grading,external_test,587,DigiKlausur response reuse scope unresolved
+grading,external_test,588,DigiKlausur response reuse scope unresolved
+grading,external_test,589,DigiKlausur response reuse scope unresolved
+grading,external_test,590,DigiKlausur response reuse scope unresolved
+grading,external_test,591,DigiKlausur response reuse scope unresolved
+grading,external_test,592,DigiKlausur response reuse scope unresolved
+grading,external_test,593,DigiKlausur response reuse scope unresolved
+grading,external_test,594,DigiKlausur response reuse scope unresolved
+grading,external_test,595,DigiKlausur response reuse scope unresolved
+grading,external_test,596,DigiKlausur response reuse scope unresolved
+grading,external_test,597,DigiKlausur response reuse scope unresolved
+grading,external_test,598,DigiKlausur response reuse scope unresolved
+grading,external_test,599,DigiKlausur response reuse scope unresolved
+grading,external_test,600,DigiKlausur response reuse scope unresolved
+grading,external_test,601,DigiKlausur response reuse scope unresolved
+grading,external_test,602,DigiKlausur response reuse scope unresolved
+grading,external_test,603,DigiKlausur response reuse scope unresolved
+grading,external_test,604,DigiKlausur response reuse scope unresolved
+grading,external_test,605,DigiKlausur response reuse scope unresolved
+grading,external_test,606,DigiKlausur response reuse scope unresolved
+grading,external_test,607,DigiKlausur response reuse scope unresolved
+grading,train,1586,reference set shared with Beetle test group
+grading,train,1587,reference set shared with Beetle test group
+grading,train,1588,reference set shared with Beetle test group
+grading,train,1589,reference set shared with Beetle test group
+grading,train,1590,reference set shared with Beetle test group
+grading,train,1591,reference set shared with Beetle test group
+grading,train,1594,reference set shared with Beetle test group
+grading,train,1595,reference set shared with Beetle test group
+grading,train,1596,reference set shared with Beetle test group
+grading,train,1597,reference set shared with Beetle test group
+grading,train,1598,reference set shared with Beetle test group
+grading,train,1599,reference set shared with Beetle test group
+grading,train,1600,reference set shared with Beetle test group
+grading,train,1601,reference set shared with Beetle test group
+grading,train,1602,reference set shared with Beetle test group
+grading,train,1603,reference set shared with Beetle test group
+grading,train,1604,reference set shared with Beetle test group
+grading,train,1605,reference set shared with Beetle test group
+grading,train,1606,reference set shared with Beetle test group
+grading,train,1607,reference set shared with Beetle test group
+grading,train,1608,reference set shared with Beetle test group
+grading,train,1609,reference set shared with Beetle test group
+grading,train,1610,reference set shared with Beetle test group
+grading,train,1611,reference set shared with Beetle test group
+grading,train,1612,reference set shared with Beetle test group
+grading,train,1613,reference set shared with Beetle test group
+grading,train,1614,reference set shared with Beetle test group
+grading,train,1615,reference set shared with Beetle test group
+grading,train,1616,reference set shared with Beetle test group
+grading,train,1617,reference set shared with Beetle test group
+grading,train,1618,reference set shared with Beetle test group
+grading,train,1619,reference set shared with Beetle test group
+grading,train,1620,reference set shared with Beetle test group
+grading,train,1621,reference set shared with Beetle test group
+grading,train,1622,reference set shared with Beetle test group
+grading,train,1623,reference set shared with Beetle test group
+grading,train,1624,reference set shared with Beetle test group
+grading,train,1625,reference set shared with Beetle test group
+grading,train,1626,reference set shared with Beetle test group
+grading,train,1627,reference set shared with Beetle test group
+grading,train,1628,reference set shared with Beetle test group
+grading,train,1629,reference set shared with Beetle test group
+grading,train,1630,reference set shared with Beetle test group
+grading,train,1631,reference set shared with Beetle test group
+grading,train,1632,reference set shared with Beetle test group
+grading,train,1633,reference set shared with Beetle test group
+grading,train,1634,reference set shared with Beetle test group
+grading,train,1635,reference set shared with Beetle test group
+grading,train,1636,reference set shared with Beetle test group
+grading,train,1637,reference set shared with Beetle test group
+grading,train,1638,reference set shared with Beetle test group
+grading,train,1639,reference set shared with Beetle test group
+grading,train,1640,reference set shared with Beetle test group
+grading,train,1641,reference set shared with Beetle test group
+grading,train,1642,reference set shared with Beetle test group
+grading,train,1643,reference set shared with Beetle test group
+grading,train,1644,reference set shared with Beetle test group
+grading,train,1645,reference set shared with Beetle test group
+grading,train,1646,reference set shared with Beetle test group
+grading,train,1647,reference set shared with Beetle test group
+grading,train,1648,reference set shared with Beetle test group
+grading,train,1649,reference set shared with Beetle test group
+grading,train,1650,reference set shared with Beetle test group
+grading,train,1651,reference set shared with Beetle test group
+grading,train,1652,reference set shared with Beetle test group
+grading,train,1653,reference set shared with Beetle test group
+grading,train,1654,reference set shared with Beetle test group
+grading,train,1655,reference set shared with Beetle test group
+grading,train,1656,reference set shared with Beetle test group
+grading,train,1657,reference set shared with Beetle test group
+grading,train,1658,reference set shared with Beetle test group
+grading,train,1659,reference set shared with Beetle test group
+grading,train,1660,reference set shared with Beetle test group
+grading,train,1661,reference set shared with Beetle test group
+grading,train,1662,reference set shared with Beetle test group
+grading,train,1663,reference set shared with Beetle test group
+grading,train,1664,reference set shared with Beetle test group
+grading,train,1665,reference set shared with Beetle test group
+grading,train,1666,reference set shared with Beetle test group
+grading,train,1667,reference set shared with Beetle test group
+grading,train,1668,reference set shared with Beetle test group
+grading,train,1669,reference set shared with Beetle test group
+grading,train,1670,reference set shared with Beetle test group
+grading,train,1671,reference set shared with Beetle test group
+grading,train,1672,reference set shared with Beetle test group
+grading,train,1673,reference set shared with Beetle test group
+grading,train,1674,reference set shared with Beetle test group
+grading,train,1675,reference set shared with Beetle test group
+grading,train,1676,reference set shared with Beetle test group
+grading,train,1677,reference set shared with Beetle test group
+grading,train,1678,reference set shared with Beetle test group
+grading,train,1679,reference set shared with Beetle test group
+grading,train,1680,reference set shared with Beetle test group
+grading,train,1681,reference set shared with Beetle test group
+grading,train,1682,reference set shared with Beetle test group
+grading,train,1683,reference set shared with Beetle test group
+grading,train,1684,reference set shared with Beetle test group
+grading,train,1685,reference set shared with Beetle test group
+grading,train,1686,reference set shared with Beetle test group
+grading,train,1687,reference set shared with Beetle test group
+grading,train,1688,reference set shared with Beetle test group
+grading,train,1689,reference set shared with Beetle test group
+grading,train,1690,reference set shared with Beetle test group
+grading,train,1691,reference set shared with Beetle test group
+grading,train,1692,reference set shared with Beetle test group
+grading,train,1693,reference set shared with Beetle test group
+grading,train,1694,reference set shared with Beetle test group
+grading,train,1695,reference set shared with Beetle test group
+grading,train,1696,reference set shared with Beetle test group
+grading,train,1697,reference set shared with Beetle test group
+grading,train,1701,reference set shared with Beetle test group
+grading,train,1702,reference set shared with Beetle test group
+grading,train,1703,reference set shared with Beetle test group
+grading,train,1704,reference set shared with Beetle test group
+grading,train,1705,reference set shared with Beetle test group

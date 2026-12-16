@@ -1,0 +1,29 @@
+{
+  "version": "v3",
+  "counts": {
+    "classification/test": 329,
+    "classification/train": 1630,
+    "classification/validation": 327,
+    "fine_topics/test": 443,
+    "fine_topics/train": 2213,
+    "fine_topics/validation": 442,
+    "grading/external_test": 0,
+    "grading/test": 1882,
+    "grading/test_unseen_domains": 4228,
+    "grading/train": 7659,
+    "grading/validation": 1614
+  },
+  "parquet_rows_compared": 18988,
+  "compared_columns": [
+    "question",
+    "provided_answer",
+    "reference_answer",
+    "grade",
+    "data_source",
+    "normalized_grade",
+    "weight"
+  ],
+  "v2_total": 21502,
+  "excluded": 735,
+  "v3_total": 20767
+}
