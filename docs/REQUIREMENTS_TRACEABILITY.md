@@ -2,6 +2,17 @@
 
 Web API paths are relative to /api. Model paths refer to the private worker. Blocked production cases have separate local outcomes in evaluation/local_journey.json. See PROJECT_REQUIREMENTS.md for guide pages.
 
+## Evidence summary
+
+| Guide requirement | Implementation and result | Evidence |
+|---|---|---|
+| Trained models | Topic macro F1 89.15% on 329 held-out questions. CPU grader 45.97% on 1,882 unseen-question answers and 54.95% on 4,228 unseen-domain answers. | [Metrics](../evaluation/model_metrics.json) · [Model cards](model_cards.md) |
+| Validation-only selection | On the same 1,614 answers, CPU 50.35%, review policy 50.47%, MiniLM enrichment 50.33%, Kaggle DistilBERT 46.65%. Retain CPU with review. | [Comparison](../ml/results/answer_grader/transformer_comparison.json) · [Checkpoint reload](../ml/results/distilbert/reload.json) |
+| Integrated AI | Hosted extraction, classification, semantic matching, grading and Whisper. 17 of 17 worker checks passed. | [API specification](../evaluation/openapi.json) · [Responses](../evaluation/api_examples.json) · [Worker tests](../evaluation/worker_results.json) |
+| Reproducible testing | Run `python scripts/check_evidence.py` offline, then `python scripts/verify_worker.py` with the operator token. Use the case IDs below to locate results. | [Setup and test commands](../README.md#reproduction-and-tests) · [Operations](operations.md) · [Guide pages](PROJECT_REQUIREMENTS.md) |
+
+## Application cases
+
 |Requirement|Status|Source|Page|Endpoint|Case|Observed|Evidence|Limitation|
 |---|---|---|---|---|---|---|---|---|
 |Problem and discovery|partial|docs/research.md|/|—|P01|Rendered desktop homepage|evaluation/test_results.json|Proposed audience. Interviews and approval pending|

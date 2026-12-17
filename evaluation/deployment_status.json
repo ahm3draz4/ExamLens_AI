@@ -9,13 +9,15 @@
   "grader_package_MB": 368.87,
   "voice_package_MB": 381.89,
   "registration": "HTTP 503",
-  "atlas": "authentication failed",
+  "atlas": "SRV connection reached Atlas. Authentication failed with both template-normalized and literal percent-encoded password.",
   "cloudinary": "Authenticated PDF upload 200, signed read 200 with exact byte match, unsigned read 401, deletion confirmed 200",
   "github": "private",
-  "last_probe": "2026-12-17T19:17:50.180657+00:00",
+  "last_probe": "2026-12-17T19:37:02.880306+00:00",
   "evaluator_login_probes": {
     "student": 503,
     "admin": 503,
     "provisioned": false
-  }
+  },
+  "web_redeploy": "READY",
+  "models_endpoint": "HTTP 200, matches W02"
 }

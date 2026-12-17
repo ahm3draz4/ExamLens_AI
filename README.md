@@ -1,12 +1,12 @@
 # ExamLens AI
 
-[Live application](https://examlens-ai.vercel.app) · [Source repository](https://github.com/ahm3draz4/ExamLens_AI) · [Evidence index](evaluation/README.md) · [Walkthrough](evaluation/evaluator_walkthrough.md)
+[Live application](https://examlens-ai.vercel.app) · [Source repository](https://github.com/ahm3draz4/ExamLens_AI) · [Evidence index](evaluation/README.md) · [Guide compliance](docs/REQUIREMENTS_TRACEABILITY.md) · [Walkthrough](evaluation/evaluator_walkthrough.md)
 
 **AI-Powered Past-Paper Analysis and Adaptive Viva Preparation System**
 
 ExamLens helps computer science students turn permitted past papers into a revision plan. A student can find recurring concepts across differently worded questions, check a source, give a written or spoken answer and revisit the feedback.
 
-**Production status, 17 December 2026.** The public site loads. The deployed inference service passed 17 checks. Atlas rejected database authentication, so live registration and signed-in study are currently blocked. The authenticated screenshots and 30 successful browser and API checks below use development storage. See [deployment evidence](evaluation/deployment_status.json) and [open dependencies](BLOCKERS.md).
+**Production status, 17 December 2026.** The public site loads. The deployed inference service passed 17 checks. After redeployment, Atlas rejected the updated SRV credential, so live registration and signed-in study are currently blocked. The authenticated screenshots and 30 successful browser and API checks below use development storage. See [deployment evidence](evaluation/deployment_status.json) and [open dependencies](BLOCKERS.md).
 
 ![Production home page](evaluation/screenshots/production/home.png)
 
