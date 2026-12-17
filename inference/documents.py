@@ -13,7 +13,10 @@ def extract(raw: bytes) -> Document:
         raise HTTPException(422, "Expected a PDF")
     try:
         result = subprocess.run(
-            [sys.executable, "-I", str(Path(__file__).with_name("pdf_worker.py"))],
+            [sys.executable, "-I", "-c",
+             "import sys,runpy;sys.path.extend(sys.argv[2:]);runpy.run_path(sys.argv[1],run_name='__main__')",
+             str(Path(__file__).with_name("pdf_worker.py")),
+             *[str(Path(p).resolve()) for p in sys.path if p and Path(p).is_absolute()]],
             input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             env={"PATH": "/usr/bin:/bin", "OMP_THREAD_LIMIT": "1"},
             timeout=25,

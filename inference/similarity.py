@@ -4,7 +4,7 @@ from functools import lru_cache
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
 
-from .download import CACHE, MODELS, verify
+from .download import CACHE, MODELS, available
 from .schemas import Matches, Pair
 
 LEXICAL = "char-ngram-cosine-v1"
@@ -13,7 +13,7 @@ SEMANTIC = "all-MiniLM-L6-v2-onnx-" + MODELS["minilm"][1][:10]
 
 @lru_cache(maxsize=1)
 def encoder():
-    if not verify("minilm"):
+    if not available("minilm"):
         return None
     import onnxruntime as ort
     from tokenizers import Tokenizer

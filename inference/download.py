@@ -68,6 +68,20 @@ def fetch(url, destination, digest):
             Path(temp.name).unlink(missing_ok=True)
 
 
+def available(name):
+    if verify(name):
+        return True
+    if name not in os.environ.get("FETCH_MODELS", "").split(","):
+        return False
+    repo, rev, files = MODELS[name]
+    try:
+        for f, sha in files.items():
+            fetch(f"https://huggingface.co/{repo}/resolve/{rev}/{f}", CACHE / name / f, sha)
+        return verify(name)
+    except (httpx.HTTPError, OSError, ValueError):
+        return False
+
+
 if __name__ == "__main__":
     failed = False
     for name in sys.argv[1:] or MODELS:

@@ -31,3 +31,13 @@ Last Kaggle check after the validation-only upload timeout found zero matching d
 
 ## Handoff
 The private weight backup was verified against both tracked metric hashes. The GitHub main branch holds source, synthetic screenshots and academic drafts. The manual GitHub workflow is supplied but has not been run. Use /workspace/artifacts/ExamLens_source.zip for the corresponding credential-free source export. Only the hosted builds have reached READY. Production acceptance remains open. The last local speech preference lint adjustment passed the local build after deployment.
+
+## 17 December · recovery and training
+Preserved main 3ff581a in a private Git bundle and archived deployment configuration. Rechecked CPU hashes and V3 manifests. HF reported 12/12 matching remote hashes. Verified Whisper and MiniLM downloads. Kaggle accepted private train/validation job 152844005, observed RUNNING. Do not submit again. Cloudinary ping passed. Updated sensitive Vercel settings and selected examlens explicitly for the TLS Atlas URI. Verify writes through production.
+
+## 17 December · online services
+Both private Hugging Face weight downloads matched SHA-256. Initial production PDF worker failed isolated imports. After passing trusted dependency paths, production extracted five questions. Production MiniLM, classification and grading responded successfully. Atlas DNS and TLS reached authentication on Vercel but Atlas rejected the password including after URI template normalization. Await corrected vault binding. V1 stopped before training with Kaggle DNS errors fetching Python packages. Downloaded and hashed the pinned base model, privately staged it with its Apache licence and launched offline version 2 of the same notebook only after ERROR.
+
+## 17 December · speech and administration
+Kaggle V2 metadata showed T4 but torch found no CUDA. GPU time used remained zero. Same kernel V3 now supports CPU last-block fine-tuning when no GPU is assigned. Check status before taking any action.
+Cloudinary authenticated raw upload, signed retrieval with matching bytes and deletion passed. Unsigned CDN request blocked by workspace proxy. Separated Whisper from CPU and MiniLM after a Vercel package-size rejection. A real synthetic recording received a transcript via the hosted grader. Transcription errors require review. Added server-side admin gating by immutable account ID, anonymous feedback and usage totals, shared question editing and /how-it-works. Build, lint, TypeScript, 12 Python cases and three API tests passed locally. Keep the repository PRIVATE per owner. Owner reports Atlas update pending.

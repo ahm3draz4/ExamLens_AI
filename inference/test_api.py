@@ -5,7 +5,7 @@ from pathlib import Path
 from reportlab.pdfgen import canvas
 from inference.evaluation import checks
 
-BASE="http://127.0.0.1:7860"
+BASE="http://127.0.0.1:"+str(int(os.getenv("INFERENCE_TEST_PORT","7860")))
 def client():
     token=os.getenv("INFERENCE_TOKEN")
     if not token:
