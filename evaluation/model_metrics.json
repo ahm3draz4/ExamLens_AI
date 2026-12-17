@@ -1283,5 +1283,130 @@
   "training": {
     "topic": "TF-IDF word (1,2) + char_wb (3,5), MultinomialNB alpha=0.1",
     "answer": "balanced HistGradientBoosting, max_iter 100, lr 0.06, max_leaf_nodes 15, min_samples_leaf 30, l2=1.0"
+  },
+  "distilbert": {
+    "run": {
+      "seed": 42,
+      "batch_size": 24,
+      "epochs": 2,
+      "patience": 2,
+      "learning_rate": 5e-05,
+      "weight_decay": 0.01,
+      "max_tokens": 128,
+      "mixed_precision": false,
+      "model": "distilbert/distilbert-base-uncased",
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "gpu": null,
+      "packages": {
+        "torch": "2.11.0+cpu",
+        "numpy": "2.1.3",
+        "scikit-learn": "1.6.1",
+        "transformers": "5.20.2",
+        "huggingface-hub": "1.33.0",
+        "tokenizers": "0.23.3",
+        "safetensors": "0.8.0"
+      },
+      "frozen_blocks": 5,
+      "inputs": {
+        "NOTICE.txt": "35a6e123927f45546ea73e6ad31045a1bb22554ce1959b550f6af23046f335a9",
+        "SAF_attribution.md.txt": "48d246f7b7a35e95567faa22160eb67e5f4ccd9f3a0a14d6d0a187af232bbd07",
+        "grader_train.jsonl": "b68eb8d63f67478db1ba5b8a46474640fb109a6763bc04eb726df49a27c2a5ca",
+        "grader_validation.jsonl": "582e97ec3e643c7a36000881cc130e40ec1624489e4580c3b25ee765051a4f42",
+        "semeval_LICENSE.txt": "f257601c4d54b4748016ce74f671ae6be0dbb8e6b9face8f61f2d68019bee9fb",
+        "semeval_README.md.txt": "852ce1886bf902fe0ed8f3dfd0169b758d74078d12dc87a357e48fbaac1db140"
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.9940538267457995,
+        "validation_macro_f1": 0.4137977925743465,
+        "seconds": 1295.759018
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.8925896435217254,
+        "validation_macro_f1": 0.46650638935079297,
+        "seconds": 1293.7501683909998
+      }
+    ],
+    "metrics": {
+      "validation": {
+        "incorrect": {
+          "precision": 0.43912175648702595,
+          "recall": 0.49217002237136465,
+          "f1-score": 0.4641350210970464,
+          "support": 447.0
+        },
+        "partial": {
+          "precision": 0.5373134328358209,
+          "recall": 0.34220532319391633,
+          "f1-score": 0.4181184668989547,
+          "support": 526.0
+        },
+        "correct": {
+          "precision": 0.4717223650385604,
+          "recall": 0.5725429017160687,
+          "f1-score": 0.5172656800563777,
+          "support": 641.0
+        },
+        "accuracy": 0.4752168525402726,
+        "macro avg": {
+          "precision": 0.48271918478713577,
+          "recall": 0.4689727490937832,
+          "f1-score": 0.46650638935079297,
+          "support": 1614.0
+        },
+        "weighted avg": {
+          "precision": 0.48406959529805427,
+          "recall": 0.4752168525402726,
+          "f1-score": 0.47023913812600254,
+          "support": 1614.0
+        },
+        "rows": 1614,
+        "confusion_matrix": [
+          [
+            220,
+            49,
+            178
+          ],
+          [
+            113,
+            180,
+            233
+          ],
+          [
+            168,
+            106,
+            367
+          ]
+        ],
+        "ece": 0.05540223429189049,
+        "brier": 0.6310140309923532,
+        "nll": 1.0460361579643884
+      },
+      "selected_epoch": 2,
+      "temperature": 2.004643838040694,
+      "model_bytes": 268548381,
+      "single_request_latency_ms": {
+        "p50": 77.49804600007337,
+        "p95": 84.13560004992176,
+        "n": 64
+      }
+    },
+    "reload": {
+      "validation_probes": 8,
+      "max_logit_difference": 1.6689300537109375e-06,
+      "sha256": "4e62662a62d19b1e3f52145164a5cdb808710c0510e6e4748de95537f461ff20",
+      "sample_label": "partial",
+      "sample_probability": 0.38072115182876587
+    }
+  },
+  "validation_comparison": {
+    "split": "validation",
+    "n": 1614,
+    "cpu_macro_f1": 0.5034800523427593,
+    "transformer_macro_f1": 0.46650638935079297,
+    "selected_epoch": 2
   }
 }

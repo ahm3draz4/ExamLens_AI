@@ -1,0 +1,7 @@
+{
+  "validation_probes": 8,
+  "max_logit_difference": 1.6689300537109375e-06,
+  "sha256": "4e62662a62d19b1e3f52145164a5cdb808710c0510e6e4748de95537f461ff20",
+  "sample_label": "partial",
+  "sample_probability": 0.38072115182876587
+}

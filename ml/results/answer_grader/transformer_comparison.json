@@ -1,0 +1,7 @@
+{
+  "split": "validation",
+  "n": 1614,
+  "cpu_macro_f1": 0.5034800523427593,
+  "transformer_macro_f1": 0.46650638935079297,
+  "selected_epoch": 2
+}

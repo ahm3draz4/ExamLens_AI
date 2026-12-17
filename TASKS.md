@@ -6,7 +6,7 @@
 - [x] Build and exercise the study workflow with real CPU inference locally.
 - [x] Deploy two Vercel builds and verify ready state via API.
 - [x] Verify Hugging Face model weight transfer.
-- [ ] Submit one Kaggle run, recover checkpoint and compare validation performance.
+- [x] Submit one Kaggle run, recover checkpoint and compare validation performance.
 - [x] Test production Whisper and semantic matching.
 - [ ] Verify a hosted OCR runtime for scanned documents.
 - [ ] Verify Atlas and Cloudinary in production. Exercise all live features.
