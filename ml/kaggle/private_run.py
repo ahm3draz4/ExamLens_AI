@@ -26,7 +26,8 @@ JOB_NAME = "examlens-distilbert-v3"
 JOB_TITLE = "ExamLens DistilBERT V3"
 NOTEBOOK = "04_train_answer_grader.ipynb"
 COUNTS = {"train": 7659, "validation": 1614}
-LIMIT = 3600
+LIMIT = 7200
+BASE = "examlens-distilbert-base"
 
 
 def require(ok, message):
@@ -80,14 +81,14 @@ def stage(owner):
             "unexpected upload file")
 
 
-def verify_dataset(api, owner):
+def verify_dataset(api, owner, name=NAME):
     from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetRequest
     req = ApiGetDatasetRequest()
-    req.owner_slug, req.dataset_slug = owner, NAME
+    req.owner_slug, req.dataset_slug = owner, name
     with api.build_kaggle_client() as client:
         dataset = client.datasets.dataset_api_client.get_dataset(req)
     require(dataset.is_private and dataset.current_version_number == 1, "unexpected access or version")
-    return api.dataset_status(f"{owner}/{NAME}")
+    return api.dataset_status(f"{owner}/{name}")
 
 
 def run(action):
@@ -114,6 +115,7 @@ def run(action):
     if action == "submit":
         require(not (WORK/"submission.lock").exists(),"existing lock, inspect status before resubmitting")
         require(verify_dataset(api, owner) == "ready", "private dataset must be ready")
+        require(verify_dataset(api, owner, BASE) == "ready", "offline base must be ready")
         existing = api.kernels_list(mine=True, search=JOB_TITLE)
         require(not any(k and k.ref == target for k in existing or []), "kernel already exists")
         JOB.mkdir(exist_ok=True)
@@ -121,8 +123,8 @@ def run(action):
         json.loads(code)
         (JOB / NOTEBOOK).write_text(code)
         meta = dict(id=target, title=JOB_TITLE, code_file=NOTEBOOK, language="python",
-                    kernel_type="notebook", is_private=True, enable_gpu=True, enable_internet=True,
-                    machine_shape="NvidiaTeslaT4", dataset_sources=[f"{owner}/{NAME}"])
+                    kernel_type="notebook", is_private=True, enable_gpu=True, enable_internet=False,
+                    machine_shape="NvidiaTeslaT4", dataset_sources=[f"{owner}/{NAME}", f"{owner}/{BASE}"])
         (JOB / "kernel-metadata.json").write_text(json.dumps(meta))
         with (WORK / "submission.lock").open("x") as lock:
             lock.write(sha(code.encode()))

@@ -22,7 +22,7 @@ def grade(attempt: Attempt) -> Grade:
     override, hints = checks(q,ref,ans)
     if override is not None:
         return Grade(label=LABELS[override], confidence=None, review_required=True,
-                     model_version=model.version+"+reference-v1",feedback=" ".join(hints))
+                     model_version=model.version+"+reference-v2",feedback=" ".join(hints))
 
 
     if NUMBERS.search(ref) and set(NUMBERS.findall(ref)) != set(NUMBERS.findall(ans)):

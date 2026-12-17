@@ -49,5 +49,9 @@ class Service(unittest.TestCase):
             if a in ['LIFO','We pop the most recently pushed element.']:
                 self.assertEqual(r['label'],'correct')
                 self.assertIsNone(r['confidence'])
-            else:self.assertRegex(r['feedback'],r'contrast|negation|reversed')
+            else:
+                self.assertEqual(r['label'],'incorrect')
+                self.assertRegex(r['feedback'],r'contrast|negation|reversed')
+        self.assertIsNone(checks(q,ref,'We remove the first added item last.')[0])
+        self.assertIsNone(checks(q,ref,'It uses LIFO and FIFO.')[0])
         self.assertNotEqual(checks('What is x?', '-2', '2')[0],2)

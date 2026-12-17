@@ -15,13 +15,14 @@ def run(push):
     name=api.whoami()['name']+'/examlens-ai-cpu-v3'
     repo=api.model_info(name,files_metadata=True)
     if not repo.private:raise ValueError('Private storage required')
-    files=[root/'ml/scripts/examlens_models.py',root/'ml/requirements.txt',root/'datasets/audit/licence_report.md']
+    files=[root/'docs/model_cards.md',root/'inference/evaluation.py',root/'inference/grader.py',root/'inference/classifier.py',root/'ml/scripts/examlens_models.py',root/'ml/requirements.txt',root/'datasets/audit/licence_report.md']
     for task in ('topic_classifier','answer_grader'):
         folder=root/'ml/models'/task
         if hashlib.sha256((folder/'model.joblib').read_bytes()).hexdigest()!=(folder/'model.sha256').read_text().strip():
             raise ValueError('Untrusted model')
         files.extend([folder/'model.joblib',folder/'model.sha256'])
         files.extend((root/'ml/results'/task).glob('*.json'))
+        files.extend((root/'ml/results'/task).glob('confusion*.png'))
     remote={x.rfilename:x for x in repo.siblings}
     todo=[]
     for f in files:

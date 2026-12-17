@@ -74,7 +74,7 @@ def run(pw,tmp):
  note('P05','Invalid login','401',str(r.status),r.status==401)
  r=signin(student)
  see('Hello, Study')
- note('P03','Student login','Student role','Logged in',r.json()['user']['role']=='student')
+ note('P03','Student login','Student role','Logged in',r.ok and request('profile').json()['user']['role']=='student')
  assert request('profile','PATCH',{'role':'admin'}).json()['user']['role']=='student'
  assert all(request('admin',m,{} if m!='GET' else None).status==403 for m in ('GET','POST','PATCH','DELETE'))
  go('/admin');p.wait_for_url(url+'/dashboard')
@@ -150,8 +150,8 @@ def run(pw,tmp):
  note('P09','Delete subject','Cascades to paper','Removed, subsequent read returned 404')
  leave()
  admin={'email':os.environ['TEST_ADMIN_EMAIL'],'password':os.environ['TEST_ADMIN_PASSWORD']}
- r=signin(admin)
- note('P04','Admin login','Admin role','Authenticated administrator',r.json()['user']['role']=='admin')
+ r=signin(admin);p.wait_for_url(url+'/dashboard')
+ note('P04','Admin login','Admin role','Authenticated administrator',r.ok and request('profile').json()['user']['role']=='admin')
  go('/admin');see('Feedback overview');snap('admin')
  item=dict(topic='Digital Logic',text='What is the complement of 1?',reference='0',source='Boolean algebra')
  assert request('admin','POST',item).ok

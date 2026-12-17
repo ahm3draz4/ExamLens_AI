@@ -8,8 +8,8 @@ POLARITIES = (("increase","decrease"),("true","false"),("always","never"),
               ("lifo","fifo"),("yes","no"),("more","less"))
 # Short equivalents that can stand alone when the reference explicitly defines the order.
 ORDER = {
-    'lifo': r'\b(lifo|last in first out|(?:last|newest|most recently) (?:item |element |value )?(?:is )?(?:added|pushed|inserted|removed first))\b',
-    'fifo': r'\b(fifo|first in first out|(?:first|oldest|earliest) (?:item |element |value )?(?:is )?(?:added|pushed|inserted|removed first))\b'
+    'lifo': r'\b(lifo|last in first out|(?:last|newest|most recently) (?:item |element |value )?(?:is )?(?:always )?(?:added|pushed|inserted|removed first))\b',
+    'fifo': r'\b(fifo|first in first out|(?:first|oldest|earliest) (?:item |element |value )?(?:is )?(?:always )?(?:added|pushed|inserted|removed first))\b'
 }
 def norm(s):
     return re.sub(r'\s+',' ',re.sub(r'[-,]',' ',s.lower())).strip(' .!?')
@@ -28,9 +28,25 @@ def checks(q,r,a):
     if re.search(r'\b(stack|queue)\b',q.lower()) and re.search(r'\b(order|remove|pop|dequeue|discipline)\w*',q.lower()):
         expected=[k for k,v in ORDER.items() if re.search(v,ref)]
         actual=[k for k,v in ORDER.items() if re.search(v,ans)]
-        if len(expected)==1 and len(actual)==1 and not NEG.search(r+' '+a):
-            if expected!=actual:
-                reasons.append("Check which end comes out first. Your order appears reversed.")
-            elif (ans == expected[0] or re.search(r'\b(pop|pops|remove|removes|removed|returns)\b',ans)) and not reasons and len(aw)<=14 and not re.search(r'\b(but|except|unless|or|instead)\b',ans):
-                return 2, ["Your description matches the reference’s "+expected[0].upper()+" ordering. Try tracing three insertions."]
+        # Restrict overrides to single, declarative descriptions of removal order.
+        simple = len(aw) <= 14 and not re.search(
+            r'\b(but|except|unless|or|instead|sometimes|if|when|although|depends|and)\b|[.;?]', ans)
+        if len(expected) == 1 and len(actual) == 1 and simple and not NEG.search(r):
+            direct = re.fullmatch(
+                r'(?:(?:it|a stack|a queue|the stack|the queue) (?:does )?)?'
+                r'(not |never )?(?:use |uses |follow |follows )?'
+                r'(?:lifo|fifo|last in first out|first in first out)(?: order)?', ans)
+            removal = re.fullmatch(
+                r'(?:the )?(?:oldest|newest|earliest|last|first) (?:item|element|value) '
+                r'(?:is )?(?:always )?(?:removed|popped|returned) first', ans)
+            active = re.fullmatch(
+                r'(?:we |it |a stack |a queue )?(?:pop|pops|remove|removes|returns) (?:the )?'
+                r'(?:most recently|last|first) (?:added|pushed|inserted) (?:item|element|value)(?: first)?', ans)
+            if direct and direct.group(1) and expected == actual:
+                return 0, ["The negation reverses the ordering in the reference. Trace two insertions and a removal."]
+            if (direct or removal or active) and not NEG.search(a):
+                if expected != actual:
+                    return 0, ["Check which end comes out first. Your order appears reversed."]
+                if not reasons:
+                    return 2, ["Your description matches the reference’s "+expected[0].upper()+" ordering. Try tracing three insertions."]
     return None,reasons
