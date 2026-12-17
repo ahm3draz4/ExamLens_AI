@@ -5,7 +5,7 @@
     "expected": "Public homepage",
     "actual": "Rendered desktop homepage",
     "status": "pass",
-    "timestamp": "2026-12-17T19:37:00.791200+00:00",
+    "timestamp": "2026-12-17T20:05:42.385304+00:00",
     "environment": "https://examlens-ai.vercel.app"
   },
   {
@@ -14,7 +14,7 @@
     "expected": "No horizontal overflow",
     "actual": "360 px homepage fits",
     "status": "pass",
-    "timestamp": "2026-12-17T19:37:00.848273+00:00",
+    "timestamp": "2026-12-17T20:05:42.489627+00:00",
     "environment": "https://examlens-ai.vercel.app"
   },
   {
@@ -23,25 +23,250 @@
     "expected": "Public explanation",
     "actual": "All steps available",
     "status": "pass",
-    "timestamp": "2026-12-17T19:37:01.188845+00:00",
-    "environment": "https://examlens-ai.vercel.app"
-  },
-  {
-    "id": "P26",
-    "feature": "Failure handling",
-    "expected": "Safe message",
-    "actual": "Unavailable message on failed registration",
-    "status": "pass",
-    "timestamp": "2026-12-17T19:37:02.880006+00:00",
+    "timestamp": "2026-12-17T20:05:42.696032+00:00",
     "environment": "https://examlens-ai.vercel.app"
   },
   {
     "id": "P02",
     "feature": "Registration",
     "expected": "HTTP 201",
-    "actual": "503",
-    "status": "fail",
-    "timestamp": "2026-12-17T19:37:02.880306+00:00",
+    "actual": "201",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:43.787314+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P29",
+    "feature": "Logout",
+    "expected": "Session invalidated",
+    "actual": "Profile returned 401",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:45.437161+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P05",
+    "feature": "Invalid login",
+    "expected": "401",
+    "actual": "401",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:46.288228+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P03",
+    "feature": "Student login",
+    "expected": "Student role",
+    "actual": "Logged in",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:47.888122+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P06",
+    "feature": "Admin isolation",
+    "expected": "403 and redirect",
+    "actual": "Four methods denied, role unchanged and page redirected",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:50.088096+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P07",
+    "feature": "Create subject",
+    "expected": "Subject persisted",
+    "actual": "Read after create",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:52.678989+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P08",
+    "feature": "Edit subject",
+    "expected": "Updated name",
+    "actual": "Computer science",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:52.840140+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P25",
+    "feature": "Empty input",
+    "expected": "400",
+    "actual": "Whitespace rejected",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:52.986587+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P24",
+    "feature": "Invalid file",
+    "expected": "415",
+    "actual": "415",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:53.151932+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P26",
+    "feature": "Worker rejection",
+    "expected": "422 without stack trace",
+    "actual": "422",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:53.601646+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P10",
+    "feature": "Paper upload",
+    "expected": "201",
+    "actual": "201",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:54.850618+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P11",
+    "feature": "PDF extraction and download",
+    "expected": "Five questions and matching original",
+    "actual": "Original bytes match",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:56.045242+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P12",
+    "feature": "Topic classification",
+    "expected": "Versioned predictions",
+    "actual": "Operating System, Operating System, Computer Networks, Programming and Data Structure, Digital Logic",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:56.045533+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P13",
+    "feature": "Semantic links",
+    "expected": "First two questions linked",
+    "actual": "semantic",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:56.046003+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P14",
+    "feature": "Topic counts",
+    "expected": "Matches independent count",
+    "actual": "4 categories",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:05:56.940424+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P15",
+    "feature": "Written practice",
+    "expected": "Saved written response",
+    "actual": "written",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:00.124171+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P16",
+    "feature": "AI feedback",
+    "expected": "Version, class and feedback",
+    "actual": "grading-cpu-v3-5442a3f8-6fa536+review-v1 correct",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:00.125200+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P17",
+    "feature": "Simulated microphone",
+    "expected": "Whisper transcript",
+    "actual": "faster-whisper-base.en-int8-3d3d5dee26 with synthetic English audio",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:08.973292+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P18",
+    "feature": "Transcript correction",
+    "expected": "Submit revised text",
+    "actual": "Saved edited text",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:09.266294+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P19",
+    "feature": "Adaptive follow-up",
+    "expected": "Different eligible question",
+    "actual": "Previous item excluded",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:09.784679+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P21",
+    "feature": "Dashboard",
+    "expected": "Two attempts",
+    "actual": "Two attempts after both modes",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:10.637066+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P20",
+    "feature": "Session results",
+    "expected": "Two saved assessments",
+    "actual": "Both modes persisted",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:10.637516+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P22",
+    "feature": "Persistence",
+    "expected": "Two after login",
+    "actual": "History reopened after sign-out",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:13.437676+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P23",
+    "feature": "Cross-user access",
+    "expected": "404",
+    "actual": "Second student denied records, PDF and deletion",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:16.624864+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P09",
+    "feature": "Delete subject",
+    "expected": "Cascades to paper",
+    "actual": "Removed, subsequent read returned 404",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:19.888073+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P04",
+    "feature": "Admin login",
+    "expected": "Admin role",
+    "actual": "Authenticated administrator",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:21.749770+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P28",
+    "feature": "Admin dashboard",
+    "expected": "Usage, service and shared bank management",
+    "actual": "Overview, publish, edit and remove passed",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:06:24.706233+00:00",
     "environment": "https://examlens-ai.vercel.app"
   }
 ]

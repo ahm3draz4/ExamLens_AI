@@ -28,8 +28,8 @@
     "api": "POST auth/register",
     "test": "P02",
     "limitations": "Rate limit by email",
-    "status": "fail",
-    "actual": "503",
+    "status": "pass",
+    "actual": "201",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -39,8 +39,8 @@
     "api": "POST auth/logout",
     "test": "P29",
     "limitations": "Single active session",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Profile returned 401",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -50,8 +50,8 @@
     "api": "POST auth/login",
     "test": "P03",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Logged in",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -61,8 +61,8 @@
     "api": "POST auth/login",
     "test": "P05",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "401",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -72,8 +72,8 @@
     "api": "GET admin",
     "test": "P06",
     "limitations": "One server-bound administrator",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Four methods denied, role unchanged and page redirected",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -83,8 +83,8 @@
     "api": "POST, PATCH, DELETE admin",
     "test": "P28",
     "limitations": "Aggregate data only",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Overview, publish, edit and remove passed",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -94,8 +94,8 @@
     "api": "POST auth/login",
     "test": "P04",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Authenticated administrator",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -105,8 +105,8 @@
     "api": "GET, POST subjects",
     "test": "P07",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Read after create",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -116,8 +116,8 @@
     "api": "PATCH subjects/{id}",
     "test": "P08",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Computer science",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -127,8 +127,8 @@
     "api": "DELETE subjects/{id}",
     "test": "P09",
     "limitations": "Cascade, no undo",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Removed, subsequent read returned 404",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -138,8 +138,8 @@
     "api": "POST papers",
     "test": "P10",
     "limitations": "PDF up to 4 MB",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "201",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -149,8 +149,8 @@
     "api": "GET papers/{id}/file",
     "test": "P11",
     "limitations": "Hosted OCR unavailable",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Original bytes match",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -160,8 +160,8 @@
     "api": "PATCH questions/{id}",
     "test": "P15",
     "limitations": "Reference needs verification",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "written",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -171,8 +171,8 @@
     "api": "POST analyze",
     "test": "P12",
     "limitations": "Eight labels",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Operating System, Operating System, Computer Networks, Programming and Data Structure, Digital Logic",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -182,8 +182,8 @@
     "api": "POST analyze",
     "test": "P13",
     "limitations": "Up to 100 semantic candidates",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "semantic",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -193,8 +193,8 @@
     "api": "GET stats",
     "test": "P14",
     "limitations": "Heuristic weights",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "4 categories",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -204,8 +204,8 @@
     "api": "POST grade",
     "test": "P15",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "written",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -215,8 +215,8 @@
     "api": "POST grade",
     "test": "P16",
     "limitations": "Can misgrade. Self-review only",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "grading-cpu-v3-5442a3f8-6fa536+review-v1 correct",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -226,8 +226,8 @@
     "api": "POST transcribe",
     "test": "P17",
     "limitations": "Synthetic microphone",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "faster-whisper-base.en-int8-3d3d5dee26 with synthetic English audio",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -237,8 +237,8 @@
     "api": "POST grade",
     "test": "P18",
     "limitations": "English",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Saved edited text",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -248,8 +248,8 @@
     "api": "POST viva/next",
     "test": "P19",
     "limitations": "Selection from referenced questions",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Previous item excluded",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -259,8 +259,8 @@
     "api": "GET history",
     "test": "P20",
     "limitations": "Workspace bounded at 2 MiB",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Both modes persisted",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -270,8 +270,8 @@
     "api": "GET stats",
     "test": "P21",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Two attempts after both modes",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -281,8 +281,8 @@
     "api": "GET history",
     "test": "P22",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "History reopened after sign-out",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -292,8 +292,8 @@
     "api": "GET papers/{id}",
     "test": "P23",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Second student denied records, PDF and deletion",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -303,8 +303,8 @@
     "api": "POST papers",
     "test": "P24",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "415",
     "evidence": "evaluation/test_results.json"
   },
   {
@@ -314,19 +314,19 @@
     "api": "POST subjects",
     "test": "P25",
     "limitations": "—",
-    "status": "blocked",
-    "actual": "Blocked by Atlas login at registration",
+    "status": "pass",
+    "actual": "Whitespace rejected",
     "evidence": "evaluation/test_results.json"
   },
   {
     "requirement": "Error handling",
-    "source": "webapp/lib/ai.ts",
+    "source": "webapp/lib/papers.ts",
     "route": "/papers",
     "api": "POST papers",
     "test": "P26",
-    "limitations": "Production failure check differs from local damaged PDF",
+    "limitations": "Damaged PDF rejected. The earlier outage screenshot is historical.",
     "status": "pass",
-    "actual": "Unavailable message on failed registration",
+    "actual": "422",
     "evidence": "evaluation/test_results.json"
   },
   {

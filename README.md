@@ -6,7 +6,7 @@
 
 ExamLens helps computer science students turn permitted past papers into a revision plan. A student can find recurring concepts across differently worded questions, check a source, give a written or spoken answer and revisit the feedback.
 
-**Production status, 17 December 2026.** The public site loads. The deployed inference service passed 17 checks. After redeployment, Atlas rejected the updated SRV credential, so live registration and signed-in study are currently blocked. The authenticated screenshots and 30 successful browser and API checks below use development storage. See [deployment evidence](evaluation/deployment_status.json) and [open dependencies](BLOCKERS.md).
+**Production verified on 18 December 2026 PKT.** All 30 live web checks and 17 hosted inference checks passed. Separate evaluator sessions confirmed role separation, Cloudinary document retrieval and MongoDB history. See [live results](evaluation/production_journey.json), [account checks](evaluation/evaluator_checks.json) and [limitations](evaluation/known_limitations.md). The report and video predate the database repair.
 
 ![Production home page](evaluation/screenshots/production/home.png)
 
@@ -24,13 +24,13 @@ Students often have multiple documents and limited time to turn them into practi
 4. Compare the response with the reference and review the proposed class. Rate feedback, select another eligible question or finish a session. History records attempts and supports search.
 5. Administrators maintain additional shared topics, questions, citations and references. They can inspect aggregate activity, rating totals and service versions. Personal records and documents remain owner-scoped.
 
-**Access.** Dedicated evaluator credentials belong in the private official university submission form. Production provisioning is pending. No passwords are published here. The repository is private by owner request. Arrange instructor access before submission.
+**Access.** Dedicated evaluator credentials belong in the private official university submission form. Both roles were verified. The student workspace contains a five-question demo and two attempts. No passwords are published here. The repository is private by owner request. Arrange instructor access before submission.
 
-| Local topic analysis | Local answer review |
+| Live topic analysis | Live answer review |
 |---|---|
-| ![Frequency analysis](evaluation/screenshots/local/analysis.png) | ![Written practice](evaluation/screenshots/local/written.png) |
+| ![Frequency analysis](evaluation/screenshots/production/analysis.png) | ![Written practice](evaluation/screenshots/production/written.png) |
 
-[Dashboard](evaluation/screenshots/local/dashboard.png) · [Mobile history](evaluation/screenshots/local/history-mobile.png) · [Transcript](evaluation/screenshots/local/speech.png) · [Administration](evaluation/screenshots/local/admin.png)
+[Dashboard](evaluation/screenshots/production/dashboard.png) · [Mobile history](evaluation/screenshots/production/history-mobile.png) · [Transcript](evaluation/screenshots/production/speech.png) · [Administration](evaluation/screenshots/production/admin.png)
 
 ## System design
 

@@ -8,15 +8,15 @@
   "voice_build": "READY",
   "grader_package_MB": 368.87,
   "voice_package_MB": 381.89,
-  "registration": "HTTP 503",
-  "atlas": "Updated SRV credential with explicit admin authentication database, TLS and percent encoding. Vercel runtime logs confirmed authentication failed.",
-  "cloudinary": "Authenticated PDF upload 200, signed read 200 with exact byte match, unsigned read 401, deletion confirmed 200",
+  "registration": "HTTP 201",
+  "atlas": "Authenticated. Live writes, edits, reads, new-session retrieval and test record deletion passed.",
+  "cloudinary": "Live authenticated PDF upload 201, fresh-session byte match, cross-user denial 404 and temporary paper removal passed.",
   "github": "private",
-  "last_probe": "2026-12-17T19:49:26.487373+00:00",
+  "last_probe": "2026-12-17T20:06:24.706233+00:00",
   "evaluator_login_probes": {
-    "student": 503,
-    "admin": 503,
-    "provisioned": false
+    "student": 200,
+    "admin": 200,
+    "provisioned": true
   },
   "web_redeploy": "READY",
   "models_endpoint": "HTTP 200, matches W02"

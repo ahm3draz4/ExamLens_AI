@@ -7,7 +7,7 @@
       "expected": "Public homepage",
       "actual": "Rendered desktop homepage",
       "status": "pass",
-      "timestamp": "2026-12-17T19:37:00.791200+00:00",
+      "timestamp": "2026-12-17T20:05:42.385304+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P01"
     },
@@ -17,7 +17,7 @@
       "expected": "No horizontal overflow",
       "actual": "360 px homepage fits",
       "status": "pass",
-      "timestamp": "2026-12-17T19:37:00.848273+00:00",
+      "timestamp": "2026-12-17T20:05:42.489627+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P27"
     },
@@ -27,27 +27,17 @@
       "expected": "Public explanation",
       "actual": "All steps available",
       "status": "pass",
-      "timestamp": "2026-12-17T19:37:01.188845+00:00",
+      "timestamp": "2026-12-17T20:05:42.696032+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P31"
-    },
-    {
-      "id": "P26",
-      "feature": "Failure handling",
-      "expected": "Safe message",
-      "actual": "Unavailable message on failed registration",
-      "status": "pass",
-      "timestamp": "2026-12-17T19:37:02.880006+00:00",
-      "environment": "https://examlens-ai.vercel.app",
-      "evidence": "production_journey.json#P26"
     },
     {
       "id": "P02",
       "feature": "Registration",
       "expected": "HTTP 201",
-      "actual": "503",
-      "status": "fail",
-      "timestamp": "2026-12-17T19:37:02.880306+00:00",
+      "actual": "201",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:43.787314+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P02"
     },
@@ -55,226 +45,261 @@
       "id": "P29",
       "feature": "Logout",
       "expected": "Session invalidated",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Profile returned 401",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:45.437161+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P29"
     },
     {
       "id": "P05",
       "feature": "Invalid login",
       "expected": "401",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "401",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:46.288228+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P05"
     },
     {
       "id": "P03",
       "feature": "Student login",
       "expected": "Student role",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Logged in",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:47.888122+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P03"
     },
     {
       "id": "P06",
       "feature": "Admin isolation",
       "expected": "403 and redirect",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Four methods denied, role unchanged and page redirected",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:50.088096+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P06"
     },
     {
       "id": "P07",
       "feature": "Create subject",
       "expected": "Subject persisted",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Read after create",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:52.678989+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P07"
     },
     {
       "id": "P08",
       "feature": "Edit subject",
       "expected": "Updated name",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Computer science",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:52.840140+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P08"
     },
     {
       "id": "P25",
       "feature": "Empty input",
       "expected": "400",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Whitespace rejected",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:52.986587+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P25"
     },
     {
       "id": "P24",
       "feature": "Invalid file",
       "expected": "415",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "415",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:53.151932+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P24"
+    },
+    {
+      "id": "P26",
+      "feature": "Worker rejection",
+      "expected": "422 without stack trace",
+      "actual": "422",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:53.601646+00:00",
+      "environment": "https://examlens-ai.vercel.app",
+      "evidence": "production_journey.json#P26"
     },
     {
       "id": "P10",
       "feature": "Paper upload",
       "expected": "201",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "201",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:54.850618+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P10"
     },
     {
       "id": "P11",
       "feature": "PDF extraction and download",
       "expected": "Five questions and matching original",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Original bytes match",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:56.045242+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P11"
     },
     {
       "id": "P12",
       "feature": "Topic classification",
       "expected": "Versioned predictions",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Operating System, Operating System, Computer Networks, Programming and Data Structure, Digital Logic",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:56.045533+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P12"
     },
     {
       "id": "P13",
       "feature": "Semantic links",
       "expected": "First two questions linked",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "semantic",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:56.046003+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P13"
     },
     {
       "id": "P14",
       "feature": "Topic counts",
       "expected": "Matches independent count",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "4 categories",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:05:56.940424+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P14"
     },
     {
       "id": "P15",
       "feature": "Written practice",
       "expected": "Saved written response",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "written",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:00.124171+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P15"
     },
     {
       "id": "P16",
       "feature": "AI feedback",
       "expected": "Version, class and feedback",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "grading-cpu-v3-5442a3f8-6fa536+review-v1 correct",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:00.125200+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P16"
     },
     {
       "id": "P17",
       "feature": "Simulated microphone",
       "expected": "Whisper transcript",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "faster-whisper-base.en-int8-3d3d5dee26 with synthetic English audio",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:08.973292+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P17"
     },
     {
       "id": "P18",
       "feature": "Transcript correction",
       "expected": "Submit revised text",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Saved edited text",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:09.266294+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P18"
     },
     {
       "id": "P19",
       "feature": "Adaptive follow-up",
       "expected": "Different eligible question",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Previous item excluded",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:09.784679+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P19"
     },
     {
       "id": "P21",
       "feature": "Dashboard",
       "expected": "Two attempts",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Two attempts after both modes",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:10.637066+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P21"
     },
     {
       "id": "P20",
       "feature": "Session results",
       "expected": "Two saved assessments",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Both modes persisted",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:10.637516+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P20"
     },
     {
       "id": "P22",
       "feature": "Persistence",
       "expected": "Two after login",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "History reopened after sign-out",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:13.437676+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P22"
     },
     {
       "id": "P23",
       "feature": "Cross-user access",
       "expected": "404",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Second student denied records, PDF and deletion",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:16.624864+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P23"
     },
     {
       "id": "P09",
       "feature": "Delete subject",
       "expected": "Cascades to paper",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Removed, subsequent read returned 404",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:19.888073+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P09"
     },
     {
       "id": "P04",
       "feature": "Admin login",
       "expected": "Admin role",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Authenticated administrator",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:21.749770+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P04"
     },
     {
       "id": "P28",
       "feature": "Admin dashboard",
       "expected": "Usage, service and shared bank management",
-      "actual": "Blocked by Atlas login at registration",
-      "status": "blocked",
+      "actual": "Overview, publish, edit and remove passed",
+      "status": "pass",
+      "timestamp": "2026-12-17T20:06:24.706233+00:00",
       "environment": "https://examlens-ai.vercel.app",
-      "timestamp": null
+      "evidence": "production_journey.json#P28"
     }
   ],
   "worker": [

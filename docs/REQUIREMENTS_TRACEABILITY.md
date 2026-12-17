@@ -1,6 +1,6 @@
 # Requirements traceability
 
-Web API paths are relative to /api. Model paths refer to the private worker. Blocked production cases have separate local outcomes in evaluation/local_journey.json. See PROJECT_REQUIREMENTS.md for guide pages.
+Web API paths are relative to /api. Model paths refer to the private worker. All 30 live web cases passed. Local results are separate. See [dedicated account checks](../evaluation/evaluator_checks.json). See PROJECT_REQUIREMENTS.md for guide pages.
 
 ## Evidence summary
 
@@ -17,34 +17,34 @@ Web API paths are relative to /api. Model paths refer to the private worker. Blo
 |---|---|---|---|---|---|---|---|---|
 |Problem and discovery|partial|docs/research.md|/|—|P01|Rendered desktop homepage|evaluation/test_results.json|Proposed audience. Interviews and approval pending|
 |Public introduction and help|pass|webapp/app/page.tsx|/how-it-works|—|P31|All steps available|evaluation/test_results.json|—|
-|Secure registration|fail|webapp/lib/auth.ts|/register|POST auth/register|P02|503|evaluation/test_results.json|Rate limit by email|
-|Session management|blocked|webapp/lib/auth.ts|/login|POST auth/logout|P29|Blocked by Atlas login at registration|evaluation/test_results.json|Single active session|
-|Student authentication|blocked|webapp/lib/auth.ts|/login|POST auth/login|P03|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Invalid credentials|blocked|webapp/lib/auth.ts|/login|POST auth/login|P05|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Role enforcement|blocked|webapp/lib/admin.ts|/admin|GET admin|P06|Blocked by Atlas login at registration|evaluation/test_results.json|One server-bound administrator|
-|Admin bank and monitored usage|blocked|webapp/components/Admin.tsx|/admin|POST, PATCH, DELETE admin|P28|Blocked by Atlas login at registration|evaluation/test_results.json|Aggregate data only|
-|Admin login|blocked|webapp/lib/auth.ts|/login|POST auth/login|P04|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Subject creation and reading|blocked|webapp/components/Library.tsx|/subjects|GET, POST subjects|P07|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Subject edit|blocked|webapp/app/api/[...route]/route.ts|/subjects|PATCH subjects/{id}|P08|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Subject removal|blocked|webapp/lib/papers.ts|/subjects|DELETE subjects/{id}|P09|Blocked by Atlas login at registration|evaluation/test_results.json|Cascade, no undo|
-|Document upload|blocked|webapp/lib/storage.ts|/papers|POST papers|P10|Blocked by Atlas login at registration|evaluation/test_results.json|PDF up to 4 MB|
-|Document extraction and retrieval|blocked|inference/documents.py|/papers|GET papers/{id}/file|P11|Blocked by Atlas login at registration|evaluation/test_results.json|Hosted OCR unavailable|
-|Editable questions and practice|blocked|webapp/components/Questions.tsx|/questions|PATCH questions/{id}|P15|Blocked by Atlas login at registration|evaluation/test_results.json|Reference needs verification|
-|Topic model|blocked|inference/classifier.py|/questions|POST analyze|P12|Blocked by Atlas login at registration|evaluation/test_results.json|Eight labels|
-|Repeated questions|blocked|inference/similarity.py|/analysis|POST analyze|P13|Blocked by Atlas login at registration|evaluation/test_results.json|Up to 100 semantic candidates|
-|Topic counts and priorities|blocked|webapp/lib/practice.ts|/analysis|GET stats|P14|Blocked by Atlas login at registration|evaluation/test_results.json|Heuristic weights|
-|Written practice|blocked|webapp/components/Practice.tsx|/written|POST grade|P15|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Automated feedback|blocked|inference/grader.py|/written|POST grade|P16|Blocked by Atlas login at registration|evaluation/test_results.json|Can misgrade. Self-review only|
-|Viva microphone|blocked|inference/speech.py|/viva|POST transcribe|P17|Blocked by Atlas login at registration|evaluation/test_results.json|Synthetic microphone|
-|Editable transcript|blocked|webapp/components/Practice.tsx|/viva|POST grade|P18|Blocked by Atlas login at registration|evaluation/test_results.json|English|
-|Adaptive follow-up|blocked|webapp/lib/practice.ts|/viva|POST viva/next|P19|Blocked by Atlas login at registration|evaluation/test_results.json|Selection from referenced questions|
-|Saved assessments|blocked|webapp/lib/store.ts|/history|GET history|P20|Blocked by Atlas login at registration|evaluation/test_results.json|Workspace bounded at 2 MiB|
-|Dashboard|blocked|webapp/components/Workspace.tsx|/dashboard|GET stats|P21|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Persistence|blocked|webapp/lib/store.ts|/history|GET history|P22|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Ownership|blocked|webapp/lib/papers.ts|/papers|GET papers/{id}|P23|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|File validation|blocked|webapp/lib/request.ts|/papers|POST papers|P24|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Input validation|blocked|webapp/lib/core.ts|/subjects|POST subjects|P25|Blocked by Atlas login at registration|evaluation/test_results.json|—|
-|Error handling|pass|webapp/lib/ai.ts|/papers|POST papers|P26|Unavailable message on failed registration|evaluation/test_results.json|Production failure check differs from local damaged PDF|
+|Secure registration|pass|webapp/lib/auth.ts|/register|POST auth/register|P02|201|evaluation/test_results.json|Rate limit by email|
+|Session management|pass|webapp/lib/auth.ts|/login|POST auth/logout|P29|Profile returned 401|evaluation/test_results.json|Single active session|
+|Student authentication|pass|webapp/lib/auth.ts|/login|POST auth/login|P03|Logged in|evaluation/test_results.json|—|
+|Invalid credentials|pass|webapp/lib/auth.ts|/login|POST auth/login|P05|401|evaluation/test_results.json|—|
+|Role enforcement|pass|webapp/lib/admin.ts|/admin|GET admin|P06|Four methods denied, role unchanged and page redirected|evaluation/test_results.json|One server-bound administrator|
+|Admin bank and monitored usage|pass|webapp/components/Admin.tsx|/admin|POST, PATCH, DELETE admin|P28|Overview, publish, edit and remove passed|evaluation/test_results.json|Aggregate data only|
+|Admin login|pass|webapp/lib/auth.ts|/login|POST auth/login|P04|Authenticated administrator|evaluation/test_results.json|—|
+|Subject creation and reading|pass|webapp/components/Library.tsx|/subjects|GET, POST subjects|P07|Read after create|evaluation/test_results.json|—|
+|Subject edit|pass|webapp/app/api/[...route]/route.ts|/subjects|PATCH subjects/{id}|P08|Computer science|evaluation/test_results.json|—|
+|Subject removal|pass|webapp/lib/papers.ts|/subjects|DELETE subjects/{id}|P09|Removed, subsequent read returned 404|evaluation/test_results.json|Cascade, no undo|
+|Document upload|pass|webapp/lib/storage.ts|/papers|POST papers|P10|201|evaluation/test_results.json|PDF up to 4 MB|
+|Document extraction and retrieval|pass|inference/documents.py|/papers|GET papers/{id}/file|P11|Original bytes match|evaluation/test_results.json|Hosted OCR unavailable|
+|Editable questions and practice|pass|webapp/components/Questions.tsx|/questions|PATCH questions/{id}|P15|written|evaluation/test_results.json|Reference needs verification|
+|Topic model|pass|inference/classifier.py|/questions|POST analyze|P12|Operating System, Operating System, Computer Networks, Programming and Data Structure, Digital Logic|evaluation/test_results.json|Eight labels|
+|Repeated questions|pass|inference/similarity.py|/analysis|POST analyze|P13|semantic|evaluation/test_results.json|Up to 100 semantic candidates|
+|Topic counts and priorities|pass|webapp/lib/practice.ts|/analysis|GET stats|P14|4 categories|evaluation/test_results.json|Heuristic weights|
+|Written practice|pass|webapp/components/Practice.tsx|/written|POST grade|P15|written|evaluation/test_results.json|—|
+|Automated feedback|pass|inference/grader.py|/written|POST grade|P16|grading-cpu-v3-5442a3f8-6fa536+review-v1 correct|evaluation/test_results.json|Can misgrade. Self-review only|
+|Viva microphone|pass|inference/speech.py|/viva|POST transcribe|P17|faster-whisper-base.en-int8-3d3d5dee26 with synthetic English audio|evaluation/test_results.json|Synthetic microphone|
+|Editable transcript|pass|webapp/components/Practice.tsx|/viva|POST grade|P18|Saved edited text|evaluation/test_results.json|English|
+|Adaptive follow-up|pass|webapp/lib/practice.ts|/viva|POST viva/next|P19|Previous item excluded|evaluation/test_results.json|Selection from referenced questions|
+|Saved assessments|pass|webapp/lib/store.ts|/history|GET history|P20|Both modes persisted|evaluation/test_results.json|Workspace bounded at 2 MiB|
+|Dashboard|pass|webapp/components/Workspace.tsx|/dashboard|GET stats|P21|Two attempts after both modes|evaluation/test_results.json|—|
+|Persistence|pass|webapp/lib/store.ts|/history|GET history|P22|History reopened after sign-out|evaluation/test_results.json|—|
+|Ownership|pass|webapp/lib/papers.ts|/papers|GET papers/{id}|P23|Second student denied records, PDF and deletion|evaluation/test_results.json|—|
+|File validation|pass|webapp/lib/request.ts|/papers|POST papers|P24|415|evaluation/test_results.json|—|
+|Input validation|pass|webapp/lib/core.ts|/subjects|POST subjects|P25|Whitespace rejected|evaluation/test_results.json|—|
+|Error handling|pass|webapp/lib/papers.ts|/papers|POST papers|P26|422|evaluation/test_results.json|Damaged PDF rejected. The earlier outage screenshot is historical.|
 |Responsive design|pass|webapp/app/globals.css|/|—|P27|360 px homepage fits|evaluation/test_results.json|Physical device checks pending|
 |Model availability|pass|inference/main.py|/health|GET /models|P30|200|evaluation/test_results.json|See W02 for versions|
 |Settings|local|webapp/components/Workspace.tsx|/settings|PATCH profile|B2|Profile preference persisted|docs/testing_report.md|Local browser only|

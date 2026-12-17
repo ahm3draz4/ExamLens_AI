@@ -1,0 +1,77 @@
+[
+  {
+    "check": "student login",
+    "actual": 200,
+    "timestamp": "2026-12-17T20:05:35.185574+00:00"
+  },
+  {
+    "check": "student role verified",
+    "actual": true,
+    "timestamp": "2026-12-17T20:05:35.658441+00:00"
+  },
+  {
+    "check": "student denied admin",
+    "actual": 403,
+    "timestamp": "2026-12-17T20:05:35.852724+00:00"
+  },
+  {
+    "check": "PDF upload",
+    "actual": 201,
+    "timestamp": "2026-12-17T20:05:47.652259+00:00"
+  },
+  {
+    "check": "questions",
+    "actual": 5,
+    "timestamp": "2026-12-17T20:05:47.980002+00:00"
+  },
+  {
+    "check": "written",
+    "actual": "correct",
+    "timestamp": "2026-12-17T20:05:49.030595+00:00"
+  },
+  {
+    "check": "viva",
+    "actual": "correct",
+    "timestamp": "2026-12-17T20:05:49.288576+00:00"
+  },
+  {
+    "check": "student login",
+    "actual": 200,
+    "timestamp": "2026-12-17T20:05:50.800894+00:00"
+  },
+  {
+    "check": "student role verified",
+    "actual": true,
+    "timestamp": "2026-12-17T20:05:51.243324+00:00"
+  },
+  {
+    "check": "independent browser PDF byte match",
+    "actual": true,
+    "timestamp": "2026-12-17T20:05:51.738672+00:00"
+  },
+  {
+    "check": "independent browser history",
+    "actual": 2,
+    "timestamp": "2026-12-17T20:05:52.452303+00:00"
+  },
+  {
+    "check": "admin login",
+    "actual": 200,
+    "timestamp": "2026-12-17T20:05:53.866733+00:00"
+  },
+  {
+    "check": "admin role verified",
+    "actual": true,
+    "timestamp": "2026-12-17T20:05:54.432372+00:00"
+  },
+  {
+    "check": "administrator overview",
+    "actual": 200,
+    "timestamp": "2026-12-17T20:06:03.645507+00:00"
+  },
+  {
+    "check": "admin denied personal PDF",
+    "actual": 404,
+    "timestamp": "2026-12-17T20:06:03.813945+00:00"
+  }
+]

@@ -9,7 +9,7 @@
 - [x] Submit one Kaggle run, recover checkpoint and compare validation performance.
 - [x] Test production Whisper and semantic matching.
 - [ ] Verify a hosted OCR runtime for scanned documents.
-- [ ] Verify Atlas and Cloudinary in production. Exercise all live features.
+- [x] Verify Atlas and Cloudinary in production and run the 30-case live journey.
 - [ ] Complete research, instructor approval, device tests, evaluator handoff, fully live recording and student review.
 - [x] Render the report, slides and narrated demo with local and live portions labeled.
 - [ ] Resolve private repository access with the instructor, upload the two files to Drive and verify sharing. The student submits the form.

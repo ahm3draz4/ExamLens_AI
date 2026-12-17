@@ -23,7 +23,7 @@ def note(i,feature,expected,actual,ok=True):
 def run(pw,tmp):
  wav=Path(tmp)/"test.wav"
  subprocess.run(['ffmpeg','-loglevel','error','-f','lavfi','-i',"flite=text='The last item added to the stack is the first item removed.':voice=slt",'-ar','48000','-ac','1',str(wav)],check=True)
- b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--disable-dev-shm-usage','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+str(wav)])
+ b=pw.chromium.launch(proxy={'server':os.environ['HTTPS_PROXY']} if live and os.getenv('HTTPS_PROXY') else None,executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--disable-dev-shm-usage','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+str(wav)])
  p=b.new_page(viewport={'width':1400,'height':920})
  p.set_default_timeout(60000)
  errs=[]
