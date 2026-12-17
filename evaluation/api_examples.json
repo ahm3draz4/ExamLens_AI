@@ -1,0 +1,367 @@
+{
+  "P30": {
+    "route": "/health",
+    "input": null,
+    "response": {
+      "status": "ok"
+    }
+  },
+  "W01": {
+    "route": "/models",
+    "input": null,
+    "response": {
+      "detail": "Authorization required"
+    }
+  },
+  "W02": {
+    "route": "/models",
+    "input": null,
+    "response": {
+      "topic_classifier": "classification-cpu-v3-1f866038-6fa536",
+      "answer_grader": "grading-cpu-v3-5442a3f8-6fa536",
+      "similarity": "all-MiniLM-L6-v2-onnx-1110a243fd",
+      "speech": "faster-whisper-base.en-int8-3d3d5dee26"
+    }
+  },
+  "W03": {
+    "route": "/grade",
+    "input": {},
+    "response": {
+      "detail": "Invalid input. Check required fields, types and lengths."
+    }
+  },
+  "W04": {
+    "route": "/extract",
+    "input": "bad.pdf",
+    "response": {
+      "detail": "Expected a PDF"
+    }
+  },
+  "W05": {
+    "route": "/extract",
+    "input": "sample.pdf",
+    "response": {
+      "text": "Computer science / Practice paper\r\nQ1. What four conditions must hold for deadlock in an operating system?\r\nQ2. Which four conditions are necessary for deadlock in an operating system?\r\nQ3. What does TCP provide to applications in a computer network?\r\nQ4. How does a stack remove its elements?\r\nQ5. When does a two-input XOR gate produce a 1?",
+      "pages": [
+        "Computer science / Practice paper\r\nQ1. What four conditions must hold for deadlock in an operating system?\r\nQ2. Which four conditions are necessary for deadlock in an operating system?\r\nQ3. What does TCP provide to applications in a computer network?\r\nQ4. How does a stack remove its elements?\r\nQ5. When does a two-input XOR gate produce a 1?"
+      ],
+      "incomplete_pages": []
+    }
+  },
+  "W06": {
+    "route": "/classify",
+    "input": {
+      "questions": [
+        "What four conditions must hold for deadlock in an operating system?",
+        "Which four conditions are necessary for deadlock in an operating system?",
+        "What is a stack?",
+        "Describe a TCP connection.",
+        "How do I compute the mean of five values?",
+        "123"
+      ]
+    },
+    "response": {
+      "items": [
+        {
+          "category": "Operating System",
+          "alternatives": [
+            "Computer Organization and Architecture",
+            "Digital Logic"
+          ],
+          "confidence": 0.9977456645921108,
+          "unsupported": false,
+          "model_version": "classification-cpu-v3-1f866038-6fa536"
+        },
+        {
+          "category": "Operating System",
+          "alternatives": [
+            "Computer Organization and Architecture",
+            "Digital Logic"
+          ],
+          "confidence": 0.9990313090899249,
+          "unsupported": false,
+          "model_version": "classification-cpu-v3-1f866038-6fa536"
+        },
+        {
+          "category": "Programming and Data Structure",
+          "alternatives": [
+            "Theory of Computation",
+            "Computer Organization and Architecture"
+          ],
+          "confidence": 0.7607329728244268,
+          "unsupported": false,
+          "model_version": "classification-cpu-v3-1f866038-6fa536"
+        },
+        {
+          "category": "Computer Networks",
+          "alternatives": [
+            "Theory of Computation",
+            "Digital Logic"
+          ],
+          "confidence": 0.8218746303384046,
+          "unsupported": false,
+          "model_version": "classification-cpu-v3-1f866038-6fa536"
+        },
+        {
+          "category": "Unknown",
+          "alternatives": [
+            "Mathematics",
+            "General Aptitude"
+          ],
+          "confidence": 0.2611366092477939,
+          "unsupported": true,
+          "model_version": "classification-cpu-v3-1f866038-6fa536"
+        },
+        {
+          "category": "Unknown",
+          "alternatives": [
+            "Computer Networks",
+            "Digital Logic"
+          ],
+          "confidence": 0.1889193566743433,
+          "unsupported": true,
+          "model_version": "classification-cpu-v3-1f866038-6fa536"
+        }
+      ]
+    }
+  },
+  "W07": {
+    "route": "/similarity",
+    "input": {
+      "texts": [
+        "What four conditions must hold for deadlock in an operating system?",
+        "Which four conditions are necessary for deadlock in an operating system?",
+        "What is a stack?",
+        "Describe a TCP connection.",
+        "How do I compute the mean of five values?",
+        "123"
+      ]
+    },
+    "response": {
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "score": 0.9757559509901812
+        }
+      ],
+      "model_version": "all-MiniLM-L6-v2-onnx-1110a243fd"
+    }
+  },
+  "G01": {
+    "route": "/grade",
+    "input": {
+      "question": "In which order does a stack remove items?",
+      "reference": "It uses last in first out. The newest item is removed first.",
+      "answer": "LIFO"
+    },
+    "response": {
+      "label": "correct",
+      "confidence": null,
+      "review_required": true,
+      "model_version": "grading-cpu-v3-5442a3f8-6fa536+reference-v2",
+      "feedback": "Your description matches the reference\u2019s LIFO ordering. Try tracing three insertions."
+    }
+  },
+  "G02": {
+    "route": "/grade",
+    "input": {
+      "question": "In which order does a stack remove items?",
+      "reference": "It uses last in first out. The newest item is removed first.",
+      "answer": "FIFO"
+    },
+    "response": {
+      "label": "incorrect",
+      "confidence": null,
+      "review_required": true,
+      "model_version": "grading-cpu-v3-5442a3f8-6fa536+reference-v2",
+      "feedback": "Check which end comes out first. Your order appears reversed."
+    }
+  },
+  "G03": {
+    "route": "/grade",
+    "input": {
+      "question": "In which order does a stack remove items?",
+      "reference": "It uses last in first out. The newest item is removed first.",
+      "answer": "We pop the most recently pushed element."
+    },
+    "response": {
+      "label": "correct",
+      "confidence": null,
+      "review_required": true,
+      "model_version": "grading-cpu-v3-5442a3f8-6fa536+reference-v2",
+      "feedback": "Your description matches the reference\u2019s LIFO ordering. Try tracing three insertions."
+    }
+  },
+  "G04": {
+    "route": "/grade",
+    "input": {
+      "question": "In which order does a stack remove items?",
+      "reference": "It uses last in first out. The newest item is removed first.",
+      "answer": "It does not use last in first out."
+    },
+    "response": {
+      "label": "incorrect",
+      "confidence": null,
+      "review_required": true,
+      "model_version": "grading-cpu-v3-5442a3f8-6fa536+reference-v2",
+      "feedback": "The negation reverses the ordering in the reference. Trace two insertions and a removal."
+    }
+  },
+  "G05": {
+    "route": "/grade",
+    "input": {
+      "question": "In which order does a stack remove items?",
+      "reference": "It uses last in first out. The newest item is removed first.",
+      "answer": "The oldest item is always removed first."
+    },
+    "response": {
+      "label": "incorrect",
+      "confidence": null,
+      "review_required": true,
+      "model_version": "grading-cpu-v3-5442a3f8-6fa536+reference-v2",
+      "feedback": "Check which end comes out first. Your order appears reversed."
+    }
+  },
+  "G06": {
+    "route": "/grade",
+    "input": {
+      "question": "In which order does a stack remove items?",
+      "reference": "It uses last in first out. The newest item is removed first.",
+      "answer": "A network is a collection of computers."
+    },
+    "response": {
+      "label": "incorrect",
+      "confidence": 0.5043844262709919,
+      "review_required": true,
+      "model_version": "grading-cpu-v3-5442a3f8-6fa536+review-v1",
+      "feedback": "The model is uncertain. Review your answer with the reference. A valid paraphrase may have been missed. Compare the meaning with the reference. Check whether your wording covers these reference terms: uses, newest, item."
+    }
+  },
+  "W08": {
+    "route": "/classify",
+    "input": {
+      "questions": [
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x"
+      ]
+    },
+    "response": {
+      "detail": "Invalid input. Check required fields, types and lengths."
+    }
+  },
+  "W09": {
+    "route": "/transcribe",
+    "input": "bad.wav",
+    "response": {
+      "detail": "Try a shorter, clearer recording."
+    }
+  },
+  "W10": {
+    "route": "/transcribe",
+    "input": "synthetic.wav",
+    "response": {
+      "text": "The last item added to the stack is the first item removed.",
+      "model_version": "faster-whisper-base.en-int8-3d3d5dee26"
+    }
+  }
+}

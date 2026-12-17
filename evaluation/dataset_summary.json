@@ -1,0 +1,113 @@
+{
+  "version": "v3",
+  "counts": {
+    "classification/test": 329,
+    "classification/train": 1630,
+    "classification/validation": 327,
+    "fine_topics/test": 443,
+    "fine_topics/train": 2213,
+    "fine_topics/validation": 442,
+    "grading/external_test": 0,
+    "grading/test": 1882,
+    "grading/test_unseen_domains": 4228,
+    "grading/train": 7659,
+    "grading/validation": 1614
+  },
+  "parquet_rows_compared": 18988,
+  "compared_columns": [
+    "question",
+    "provided_answer",
+    "reference_answer",
+    "grade",
+    "data_source",
+    "normalized_grade",
+    "weight"
+  ],
+  "v2_total": 21502,
+  "excluded": 735,
+  "v3_total": 20767,
+  "label_distributions": {
+    "topic_classifier": {
+      "train": {
+        "rows": 1630,
+        "groups": 1540,
+        "labels": {
+          "Computer Networks": 208,
+          "Operating System": 200,
+          "Mathematics": 211,
+          "General Aptitude": 208,
+          "Programming and Data Structure": 208,
+          "Computer Organization and Architecture": 179,
+          "Digital Logic": 210,
+          "Theory of Computation": 206
+        }
+      },
+      "validation": {
+        "rows": 327,
+        "groups": 308,
+        "labels": {
+          "Computer Networks": 41,
+          "Operating System": 41,
+          "Mathematics": 43,
+          "General Aptitude": 42,
+          "Programming and Data Structure": 41,
+          "Computer Organization and Architecture": 37,
+          "Digital Logic": 41,
+          "Theory of Computation": 41
+        }
+      },
+      "test": {
+        "rows": 329,
+        "groups": 311,
+        "labels": {
+          "Computer Networks": 42,
+          "Operating System": 41,
+          "Mathematics": 43,
+          "General Aptitude": 41,
+          "Programming and Data Structure": 42,
+          "Computer Organization and Architecture": 37,
+          "Digital Logic": 41,
+          "Theory of Computation": 42
+        }
+      }
+    },
+    "answer_grader": {
+      "train": {
+        "rows": 7659,
+        "groups": 142,
+        "labels": {
+          "0": 2161,
+          "2": 3271,
+          "1": 2227
+        }
+      },
+      "validation": {
+        "rows": 1614,
+        "groups": 27,
+        "labels": {
+          "1": 526,
+          "0": 447,
+          "2": 641
+        }
+      },
+      "test": {
+        "rows": 1882,
+        "groups": 25,
+        "labels": {
+          "0": 585,
+          "2": 757,
+          "1": 540
+        }
+      },
+      "test_unseen_domains": {
+        "rows": 4228,
+        "groups": 40,
+        "labels": {
+          "2": 1705,
+          "0": 1630,
+          "1": 893
+        }
+      }
+    }
+  }
+}

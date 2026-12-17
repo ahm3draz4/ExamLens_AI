@@ -111,3 +111,7 @@ All paths below have the `/api` prefix. Require a session and check private reco
 | POST | /transcribe, /grade | Convert audio to editable text or assess an answer |
 | GET | /history, /stats | Retrieve attempts or dashboard inputs |
 | POST | /feedback | Rate an owned assessment |
+
+## Administration and data separation
+
+A server-only ADMIN_ACCOUNT_ID refers to an existing account ID. A signed-in request must match that ID for /admin and every /api/admin operation. GET returns projected usage totals, counts of review flags and ratings, model versions and shared additions. POST creates an original shared question, PATCH /api/admin/{id} edits it and DELETE /api/admin/{id} removes it. A published item has a topic, question, verified reference and source. Only the published array is projected into student practice. The dashboard exposes no user roster, passwords or private files. The mobile layout stacks the summary, service status and editor.

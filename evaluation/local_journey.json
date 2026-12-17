@@ -1,0 +1,272 @@
+[
+  {
+    "id": "P01",
+    "feature": "Landing",
+    "expected": "Public homepage",
+    "actual": "Rendered desktop homepage",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:41.602644+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P27",
+    "feature": "Mobile",
+    "expected": "No horizontal overflow",
+    "actual": "360 px homepage fits",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:41.843799+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P31",
+    "feature": "Guide",
+    "expected": "Public explanation",
+    "actual": "All steps available",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:42.871024+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P02",
+    "feature": "Registration",
+    "expected": "HTTP 201",
+    "actual": "201",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:46.490805+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P29",
+    "feature": "Logout",
+    "expected": "Session invalidated",
+    "actual": "Profile returned 401",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:50.622581+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P05",
+    "feature": "Invalid login",
+    "expected": "401",
+    "actual": "401",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:53.796842+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P03",
+    "feature": "Student login",
+    "expected": "Student role",
+    "actual": "Logged in",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:00.364748+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P06",
+    "feature": "Admin isolation",
+    "expected": "403 and redirect",
+    "actual": "Four methods denied, role unchanged and page redirected",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:04.400783+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P07",
+    "feature": "Create subject",
+    "expected": "Subject persisted",
+    "actual": "Read after create",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:07.225781+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P08",
+    "feature": "Edit subject",
+    "expected": "Updated name",
+    "actual": "Computer science",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:07.260056+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P25",
+    "feature": "Empty input",
+    "expected": "400",
+    "actual": "Whitespace rejected",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:07.288164+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P24",
+    "feature": "Invalid file",
+    "expected": "415",
+    "actual": "415",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:07.314285+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P26",
+    "feature": "Worker rejection",
+    "expected": "422 without stack trace",
+    "actual": "422",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:07.675400+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P10",
+    "feature": "Paper upload",
+    "expected": "201",
+    "actual": "201",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:10.636234+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P11",
+    "feature": "PDF extraction and download",
+    "expected": "Five questions and matching original",
+    "actual": "Original bytes match",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:11.108783+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P12",
+    "feature": "Topic classification",
+    "expected": "Versioned predictions",
+    "actual": "Operating System, Operating System, Computer Networks, Programming and Data Structure, Digital Logic",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:11.109365+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P13",
+    "feature": "Semantic links",
+    "expected": "First two questions linked",
+    "actual": "semantic",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:11.110272+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P14",
+    "feature": "Topic counts",
+    "expected": "Matches independent count",
+    "actual": "4 categories",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:14.316462+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P15",
+    "feature": "Written practice",
+    "expected": "Saved written response",
+    "actual": "written",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:19.986344+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P16",
+    "feature": "AI feedback",
+    "expected": "Version, class and feedback",
+    "actual": "grading-cpu-v3-5442a3f8-6fa536+review-v1 correct",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:19.986864+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P17",
+    "feature": "Simulated microphone",
+    "expected": "Whisper transcript",
+    "actual": "faster-whisper-base.en-int8-3d3d5dee26 with synthetic English audio",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:29.812693+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P18",
+    "feature": "Transcript correction",
+    "expected": "Submit revised text",
+    "actual": "Saved edited text",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:30.109012+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P19",
+    "feature": "Adaptive follow-up",
+    "expected": "Different eligible question",
+    "actual": "Previous item excluded",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:30.439970+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P21",
+    "feature": "Dashboard",
+    "expected": "Two attempts",
+    "actual": "Two attempts after both modes",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:33.225865+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P20",
+    "feature": "Session results",
+    "expected": "Two saved assessments",
+    "actual": "Both modes persisted",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:33.233710+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P22",
+    "feature": "Persistence",
+    "expected": "Two after login",
+    "actual": "History reopened after sign-out",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:42.640396+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P23",
+    "feature": "Cross-user access",
+    "expected": "404",
+    "actual": "Second student denied records, PDF and deletion",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:23:52.062591+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P09",
+    "feature": "Delete subject",
+    "expected": "Cascades to paper",
+    "actual": "Removed, subsequent read returned 404",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:24:01.384635+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P04",
+    "feature": "Admin login",
+    "expected": "Admin role",
+    "actual": "Authenticated administrator",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:24:12.843224+00:00",
+    "environment": "http://127.0.0.1:3160"
+  },
+  {
+    "id": "P28",
+    "feature": "Admin dashboard",
+    "expected": "Usage, service and shared bank management",
+    "actual": "Overview, publish, edit and remove passed",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:24:15.944565+00:00",
+    "environment": "http://127.0.0.1:3160"
+  }
+]

@@ -1,12 +1,7 @@
-# AI-tool usage declaration • draft for student review
+# AI-tool disclosure for student review
 
-OpenAI ChatGPT and Codex assisted with analysis of the project brief and course guide, environment checks, dataset integrity checks, software generation, model training and evaluation scripts, test design, debugging, and drafting the accompanying documents and presentation. Codex agents performed substantial implementation and executed automated checks. This assistance should be disclosed in full.
+Ahmed Raza is the sole student on this project. He supplied the university guide, project direction, input package and service configuration. There are no additional team members. Personal implementation and review contributions beyond this record must be confirmed by the student.
 
-The draft persona, hypotheses and interview prompts are planning material. They are not participant evidence. Technical measurements must remain linked to their actual runs. Document additional tools, source material, student-authored changes and each collaborator’s contribution before submission.
+ChatGPT and Codex provided substantial assistance with project design, implementation, dataset integrity and licensing analysis, scripts, machine-learning training and evaluation, security and deployment troubleshooting, automated testing, drafting and packaging. Generated code was executed and checked as described in the evidence files. The demonstration uses FFmpeg Flite speech synthesis, browser automation and synthetic sample content. Pretrained MiniLM and Whisper and the DistilBERT experiment are documented separately.
 
-## Student review still required
-
-- Confirm the instructor permits the extent of AI assistance used. If needed, replace work outside that permission with your own implementation.
-- Review each component, explain its behavior, change it and retest. Exclude any code you cannot explain.
-- Check dataset licences, citations, access controls and limitations. Obtain informed consent for any user evidence.
-- Add the real member names, roles and review dates only in the authorized submission copy. Do not sign or claim approval on someone else’s behalf.
+A design persona is a hypothesis. No participant interviews, instructor approval, human test results or learning benefits are asserted. The student should verify course permission, add any additional tools and contributions, review each module, reproduce the tests and explain or modify the code independently before submission. This document does not certify personal review or instructor consent.

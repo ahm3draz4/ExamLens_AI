@@ -5,8 +5,9 @@
 - [x] Stage a train/validation-only Kaggle bundle locally.
 - [x] Build and exercise the study workflow with real CPU inference locally.
 - [x] Deploy two Vercel builds and verify ready state via API.
-- [ ] Verify Hugging Face model weight transfer.
+- [x] Verify Hugging Face model weight transfer.
 - [ ] Submit one Kaggle run, recover checkpoint and compare validation performance.
-- [ ] Test Whisper, semantic matching and production OCR.
+- [x] Test production Whisper and semantic matching.
+- [ ] Verify a hosted OCR runtime for scanned documents.
 - [ ] Verify Atlas and Cloudinary in production. Exercise all live features.
 - [ ] Complete research, instructor approval, device tests, evaluator handoff, recorded demo and student review.

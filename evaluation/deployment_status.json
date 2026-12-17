@@ -1,0 +1,16 @@
+{
+  "web_revision": "fcd654dc87ab799f3c83815b57667c1fcf15334e",
+  "worker_revision": "9738db098224887408d2726ba0c4f7bccf726cd8",
+  "live": "https://examlens-ai.vercel.app",
+  "inference": "https://examlens-ai-grader.vercel.app",
+  "web": "READY",
+  "inference_build": "READY",
+  "voice_build": "READY",
+  "grader_package_MB": 368.87,
+  "voice_package_MB": 381.89,
+  "registration": "HTTP 503",
+  "atlas": "authentication failed",
+  "cloudinary": "authenticated raw request, signed byte match, delete passed",
+  "github": "private",
+  "last_probe": "2026-12-17T14:34:52.512471+00:00"
+}

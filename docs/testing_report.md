@@ -21,3 +21,7 @@ Three Node test suites passed with no skips. [API cases](../webapp/tests/api.tes
 
 ## Outstanding evidence
 Run successful Whisper transcription, MiniLM semantic matching, failure injection for timeouts and malformed responses, scanned-page OCR, large paginated histories, every live endpoint, another browser, a slow network, a second physical device, mobile data and Wi-Fi. Observe at least five actual target users on the live link. Do not claim user impact from automated tests. The [frozen case study](evaluation/results.md) uses a subset of existing held-out results. The latest review policy uses only the validation set.
+
+## Superseding acceptance evidence · 17 December
+
+[Latest outcomes](../evaluation/test_results.json) and [production status](../evaluation/deployment_status.json) supersede the earlier R1–R3 observations. The hosted inference service passed 17 checks including Whisper, MiniLM, authorization and malformed requests. The original G05 synthetic contradiction was marked correct with a warning. The corrected deployed policy returned incorrect with mandatory review. The 30 local journey checks covered administration, cross-account denials, mobile, PDF, actual model outputs, a simulated microphone and corrected transcript. Authentication for the live application still requires Atlas recovery. Five-student research, physical devices, production OCR, throttled networks, timeout injection and complete production sign-in testing remain open.

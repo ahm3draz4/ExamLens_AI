@@ -53,3 +53,7 @@ All submission items below remain pending. Pages 27–31 and 35 specify what the
 - **Academic integrity and viva** Submit original work, credit significant sources, respect consent and licences, and declare each AI tool and its use. Every team member must be able to explain, modify and deploy the submitted code. Preserve the version on `main` at the deadline. Later fixes count only with explicit instructor permission.
 
 **Schedule and marking** Pages 1, 29 and 30 leave exact dates and weights to the instructor. The suggested milestones are proposal approval in week 3, a live midterm demonstration in week 8 and final submission in week 15, followed by viva in week 16. The indicative 100 marks comprise problem 10, AI 20, full-stack functionality 20, deployment 10, UI/UX 10, code and Git 5, security 5, testing 5, documentation 5 and demo, presentation and viva 10.
+
+## Current evidence
+
+The tables above are the dated initial plan. Consult [the updated implementation matrix](REQUIREMENTS_TRACEABILITY.md), [service verification](../ENVIRONMENT_STATUS.md) and [run records](../evaluation/test_results.json) for the latest evidence and failures.

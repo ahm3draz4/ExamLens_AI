@@ -1,0 +1,1287 @@
+{
+  "topic_classifier": {
+    "task": "topic_classifier",
+    "corpus": "classification",
+    "seed": 2468,
+    "input_hashes": {
+      "train": "1f8660386559cd67e2643906c629f974555c65b468bfe01cc7ad23b293738202",
+      "validation": "e74fd3db710e05af35a68f962d16226949168e5737faaf58358e3ba3fa87478a",
+      "test": "0f8c8557efc98b2a0be985c6c51514d0d9400841c3ce78431421818dc6b06f80"
+    },
+    "splits": {
+      "train": {
+        "rows": 1630,
+        "groups": 1540,
+        "labels": {
+          "Computer Networks": 208,
+          "Operating System": 200,
+          "Mathematics": 211,
+          "General Aptitude": 208,
+          "Programming and Data Structure": 208,
+          "Computer Organization and Architecture": 179,
+          "Digital Logic": 210,
+          "Theory of Computation": 206
+        }
+      },
+      "validation": {
+        "rows": 327,
+        "groups": 308,
+        "labels": {
+          "Computer Networks": 41,
+          "Operating System": 41,
+          "Mathematics": 43,
+          "General Aptitude": 42,
+          "Programming and Data Structure": 41,
+          "Computer Organization and Architecture": 37,
+          "Digital Logic": 41,
+          "Theory of Computation": 41
+        }
+      },
+      "test": {
+        "rows": 329,
+        "groups": 311,
+        "labels": {
+          "Computer Networks": 42,
+          "Operating System": 41,
+          "Mathematics": 43,
+          "General Aptitude": 41,
+          "Programming and Data Structure": 42,
+          "Computer Organization and Architecture": 37,
+          "Digital Logic": 41,
+          "Theory of Computation": 42
+        }
+      }
+    },
+    "version": "classification-cpu-v3-1f866038-6fa536",
+    "chosen": "word+char / NB 0.1",
+    "classes": [
+      "Computer Networks",
+      "Computer Organization and Architecture",
+      "Digital Logic",
+      "General Aptitude",
+      "Mathematics",
+      "Operating System",
+      "Programming and Data Structure",
+      "Theory of Computation"
+    ],
+    "temperature": 1.7525738429350206,
+    "review_threshold": 0.6,
+    "validation_logloss_before": 0.3271188356002769,
+    "validation_candidates": [
+      {
+        "model": "majority",
+        "accuracy": 0.13149847094801223,
+        "macro_f1": 0.029054054054054056,
+        "weighted_f1": 0.030564509463592033
+      },
+      {
+        "model": "word / NB 0.1",
+        "accuracy": 0.8990825688073395,
+        "macro_f1": 0.898983068465103,
+        "weighted_f1": 0.8981709481292326
+      },
+      {
+        "model": "word / LR 4",
+        "accuracy": 0.8990825688073395,
+        "macro_f1": 0.8996954311806409,
+        "weighted_f1": 0.8991558045288116
+      },
+      {
+        "model": "word / balanced LR 6",
+        "accuracy": 0.9051987767584098,
+        "macro_f1": 0.9057047066754382,
+        "weighted_f1": 0.9050911230683405
+      },
+      {
+        "model": "word / SVM 0.5 uniform",
+        "accuracy": 0.908256880733945,
+        "macro_f1": 0.9088964560008226,
+        "weighted_f1": 0.9082703422319579
+      },
+      {
+        "model": "word / SVM 2 uniform",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9120610129628479,
+        "weighted_f1": 0.9115219970920206
+      },
+      {
+        "model": "word / SVM 1 balanced",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9117847786793205,
+        "weighted_f1": 0.9112662411639778
+      },
+      {
+        "model": "word / SVM 4 balanced",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.912089987196866,
+        "weighted_f1": 0.9114960677116464
+      },
+      {
+        "model": "char / NB 0.1",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9111044571791533,
+        "weighted_f1": 0.9112309077705267
+      },
+      {
+        "model": "char / LR 4",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9109668168091529,
+        "weighted_f1": 0.9111883475615398
+      },
+      {
+        "model": "char / balanced LR 6",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9109668168091529,
+        "weighted_f1": 0.9111883475615398
+      },
+      {
+        "model": "char / SVM 0.5 uniform",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9114927547218779,
+        "weighted_f1": 0.9114918919174344
+      },
+      {
+        "model": "char / SVM 2 uniform",
+        "accuracy": 0.908256880733945,
+        "macro_f1": 0.9091647478487466,
+        "weighted_f1": 0.9088973203638611
+      },
+      {
+        "model": "char / SVM 1 balanced",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9116212358488744,
+        "weighted_f1": 0.9115142195881017
+      },
+      {
+        "model": "char / SVM 4 balanced",
+        "accuracy": 0.9051987767584098,
+        "macro_f1": 0.9060689677464382,
+        "weighted_f1": 0.9057510752069595
+      },
+      {
+        "model": "word+char / NB 0.1",
+        "accuracy": 0.9235474006116208,
+        "macro_f1": 0.923178364045491,
+        "weighted_f1": 0.9229729125888687
+      },
+      {
+        "model": "word+char / LR 4",
+        "accuracy": 0.9113149847094801,
+        "macro_f1": 0.9108120584269082,
+        "weighted_f1": 0.9109252344456156
+      },
+      {
+        "model": "word+char / balanced LR 6",
+        "accuracy": 0.9143730886850153,
+        "macro_f1": 0.9138892906180642,
+        "weighted_f1": 0.9140731138912539
+      },
+      {
+        "model": "word+char / SVM 0.5 uniform",
+        "accuracy": 0.9143730886850153,
+        "macro_f1": 0.9137295997095431,
+        "weighted_f1": 0.9138713546499742
+      },
+      {
+        "model": "word+char / SVM 2 uniform",
+        "accuracy": 0.9143730886850153,
+        "macro_f1": 0.9137962561320628,
+        "weighted_f1": 0.9139021234467237
+      },
+      {
+        "model": "word+char / SVM 1 balanced",
+        "accuracy": 0.9174311926605505,
+        "macro_f1": 0.9167561793596901,
+        "weighted_f1": 0.9169476291192722
+      },
+      {
+        "model": "word+char / SVM 4 balanced",
+        "accuracy": 0.9174311926605505,
+        "macro_f1": 0.9170258146936813,
+        "weighted_f1": 0.9172870249017039
+      }
+    ],
+    "sha256": "8bbc843fae8cc4b6174983a48ef07c0a1f356078a1b33fd9028083178f806dfa",
+    "artifact_bytes": 1998927,
+    "reload_equivalence": true,
+    "validation": {
+      "accuracy": 0.9235474006116208,
+      "macro_f1": 0.923178364045491,
+      "weighted_f1": 0.9229729125888687,
+      "n": 327,
+      "confusion_matrix": [
+        [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          34,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          39,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          34,
+          5,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          41,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          38,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          2,
+          2,
+          35,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          41
+        ]
+      ],
+      "per_class": {
+        "Computer Networks": {
+          "precision": 0.9523809523809523,
+          "recall": 0.975609756097561,
+          "f1-score": 0.963855421686747,
+          "support": 41.0
+        },
+        "Computer Organization and Architecture": {
+          "precision": 0.918918918918919,
+          "recall": 0.918918918918919,
+          "f1-score": 0.918918918918919,
+          "support": 37.0
+        },
+        "Digital Logic": {
+          "precision": 0.9512195121951219,
+          "recall": 0.9512195121951219,
+          "f1-score": 0.9512195121951219,
+          "support": 41.0
+        },
+        "General Aptitude": {
+          "precision": 0.9714285714285714,
+          "recall": 0.8095238095238095,
+          "f1-score": 0.8831168831168831,
+          "support": 42.0
+        },
+        "Mathematics": {
+          "precision": 0.8541666666666666,
+          "recall": 0.9534883720930233,
+          "f1-score": 0.9010989010989011,
+          "support": 43.0
+        },
+        "Operating System": {
+          "precision": 0.926829268292683,
+          "recall": 0.926829268292683,
+          "f1-score": 0.926829268292683,
+          "support": 41.0
+        },
+        "Programming and Data Structure": {
+          "precision": 0.875,
+          "recall": 0.8536585365853658,
+          "f1-score": 0.8641975308641975,
+          "support": 41.0
+        },
+        "Theory of Computation": {
+          "precision": 0.9534883720930233,
+          "recall": 1.0,
+          "f1-score": 0.9761904761904762,
+          "support": 41.0
+        }
+      },
+      "macro_precision": 0.9254290327469923,
+      "macro_recall": 0.9236560217133104,
+      "ece_10_bins": 0.03908388207166488,
+      "log_loss": 0.2719894481227506,
+      "multiclass_brier": 0.12447988311282195,
+      "review_fraction": 0.08868501529051988,
+      "by_source": {
+        "GATE CSE": {
+          "n": 327,
+          "accuracy": 0.9235474006116208,
+          "macro_f1": 0.923178364045491,
+          "weighted_f1": 0.9229729125888687
+        }
+      }
+    },
+    "latency_ms_single": {
+      "n": 50,
+      "median": 11.475947999999999,
+      "p95": 34.04930539999999
+    },
+    "test": {
+      "accuracy": 0.8936170212765957,
+      "macro_f1": 0.8914530618446557,
+      "weighted_f1": 0.8914447386583263,
+      "n": 329,
+      "confusion_matrix": [
+        [
+          42,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          34,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          39,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          28,
+          6,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          35,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          0,
+          1,
+          0,
+          37,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          1,
+          37,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          42
+        ]
+      ],
+      "per_class": {
+        "Computer Networks": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 42.0
+        },
+        "Computer Organization and Architecture": {
+          "precision": 0.85,
+          "recall": 0.918918918918919,
+          "f1-score": 0.8831168831168831,
+          "support": 37.0
+        },
+        "Digital Logic": {
+          "precision": 0.9512195121951219,
+          "recall": 0.9512195121951219,
+          "f1-score": 0.9512195121951219,
+          "support": 41.0
+        },
+        "General Aptitude": {
+          "precision": 0.875,
+          "recall": 0.6829268292682927,
+          "f1-score": 0.7671232876712328,
+          "support": 41.0
+        },
+        "Mathematics": {
+          "precision": 0.7954545454545454,
+          "recall": 0.813953488372093,
+          "f1-score": 0.8045977011494253,
+          "support": 43.0
+        },
+        "Operating System": {
+          "precision": 0.925,
+          "recall": 0.9024390243902439,
+          "f1-score": 0.9135802469135802,
+          "support": 41.0
+        },
+        "Programming and Data Structure": {
+          "precision": 0.8809523809523809,
+          "recall": 0.8809523809523809,
+          "f1-score": 0.8809523809523809,
+          "support": 42.0
+        },
+        "Theory of Computation": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 42.0
+        }
+      },
+      "macro_precision": 0.8930366381585894,
+      "macro_recall": 0.8938012692621314,
+      "ece_10_bins": 0.03386514594898864,
+      "log_loss": 0.3649255574905747,
+      "multiclass_brier": 0.1679519303532561,
+      "review_fraction": 0.1094224924012158,
+      "by_source": {
+        "GATE CSE": {
+          "n": 329,
+          "accuracy": 0.8936170212765957,
+          "macro_f1": 0.8914530618446557,
+          "weighted_f1": 0.8914447386583263
+        }
+      }
+    }
+  },
+  "answer_grader": {
+    "task": "answer_grader",
+    "corpus": "grading",
+    "seed": 2468,
+    "input_hashes": {
+      "train": "5442a3f892a5ad41c740c55a94774f0868349c32d9c4f2295187d2678ec7339e",
+      "validation": "694cd3d38c2ef064589a6b4515051661a7c38149e24e41514ed3a21d988feca5",
+      "test": "3ebbae16db3ec7cd0afd48c2eb8481c19430d45a217d8fcab2fcf06d4bd2dc43",
+      "test_unseen_domains": "80d9d6c20332ea27c0c9fd77393ff82927d26d3530ee1c3f0ca991b2636e48e6"
+    },
+    "splits": {
+      "train": {
+        "rows": 7659,
+        "groups": 142,
+        "labels": {
+          "0": 2161,
+          "2": 3271,
+          "1": 2227
+        }
+      },
+      "validation": {
+        "rows": 1614,
+        "groups": 27,
+        "labels": {
+          "1": 526,
+          "0": 447,
+          "2": 641
+        }
+      },
+      "test": {
+        "rows": 1882,
+        "groups": 25,
+        "labels": {
+          "0": 585,
+          "2": 757,
+          "1": 540
+        }
+      },
+      "test_unseen_domains": {
+        "rows": 4228,
+        "groups": 40,
+        "labels": {
+          "2": 1705,
+          "0": 1630,
+          "1": 893
+        }
+      }
+    },
+    "version": "grading-cpu-v3-5442a3f8-6fa536",
+    "chosen": "answer / boosting balanced",
+    "classes": [
+      0,
+      1,
+      2
+    ],
+    "temperature": 1.7032386894982954,
+    "review_threshold": 0.6,
+    "validation_logloss_before": 1.033143040378943,
+    "validation_candidates": [
+      {
+        "model": "majority",
+        "accuracy": 0.39714993804213133,
+        "macro_f1": 0.18950480413895046,
+        "weighted_f1": 0.22578546366741123
+      },
+      {
+        "model": "answer / TF-IDF cosine LR",
+        "accuracy": 0.4919454770755886,
+        "macro_f1": 0.3824125134850987,
+        "weighted_f1": 0.39491007139438666
+      },
+      {
+        "model": "answer / LR",
+        "accuracy": 0.5173482032218092,
+        "macro_f1": 0.4634942172874754,
+        "weighted_f1": 0.47195988209383505
+      },
+      {
+        "model": "answer / balanced LR",
+        "accuracy": 0.4993804213135068,
+        "macro_f1": 0.4732389055174607,
+        "weighted_f1": 0.47885427364884964
+      },
+      {
+        "model": "answer / balanced SVM",
+        "accuracy": 0.5086741016109045,
+        "macro_f1": 0.457265623542847,
+        "weighted_f1": 0.4657689332851674
+      },
+      {
+        "model": "answer / boosting uniform",
+        "accuracy": 0.5037174721189591,
+        "macro_f1": 0.47504978153456595,
+        "weighted_f1": 0.4814020731871105
+      },
+      {
+        "model": "answer / boosting balanced",
+        "accuracy": 0.5136307311028501,
+        "macro_f1": 0.5034800523427593,
+        "weighted_f1": 0.5072674039813314
+      }
+    ],
+    "grade_names": [
+      "incorrect",
+      "partial",
+      "correct"
+    ],
+    "sha256": "2fb670ed98f5f3c749c3754fe784dc9c26d4fe7ca77a0cf5992ca3e161669528",
+    "artifact_bytes": 11730549,
+    "reload_equivalence": true,
+    "validation": {
+      "accuracy": 0.5136307311028501,
+      "macro_f1": 0.5034800523427593,
+      "weighted_f1": 0.5072674039813314,
+      "n": 1614,
+      "confusion_matrix": [
+        [
+          269,
+          77,
+          101
+        ],
+        [
+          172,
+          174,
+          180
+        ],
+        [
+          86,
+          169,
+          386
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.5104364326375711,
+          "recall": 0.6017897091722595,
+          "f1-score": 0.5523613963039015,
+          "support": 447.0
+        },
+        "1": {
+          "precision": 0.4142857142857143,
+          "recall": 0.33079847908745247,
+          "f1-score": 0.3678646934460888,
+          "support": 526.0
+        },
+        "2": {
+          "precision": 0.5787106446776612,
+          "recall": 0.6021840873634945,
+          "f1-score": 0.5902140672782875,
+          "support": 641.0
+        }
+      },
+      "macro_precision": 0.5011442638669822,
+      "macro_recall": 0.5115907585410688,
+      "ece_10_bins": 0.015420828980820821,
+      "log_loss": 0.9945509239256694,
+      "multiclass_brier": 0.5957218415880984,
+      "review_fraction": 0.8308550185873605,
+      "by_source": {
+        "SAF": {
+          "n": 385,
+          "accuracy": 0.5948051948051948,
+          "macro_f1": 0.4331139866967388,
+          "weighted_f1": 0.5826263840939083
+        },
+        "beetle": {
+          "n": 432,
+          "accuracy": 0.4652777777777778,
+          "macro_f1": 0.3940120546099339,
+          "weighted_f1": 0.4047142189825876
+        },
+        "sciEntsBank": {
+          "n": 797,
+          "accuracy": 0.5006273525721455,
+          "macro_f1": 0.46639315126146,
+          "weighted_f1": 0.4814608525187256
+        }
+      }
+    },
+    "latency_ms_single": {
+      "n": 50,
+      "median": 18.254223,
+      "p95": 24.204963499999998
+    },
+    "test": {
+      "accuracy": 0.4628055260361318,
+      "macro_f1": 0.4596682713441824,
+      "weighted_f1": 0.4635584948198413,
+      "n": 1882,
+      "confusion_matrix": [
+        [
+          303,
+          142,
+          140
+        ],
+        [
+          123,
+          218,
+          199
+        ],
+        [
+          190,
+          217,
+          350
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.49188311688311687,
+          "recall": 0.517948717948718,
+          "f1-score": 0.5045795170691091,
+          "support": 585.0
+        },
+        "1": {
+          "precision": 0.3778162911611785,
+          "recall": 0.40370370370370373,
+          "f1-score": 0.39033124440465533,
+          "support": 540.0
+        },
+        "2": {
+          "precision": 0.5079825834542816,
+          "recall": 0.4623513870541612,
+          "f1-score": 0.48409405255878285,
+          "support": 757.0
+        }
+      },
+      "macro_precision": 0.45922733049952563,
+      "macro_recall": 0.4613346029021943,
+      "ece_10_bins": 0.06110582064467725,
+      "log_loss": 1.0331271230851227,
+      "multiclass_brier": 0.6298386181167381,
+      "review_fraction": 0.7492029755579172,
+      "by_source": {
+        "SAF": {
+          "n": 360,
+          "accuracy": 0.35,
+          "macro_f1": 0.3850288938604156,
+          "weighted_f1": 0.3543236524044948
+        },
+        "beetle": {
+          "n": 819,
+          "accuracy": 0.46886446886446886,
+          "macro_f1": 0.43072802551026834,
+          "weighted_f1": 0.4595114513430996
+        },
+        "sciEntsBank": {
+          "n": 703,
+          "accuracy": 0.5135135135135135,
+          "macro_f1": 0.5133606095402553,
+          "weighted_f1": 0.5221858384129129
+        }
+      }
+    },
+    "test_unseen_domains": {
+      "accuracy": 0.5825449385052034,
+      "macro_f1": 0.5495333378015933,
+      "weighted_f1": 0.5790586840693719,
+      "n": 4228,
+      "confusion_matrix": [
+        [
+          1081,
+          258,
+          291
+        ],
+        [
+          269,
+          323,
+          301
+        ],
+        [
+          457,
+          189,
+          1059
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.5982291090204759,
+          "recall": 0.6631901840490797,
+          "f1-score": 0.6290369508292115,
+          "support": 1630.0
+        },
+        "1": {
+          "precision": 0.41948051948051945,
+          "recall": 0.3617021276595745,
+          "f1-score": 0.38845460012026456,
+          "support": 893.0
+        },
+        "2": {
+          "precision": 0.6414294367050273,
+          "recall": 0.6211143695014663,
+          "f1-score": 0.6311084624553039,
+          "support": 1705.0
+        }
+      },
+      "macro_precision": 0.5530463550686742,
+      "macro_recall": 0.5486688937367068,
+      "ece_10_bins": 0.08004992112320694,
+      "log_loss": 0.9276042736749153,
+      "multiclass_brier": 0.5514411284422864,
+      "review_fraction": 0.8226111636707664,
+      "by_source": {
+        "sciEntsBank": {
+          "n": 4228,
+          "accuracy": 0.5825449385052034,
+          "macro_f1": 0.5495333378015933,
+          "weighted_f1": 0.5790586840693719
+        }
+      }
+    },
+    "external_test": {
+      "status": "not evaluated, use rights pending"
+    }
+  },
+  "dataset": "v3",
+  "inference_revision": "9738db098224887408d2726ba0c4f7bccf726cd8",
+  "review": {
+    "split": "validation",
+    "n": 1614,
+    "baseline_f1": 0.5034800523427593,
+    "review_flags": 504,
+    "best": {
+      "weights": [
+        1,
+        1,
+        0.9
+      ],
+      "macro_f1": 0.5046773896933096,
+      "accuracy": 0.509913258983891,
+      "matrix": [
+        [
+          281,
+          86,
+          80
+        ],
+        [
+          186,
+          191,
+          149
+        ],
+        [
+          99,
+          191,
+          351
+        ]
+      ]
+    },
+    "candidates": [
+      {
+        "weights": [
+          1,
+          1,
+          1
+        ],
+        "macro_f1": 0.5034800523427593,
+        "accuracy": 0.5136307311028501,
+        "matrix": [
+          [
+            269,
+            77,
+            101
+          ],
+          [
+            172,
+            174,
+            180
+          ],
+          [
+            86,
+            169,
+            386
+          ]
+        ]
+      },
+      {
+        "weights": [
+          1,
+          1,
+          0.9
+        ],
+        "macro_f1": 0.5046773896933096,
+        "accuracy": 0.509913258983891,
+        "matrix": [
+          [
+            281,
+            86,
+            80
+          ],
+          [
+            186,
+            191,
+            149
+          ],
+          [
+            99,
+            191,
+            351
+          ]
+        ]
+      },
+      {
+        "weights": [
+          1,
+          1,
+          1.1
+        ],
+        "macro_f1": 0.5034015289043304,
+        "accuracy": 0.5198265179677819,
+        "matrix": [
+          [
+            255,
+            73,
+            119
+          ],
+          [
+            160,
+            161,
+            205
+          ],
+          [
+            76,
+            142,
+            423
+          ]
+        ]
+      },
+      {
+        "weights": [
+          1,
+          1,
+          0.8
+        ],
+        "macro_f1": 0.49345323453241163,
+        "accuracy": 0.49566294919454773,
+        "matrix": [
+          [
+            292,
+            96,
+            59
+          ],
+          [
+            203,
+            199,
+            124
+          ],
+          [
+            122,
+            210,
+            309
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.9,
+          1,
+          1
+        ],
+        "macro_f1": 0.49361403089881534,
+        "accuracy": 0.5037174721189591,
+        "matrix": [
+          [
+            239,
+            93,
+            115
+          ],
+          [
+            152,
+            178,
+            196
+          ],
+          [
+            67,
+            178,
+            396
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.9,
+          1,
+          0.9
+        ],
+        "macro_f1": 0.5005664076801496,
+        "accuracy": 0.5049566294919455,
+        "matrix": [
+          [
+            253,
+            102,
+            92
+          ],
+          [
+            166,
+            199,
+            161
+          ],
+          [
+            75,
+            203,
+            363
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.9,
+          1,
+          1.1
+        ],
+        "macro_f1": 0.4928267470787555,
+        "accuracy": 0.509913258983891,
+        "matrix": [
+          [
+            225,
+            88,
+            134
+          ],
+          [
+            140,
+            165,
+            221
+          ],
+          [
+            58,
+            150,
+            433
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.9,
+          1,
+          0.8
+        ],
+        "macro_f1": 0.4981746052937523,
+        "accuracy": 0.49876084262701365,
+        "matrix": [
+          [
+            266,
+            112,
+            69
+          ],
+          [
+            177,
+            210,
+            139
+          ],
+          [
+            87,
+            225,
+            329
+          ]
+        ]
+      },
+      {
+        "weights": [
+          1.1,
+          1,
+          1
+        ],
+        "macro_f1": 0.49999126193370724,
+        "accuracy": 0.5111524163568774,
+        "matrix": [
+          [
+            286,
+            71,
+            90
+          ],
+          [
+            193,
+            166,
+            167
+          ],
+          [
+            107,
+            161,
+            373
+          ]
+        ]
+      },
+      {
+        "weights": [
+          1.1,
+          1,
+          0.9
+        ],
+        "macro_f1": 0.4981986230126252,
+        "accuracy": 0.5043370508054523,
+        "matrix": [
+          [
+            299,
+            79,
+            69
+          ],
+          [
+            210,
+            183,
+            133
+          ],
+          [
+            127,
+            182,
+            332
+          ]
+        ]
+      },
+      {
+        "weights": [
+          1.1,
+          1,
+          1.1
+        ],
+        "macro_f1": 0.5034533198023642,
+        "accuracy": 0.5204460966542751,
+        "matrix": [
+          [
+            275,
+            67,
+            105
+          ],
+          [
+            180,
+            154,
+            192
+          ],
+          [
+            94,
+            136,
+            411
+          ]
+        ]
+      },
+      {
+        "weights": [
+          1.1,
+          1,
+          0.8
+        ],
+        "macro_f1": 0.49132511257676076,
+        "accuracy": 0.4950433705080545,
+        "matrix": [
+          [
+            308,
+            87,
+            52
+          ],
+          [
+            228,
+            191,
+            107
+          ],
+          [
+            141,
+            200,
+            300
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.8,
+          1,
+          1
+        ],
+        "macro_f1": 0.48585717452390176,
+        "accuracy": 0.4962825278810409,
+        "matrix": [
+          [
+            211,
+            104,
+            132
+          ],
+          [
+            127,
+            186,
+            213
+          ],
+          [
+            50,
+            187,
+            404
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.8,
+          1,
+          0.9
+        ],
+        "macro_f1": 0.49586516707900613,
+        "accuracy": 0.5,
+        "matrix": [
+          [
+            226,
+            113,
+            108
+          ],
+          [
+            141,
+            209,
+            176
+          ],
+          [
+            54,
+            215,
+            372
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.8,
+          1,
+          1.1
+        ],
+        "macro_f1": 0.4859633786532176,
+        "accuracy": 0.5037174721189591,
+        "matrix": [
+          [
+            199,
+            96,
+            152
+          ],
+          [
+            115,
+            173,
+            238
+          ],
+          [
+            42,
+            158,
+            441
+          ]
+        ]
+      },
+      {
+        "weights": [
+          0.8,
+          1,
+          0.8
+        ],
+        "macro_f1": 0.4972311396245983,
+        "accuracy": 0.4969021065675341,
+        "matrix": [
+          [
+            242,
+            123,
+            82
+          ],
+          [
+            156,
+            221,
+            149
+          ],
+          [
+            62,
+            240,
+            339
+          ]
+        ]
+      }
+    ]
+  },
+  "training": {
+    "topic": "TF-IDF word (1,2) + char_wb (3,5), MultinomialNB alpha=0.1",
+    "answer": "balanced HistGradientBoosting, max_iter 100, lr 0.06, max_leaf_nodes 15, min_samples_leaf 30, l2=1.0"
+  }
+}

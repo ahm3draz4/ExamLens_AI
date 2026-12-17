@@ -47,3 +47,6 @@ Pushed worker and admin implementation through fcd654d to private main. Confirme
 
 ## 17 December · submission checkpoint
 Rendered and inspected the four-page IEEEtran conference report and ten-slide presentation. Narrated browser video runs 263.13 seconds. The live public pages and local signed-in workflows are individually labeled. Real microphone simulation and Whisper transcription are included. A production diagnostic identified a contradictory high-risk class on the synthetic reversed stack probe. Tightened review rules and verified validation macro F1 unchanged. Next check the latest worker regression, Kaggle state and vault changes before issuing private information.
+
+## 17 December · regression and evidence
+Reference-v2 returned incorrect with review for the oldest-first stack answer, direct negation and FIFO. All 17 production worker cases passed again. CPU model storage now has 19 of 19 remote hashes checked including model cards and matrices. Validated 78 documentation links and the machine-readable traceability matrix. Build logs show grader 368.87 MB and voice 381.89 MB. The Git repository remains private by explicit owner direction.

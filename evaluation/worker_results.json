@@ -1,0 +1,172 @@
+[
+  {
+    "id": "P30",
+    "feature": "Health",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:30.681194+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#P30"
+  },
+  {
+    "id": "W01",
+    "feature": "Authorization",
+    "expected": "401 and valid structure",
+    "actual": "401",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:38.356914+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W01"
+  },
+  {
+    "id": "W02",
+    "feature": "Model versions",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:38.934776+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W02"
+  },
+  {
+    "id": "W03",
+    "feature": "Blank input",
+    "expected": "422 and valid structure",
+    "actual": "422",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:47.497135+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W03"
+  },
+  {
+    "id": "W04",
+    "feature": "Invalid PDF",
+    "expected": "422 and valid structure",
+    "actual": "422",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:48.016722+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W04"
+  },
+  {
+    "id": "W05",
+    "feature": "Page extraction",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:48.553058+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W05"
+  },
+  {
+    "id": "W06",
+    "feature": "Topic batch and abstention",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:48.987366+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W06"
+  },
+  {
+    "id": "W07",
+    "feature": "MiniLM paraphrase",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:49.512096+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W07"
+  },
+  {
+    "id": "G01",
+    "feature": "Grade and review policy",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:49.989365+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#G01"
+  },
+  {
+    "id": "G02",
+    "feature": "Grade and review policy",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:50.314660+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#G02"
+  },
+  {
+    "id": "G03",
+    "feature": "Grade and review policy",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:50.598668+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#G03"
+  },
+  {
+    "id": "G04",
+    "feature": "Grade and review policy",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:50.873855+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#G04"
+  },
+  {
+    "id": "G05",
+    "feature": "Grade and review policy",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:51.173831+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#G05"
+  },
+  {
+    "id": "G06",
+    "feature": "Grade and review policy",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:51.459374+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#G06"
+  },
+  {
+    "id": "W08",
+    "feature": "Batch limit",
+    "expected": "422 and valid structure",
+    "actual": "422",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:51.738871+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W08"
+  },
+  {
+    "id": "W09",
+    "feature": "Invalid audio",
+    "expected": "422 and valid structure",
+    "actual": "422",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:52.026396+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W09"
+  },
+  {
+    "id": "W10",
+    "feature": "Whisper synthetic English",
+    "expected": "200 and valid structure",
+    "actual": "200",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:34:52.512471+00:00",
+    "environment": "https://examlens-ai-grader.vercel.app",
+    "evidence": "api_examples.json#W10"
+  }
+]

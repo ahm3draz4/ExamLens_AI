@@ -1,0 +1,47 @@
+[
+  {
+    "id": "P01",
+    "feature": "Landing",
+    "expected": "Public homepage",
+    "actual": "Rendered desktop homepage",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:43.736854+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P27",
+    "feature": "Mobile",
+    "expected": "No horizontal overflow",
+    "actual": "360 px homepage fits",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:44.006756+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P31",
+    "feature": "Guide",
+    "expected": "Public explanation",
+    "actual": "All steps available",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:44.489883+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P26",
+    "feature": "Failure handling",
+    "expected": "Safe message",
+    "actual": "Unavailable message on failed registration",
+    "status": "pass",
+    "timestamp": "2026-12-17T14:22:46.418141+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  },
+  {
+    "id": "P02",
+    "feature": "Registration",
+    "expected": "HTTP 201",
+    "actual": "503",
+    "status": "fail",
+    "timestamp": "2026-12-17T14:22:46.418579+00:00",
+    "environment": "https://examlens-ai.vercel.app"
+  }
+]
