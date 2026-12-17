@@ -53,7 +53,7 @@ export default function Home() {
       <header className="wrap topbar">
         <Brand />
         <nav aria-label="About ExamLens">
-          <a href="#how">How it works</a>
+          <Link href="/how-it-works">How it works</Link>
           <a href="#modes">Practice modes</a>
           <a href="#faq">FAQ</a>
         </nav>

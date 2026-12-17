@@ -706,3 +706,4 @@ textarea {
     font-size: 17px;
   }
 }
+.adminOverview {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;overflow-wrap:anywhere}

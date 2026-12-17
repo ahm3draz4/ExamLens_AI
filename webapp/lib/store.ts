@@ -21,6 +21,8 @@ async function remote() {
   globals.examlensMongo ??= (async () => {
     const conn = await mongoose.connect(requireSetting("MONGODB_URI"), {
       bufferCommands: false,
+      dbName: "examlens",
+      tls: true,
       maxPoolSize: 5,
       serverSelectionTimeoutMS: 6000,
     });
@@ -32,7 +34,32 @@ async function remote() {
     return db;
   })().catch((e) => {
     globals.examlensMongo = undefined;
-    throw e;
+    const reason = String(e);
+    // Only fixed diagnostic categories may enter platform logs.
+    const category = [
+      "authentication failed",
+      "bad auth",
+      "not authorized",
+      "querySrv",
+      "replica set",
+      "ENOTFOUND",
+      "EAI_AGAIN",
+      "timeout",
+      "tls",
+      "ssl",
+      "certificate",
+      "invalid",
+      "URI",
+      "IP",
+      "connect",
+      "closed",
+      "refused",
+      "index",
+      "duplicate",
+      "options",
+    ].find((tag) => reason.toLowerCase().includes(tag.toLowerCase()));
+    console.warn("Database unavailable", category || "other");
+    fail(503, "Database unavailable. Please retry later.");
   });
   return globals.examlensMongo;
 }
@@ -133,4 +160,79 @@ export async function reserve(
         ? "Daily AI limit reached. Try again tomorrow."
         : "Too many attempts. Try again in 15 minutes.",
     );
+}
+
+// Return only anonymous totals. Never send a roster, answers or contact data.
+export async function usageSummary() {
+  const summary = {
+    users: 0,
+    subjects: 0,
+    papers: 0,
+    answers: 0,
+    reviews: 0,
+    helpful: 0,
+    flagged: 0,
+  };
+  if (local) {
+    for (const { value } of sqlite()
+      .prepare("SELECT value FROM users")
+      .iterate()) {
+      const a: Account = JSON.parse(String(value));
+      summary.users++;
+      summary.subjects += a.subjects.length;
+      summary.papers += a.papers.length;
+      summary.answers += a.attempts.length;
+      for (const attempt of a.attempts) {
+        if (attempt.review) summary.reviews++;
+        if (attempt.rating)
+          summary[attempt.rating.helpful ? "helpful" : "flagged"]++;
+      }
+    }
+    return summary;
+  }
+  const count = (field: string) => ({ $sum: { $size: "$" + field } });
+  const matching = (field: string, value: boolean) => ({
+    $sum: {
+      $size: {
+        $filter: {
+          input: "$attempts",
+          as: "a",
+          cond: { $eq: ["$$a." + field, value] },
+        },
+      },
+    },
+  });
+  return (
+    (await (
+      await remote()
+    ).users
+      .aggregate([
+        {
+          $group: {
+            _id: null,
+            users: { $sum: 1 },
+            subjects: count("subjects"),
+            papers: count("papers"),
+            answers: count("attempts"),
+            reviews: matching("review", true),
+            helpful: matching("rating.helpful", true),
+            flagged: matching("rating.helpful", false),
+          },
+        },
+        { $project: { _id: 0 } },
+      ])
+      .next()) ?? summary
+  );
+}
+export async function sharedQuestions() {
+  const id = process.env.ADMIN_ACCOUNT_ID;
+  if (!id) return [];
+  if (local) return (await readUser({ _id: id }))?.published ?? [];
+  return (
+    (
+      await (
+        await remote()
+      ).users.findOne({ _id: id }, { projection: { published: 1 } })
+    )?.published ?? []
+  );
 }

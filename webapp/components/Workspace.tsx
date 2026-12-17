@@ -18,6 +18,7 @@ import {
   Mic,
   PenLine,
   Settings,
+  ShieldCheck,
   Upload,
   X,
 } from "lucide-react";
@@ -33,6 +34,7 @@ import {
 } from "./client";
 import { Analysis, HistoryList, QuestionBank } from "./Questions";
 import { Papers, Subjects } from "./Library";
+import { Admin } from "./Admin";
 import { Practice } from "./Practice";
 
 const icons = [
@@ -45,6 +47,7 @@ const icons = [
   Mic,
   History,
   Settings,
+  ShieldCheck,
 ];
 const names = [
   "Dashboard",
@@ -56,6 +59,7 @@ const names = [
   "Viva room",
   "History",
   "Settings",
+  "Administration",
 ];
 
 type Session = { user: User; stats: Stats };
@@ -160,6 +164,7 @@ export function Workspace({ section }: { section: string }) {
         </div>
         <nav aria-label="Student workspace">
           {nav.map((route, i) => {
+            if (route === "admin" && user.role !== "admin") return null;
             const Icon = icons[i];
             return (
               <div key={route}>
@@ -218,6 +223,7 @@ export function Workspace({ section }: { section: string }) {
         {(section === "written" || section === "viva") && (
           <Practice {...data} mode={section} speak={user.speak} />
         )}
+        {section === "admin" && user.role === "admin" && <Admin />}
         {section === "history" && <HistoryList {...data} />}
         {section === "settings" && (
           <Preferences user={user} refresh={refresh} />

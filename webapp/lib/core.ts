@@ -62,6 +62,7 @@ export type Attempt = {
 };
 export type Account = {
   _id: string;
+  published?: Question[];
   revision: number;
   name: string;
   email: string;

@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { byId, title, fail, Fault } from "@/lib/core";
 import { current, publicUser, authenticate, logout } from "@/lib/auth";
-import { reserve, save } from "@/lib/store";
+import { adminAction } from "@/lib/admin";
+import { reserve, save, sharedQuestions } from "@/lib/store";
 import { transcribe } from "@/lib/ai";
 import {
   bank,
@@ -38,7 +39,18 @@ async function dispatch(req: NextRequest, context: Context) {
   if (key === "POST auth/login" || key === "POST auth/register")
     return authenticate(id, await body());
   const user = await current(req);
-  const questions = [...user.questions, ...bank];
+  if (resource === "admin" && route.length <= 2)
+    return json(await adminAction(user, req.method, id, body));
+  const catalog = [
+    "GET stats",
+    "GET questions",
+    "POST viva/start",
+    "POST viva/next",
+    "POST grade",
+  ].includes(key)
+    ? [...(await sharedQuestions()), ...bank]
+    : bank;
+  const questions = [...user.questions, ...catalog];
   const page = () =>
     z.coerce
       .number()
@@ -120,9 +132,9 @@ async function dispatch(req: NextRequest, context: Context) {
     }
     case "POST viva/start":
     case "POST viva/next":
-      return json({ question: chooseQuestion(user, await body()) });
+      return json({ question: chooseQuestion(user, await body(), catalog) });
     case "POST grade":
-      return json(await scoreAnswer(user, await body()), 201);
+      return json(await scoreAnswer(user, await body(), catalog), 201);
     case "POST feedback": {
       const { attemptId, ...rating } = z
         .object({

@@ -174,7 +174,7 @@ export function rankTopics(user: Account, subjectId?: string) {
     .sort((a, b) => b.priority - a.priority);
 }
 
-export function chooseQuestion(user: Account, input: unknown) {
+export function chooseQuestion(user: Account, input: unknown, catalog = bank) {
   const { subjectId, topic, exclude } = z
     .object({
       subjectId: title.optional(),
@@ -191,7 +191,7 @@ export function chooseQuestion(user: Account, input: unknown) {
   );
   const pool = privateQuestions.length
     ? privateQuestions
-    : bank.filter(available);
+    : catalog.filter(available);
   const score = (q: Question) => {
     const attempts = user.attempts.filter((a) => a.questionId === q.id);
     return (
@@ -207,7 +207,11 @@ export function chooseQuestion(user: Account, input: unknown) {
   return question;
 }
 
-export async function scoreAnswer(user: Account, input: unknown) {
+export async function scoreAnswer(
+  user: Account,
+  input: unknown,
+  catalog = bank,
+) {
   const { questionId, answer, mode } = z
     .object({
       questionId: title,
@@ -215,7 +219,7 @@ export async function scoreAnswer(user: Account, input: unknown) {
       mode: z.enum(["written", "viva"]),
     })
     .parse(input);
-  const question = byId([...user.questions, ...bank], questionId);
+  const question = byId([...user.questions, ...catalog], questionId);
   if (!question.reference)
     fail(422, "Add a verified reference answer before grading.");
   await reserve(user._id);

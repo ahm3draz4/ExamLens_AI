@@ -13,8 +13,14 @@ function digest(value: string) {
     fail(503, "Authentication requires a secure server secret.");
   return createHmac("sha256", key).update(value).digest("hex");
 }
+export const isAdmin = (account: Account) =>
+  Boolean(
+    process.env.ADMIN_ACCOUNT_ID &&
+    account._id === process.env.ADMIN_ACCOUNT_ID,
+  );
 export function publicUser(account: Account) {
   return {
+    role: isAdmin(account) ? "admin" : "student",
     id: account._id,
     email: account.email,
     name: account.name,
@@ -32,7 +38,9 @@ function sessionCookie(res: NextResponse, value: string) {
   return res;
 }
 export async function current(req: NextRequest) {
-  const token = req.cookies.get(cookie)?.value;
+  return fromSession(req.cookies.get(cookie)?.value);
+}
+export async function fromSession(token?: string) {
   if (!token || !/^[a-f0-9-]{36}\.[a-f0-9]{64}$/.test(token))
     fail(401, "Please log in.");
   const user = await readUser({ _id: token.split(".")[0] });

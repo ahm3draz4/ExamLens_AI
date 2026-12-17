@@ -1,4 +1,10 @@
-export type User = { id: string; name: string; email: string; speak: boolean };
+export type User = {
+  role: "admin" | "student";
+  id: string;
+  name: string;
+  email: string;
+  speak: boolean;
+};
 export type { Subject, Paper, Question, Attempt } from "../lib/core";
 import type { Subject, Paper, Question, Attempt } from "../lib/core";
 export type Topic = { topic: string; count: number; priority: number };
@@ -19,6 +25,7 @@ export const nav = [
   "viva",
   "history",
   "settings",
+  "admin",
 ];
 export const labels: Record<string, string> = {
   correct: "Correct",
