@@ -1,6 +1,6 @@
 # Demonstration and viva rehearsal
 
-**Recording still required.** Record the live production URL with narration when every demonstrated feature works there. Use a disposable account and an authorized paper. Hide secrets, private URLs and all real user data. Rehearse first and replace proposed steps with observed outcomes.
+The [4 minute 24 second recording](submission/rendered/ExamLens_Narrated_Demo.mp4) shows the live public site and a labeled local walkthrough with synthetic English narration. The schedule below is for a new fully hosted recording after Atlas recovery. Use a disposable account and an authorized paper. Hide secrets, private URLs and all real user data. Rehearse first and replace proposed steps with observed outcomes.
 
 | Time | On screen and narration |
 |---|---|

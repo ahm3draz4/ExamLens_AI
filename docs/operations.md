@@ -50,3 +50,15 @@ Vercel functions use inference/production/vercel.json. Package grader_entry.py a
 For a new private Kaggle environment only, stage the Apache-licensed base using `python ml/kaggle/stage_base.py --upload` before submitting the grading notebook. Verify both private dataset versions. The offline job uses the installed image libraries and records actual versions. The CPU fallback freezes embeddings and five encoder blocks. Existing job 152844005 has a submission lock and must be checked via status, never submitted anew on resume. No holdout data belongs in a training job.
 
 The inference tests take INFERENCE_TEST_PORT. Run scripts/verify_worker.py only with an authorized operator token supplied securely. webapp/tests/journey.py takes TEST_ADMIN_EMAIL and TEST_ADMIN_PASSWORD from a private test environment and uses localhost:3160 by default. Set TEST_PORT for other local ports. LIVE_EXAMLENS=1 explicitly opts into registrations against the named production site. The test creates synthetic accounts and adds, edits and removes a temporary shared entry. Use a controlled test window. Never pass evaluator passwords on command lines.
+
+## Completed training and reproduction
+
+The third Kaggle version finished on CPU. Preserve the submission lock. With the original private output directory and staged training archive, run the following from the repository root. The independent verification uses NumPy, SciPy, tokenizers and safetensors. The sync command writes only missing or changed allow-listed files to private Hugging Face storage and requires the authorized account.
+
+    python scripts/compare_transformer.py ../scratch/kaggle-validation/outputs
+    python scripts/verify_transformer.py ../scratch/kaggle-validation/outputs ../scratch/kaggle-validation/dataset/examlens_grading_v3.zip
+    ../.examlens/bin/python scripts/sync_transformer.py ../scratch/kaggle-validation/outputs
+
+For a fresh reproduction of the multiple-reference experiment, pass the prepared dataset root and an unused output path to ml/scripts/semantic_candidate.py. The script reads only train and validation. It needs the verified encoder from inference/similarity.py. Compare its output metrics with ml/results/answer_grader/semantic_validation.json. Never load an untrusted joblib file. The private archive also holds ml/models/semantic_candidate/semantic_candidate.joblib. This optional experiment is excluded from the website.
+
+Run python webapp/tests/public_pages.py with system Chromium and Playwright Firefox installed. In a managed proxy environment, FIREFOX_CA may specify the path to the installed workspace CA for a temporary NSS profile. It requires certutil. TLS verification stays enabled. The timings describe one navigation each, including font readiness.

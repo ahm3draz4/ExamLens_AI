@@ -1,4 +1,6 @@
-# Verification record · 16 December 2026
+# Verification record · 16–17 December 2026
+
+The first table records the initial environment on 16 December. See the final section for superseding checks.
 
 ## Test environment
 Python 3.12 with the exported CPU models, FastAPI at 127.0.0.1:7860, Next.js 16 on Node 24. Browser and API tests used an isolated development instance on port 3157 with the SQLite and file adapters enabled. Only synthetic user accounts and a generated PDF were used in this test. A successful local case does not establish production behavior.
@@ -19,9 +21,13 @@ Python 3.12 with the exported CPU models, FastAPI at 127.0.0.1:7860, Next.js 16 
 
 Three Node test suites passed with no skips. [API cases](../webapp/tests/api.test.mjs), [model tests](../ml/tests/test_cpu_models.py), [service tests](../inference/test_api.py), [browser journey](../webapp/tests/browser.py) and [screenshots](screens/) are supplied. The browser run covered Chromium at 1390 × 925 and 360 × 800. A temporary form submission before hydration was caught using a disposable synthetic account. The form now uses POST and waits for client readiness. A duplicate field in the inference schema failed the first web deployment. Removing the duplicate restored type checking and the Vercel build.
 
-## Outstanding evidence
+## Original follow-up plan
 Run successful Whisper transcription, MiniLM semantic matching, failure injection for timeouts and malformed responses, scanned-page OCR, large paginated histories, every live endpoint, another browser, a slow network, a second physical device, mobile data and Wi-Fi. Observe at least five actual target users on the live link. Do not claim user impact from automated tests. The [frozen case study](evaluation/results.md) uses a subset of existing held-out results. The latest review policy uses only the validation set.
 
 ## Superseding acceptance evidence · 17 December
 
-[Latest outcomes](../evaluation/test_results.json) and [production status](../evaluation/deployment_status.json) supersede the earlier R1–R3 observations. The hosted inference service passed 17 checks including Whisper, MiniLM, authorization and malformed requests. The original G05 synthetic contradiction was marked correct with a warning. The corrected deployed policy returned incorrect with mandatory review. The 30 local journey checks covered administration, cross-account denials, mobile, PDF, actual model outputs, a simulated microphone and corrected transcript. Authentication for the live application still requires Atlas recovery. Five-student research, physical devices, production OCR, throttled networks, timeout injection and complete production sign-in testing remain open.
+[Latest outcomes](../evaluation/test_results.json) and [production status](../evaluation/deployment_status.json) supersede the earlier R1–R3 observations. The hosted inference service passed 17 checks including Whisper, MiniLM, authorization and malformed requests. The original G05 synthetic contradiction was marked correct with a warning. The corrected deployed policy returned incorrect with mandatory review. The 30 local journey checks covered administration, cross-account denials, mobile, PDF, actual model outputs, a simulated microphone and corrected transcript. Authentication for the live application still requires Atlas recovery. Five-student research, physical devices, production OCR, timeout injection and complete production sign-in testing remain open.
+
+## Browser follow-up after redeployment
+
+The [public homepage checks](../evaluation/browser_checks.json) passed in Firefox 153 and Chromium 156. On separate single runs, Firefox took 2.30 s and Chromium with 150 ms simulated latency and 200,000 bytes/s download took 3.64 s to load with the headline visible and fonts ready. These are observations under different conditions. They establish neither comparative performance nor a Lighthouse score. Both captures show a desktop viewport. The live journey also checked 360 px. Physical devices, real networks and authenticated screens on the hosted build remain unverified.

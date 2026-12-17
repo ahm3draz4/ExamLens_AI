@@ -1,5 +1,5 @@
 """Verify or transfer the two trusted CPU exports to the project's existing private HF repo."""
-import argparse,hashlib,logging,os,sys
+import argparse,hashlib,json,logging,os,sys
 from pathlib import Path
 os.environ['HF_HUB_DISABLE_PROGRESS_BARS']='1'
 os.environ['HF_HUB_DISABLE_XET']='1'
@@ -23,6 +23,12 @@ def run(push):
         files.extend([folder/'model.joblib',folder/'model.sha256'])
         files.extend((root/'ml/results'/task).glob('*.json'))
         files.extend((root/'ml/results'/task).glob('confusion*.png'))
+    candidate=root/'ml/models/semantic_candidate/semantic_candidate.joblib'
+    if candidate.exists():
+        meta=json.loads((root/'ml/results/answer_grader/semantic_validation.json').read_text())
+        if hashlib.sha256(candidate.read_bytes()).hexdigest()!=meta['sha256']:
+            raise ValueError('Untrusted semantic candidate')
+        files.extend([candidate,root/'ml/scripts/semantic_candidate.py'])
     remote={x.rfilename:x for x in repo.siblings}
     todo=[]
     for f in files:

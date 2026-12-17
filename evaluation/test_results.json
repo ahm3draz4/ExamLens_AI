@@ -7,7 +7,7 @@
       "expected": "Public homepage",
       "actual": "Rendered desktop homepage",
       "status": "pass",
-      "timestamp": "2026-12-17T14:22:43.736854+00:00",
+      "timestamp": "2026-12-17T19:17:30.462292+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P01"
     },
@@ -17,7 +17,7 @@
       "expected": "No horizontal overflow",
       "actual": "360 px homepage fits",
       "status": "pass",
-      "timestamp": "2026-12-17T14:22:44.006756+00:00",
+      "timestamp": "2026-12-17T19:17:30.643070+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P27"
     },
@@ -27,7 +27,7 @@
       "expected": "Public explanation",
       "actual": "All steps available",
       "status": "pass",
-      "timestamp": "2026-12-17T14:22:44.489883+00:00",
+      "timestamp": "2026-12-17T19:17:31.467209+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P31"
     },
@@ -37,7 +37,7 @@
       "expected": "Safe message",
       "actual": "Unavailable message on failed registration",
       "status": "pass",
-      "timestamp": "2026-12-17T14:22:46.418141+00:00",
+      "timestamp": "2026-12-17T19:17:35.378114+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P26"
     },
@@ -47,7 +47,7 @@
       "expected": "HTTP 201",
       "actual": "503",
       "status": "fail",
-      "timestamp": "2026-12-17T14:22:46.418579+00:00",
+      "timestamp": "2026-12-17T19:17:35.379718+00:00",
       "environment": "https://examlens-ai.vercel.app",
       "evidence": "production_journey.json#P02"
     },
@@ -284,7 +284,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:30.681194+00:00",
+      "timestamp": "2026-12-17T19:17:20.445024+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#P30"
     },
@@ -294,7 +294,7 @@
       "expected": "401 and valid structure",
       "actual": "401",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:38.356914+00:00",
+      "timestamp": "2026-12-17T19:17:28.910759+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W01"
     },
@@ -304,7 +304,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:38.934776+00:00",
+      "timestamp": "2026-12-17T19:17:30.236462+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W02"
     },
@@ -314,7 +314,7 @@
       "expected": "422 and valid structure",
       "actual": "422",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:47.497135+00:00",
+      "timestamp": "2026-12-17T19:17:41.469007+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W03"
     },
@@ -324,7 +324,7 @@
       "expected": "422 and valid structure",
       "actual": "422",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:48.016722+00:00",
+      "timestamp": "2026-12-17T19:17:41.967421+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W04"
     },
@@ -334,7 +334,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:48.553058+00:00",
+      "timestamp": "2026-12-17T19:17:42.422678+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W05"
     },
@@ -344,7 +344,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:48.987366+00:00",
+      "timestamp": "2026-12-17T19:17:43.688433+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W06"
     },
@@ -354,7 +354,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:49.512096+00:00",
+      "timestamp": "2026-12-17T19:17:44.774854+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W07"
     },
@@ -364,7 +364,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:49.989365+00:00",
+      "timestamp": "2026-12-17T19:17:45.217459+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#G01"
     },
@@ -374,7 +374,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:50.314660+00:00",
+      "timestamp": "2026-12-17T19:17:45.718998+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#G02"
     },
@@ -384,7 +384,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:50.598668+00:00",
+      "timestamp": "2026-12-17T19:17:46.971316+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#G03"
     },
@@ -394,7 +394,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:50.873855+00:00",
+      "timestamp": "2026-12-17T19:17:47.417144+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#G04"
     },
@@ -404,7 +404,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:51.173831+00:00",
+      "timestamp": "2026-12-17T19:17:47.897951+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#G05"
     },
@@ -414,7 +414,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:51.459374+00:00",
+      "timestamp": "2026-12-17T19:17:48.351035+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#G06"
     },
@@ -424,7 +424,7 @@
       "expected": "422 and valid structure",
       "actual": "422",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:51.738871+00:00",
+      "timestamp": "2026-12-17T19:17:48.790910+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W08"
     },
@@ -434,7 +434,7 @@
       "expected": "422 and valid structure",
       "actual": "422",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:52.026396+00:00",
+      "timestamp": "2026-12-17T19:17:49.408382+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W09"
     },
@@ -444,7 +444,7 @@
       "expected": "200 and valid structure",
       "actual": "200",
       "status": "pass",
-      "timestamp": "2026-12-17T14:34:52.512471+00:00",
+      "timestamp": "2026-12-17T19:17:50.180657+00:00",
       "environment": "https://examlens-ai-grader.vercel.app",
       "evidence": "api_examples.json#W10"
     }

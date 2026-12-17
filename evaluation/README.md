@@ -8,3 +8,5 @@
 - [Production screenshots](screenshots/production/) and [development screenshots](screenshots/local/) are separate. The [sample paper](sample.pdf) is original synthetic material. No photographs of participants were used.
 
 Reproduction requires the private approved inputs and verified models. See the [setup commands](../README.md), [walkthrough](evaluator_walkthrough.md), [known limitations](known_limitations.md) and [test instructions](../docs/operations.md). The checks use synthetic test records, never human participant counts.
+
+[Browser checks](browser_checks.json) cover two additional public homepage navigations. They are recorded separately from the 30 web cases. The login probes in deployment_status.json used the intended evaluator identities. Both requests failed before any account could be confirmed. The corresponding signed-in cases remain blocked in the journey.

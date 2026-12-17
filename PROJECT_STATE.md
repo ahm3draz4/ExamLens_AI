@@ -1,4 +1,6 @@
-# ExamLens AI · 16 December 2026
+# ExamLens AI · chronological record
+
+Read the latest dated entries at the end first. Older entries preserve earlier observations. The third Kaggle job completed. Do not resubmit.
 
 ## Recovery checkpoint
 - The remote main branch matched local commit 246ca90 after 64e62b8. The saved V3 report records 18,988 Parquet rows compared, 20,767 V3 rows and 735 exclusions. Originals remain outside Git.
@@ -54,3 +56,13 @@ Reference-v2 returned incorrect with review for the oldest-first stack answer, d
 ## Environment refresh and Kaggle completion · 17 December, 19:09 UTC
 The replacement workspace reverted to 3ff581a. Recovered private main e6ec619 via fast forward, verified the existing job and retrieved all 17 output files, including trained safetensors, tokenizer, validation logits, matrices and training history. Kaggle version 3 ran the CPU fallback in torch 2.11.0+cpu. Two epochs took 1,296 and 1,294 seconds. Validation macro F1 was 41.38% then 46.65% on the identical 1,614 rows versus CPU 50.35%. The notebook reloaded and verified logits. An independent NumPy reload matched eight probes to a maximum absolute difference of 0.00000167. The private Hugging Face transformer repository verified 17/17 file hashes. Retain the CPU model. Do not submit another training job.
 The Google Form is now readable, with email, eight required project fields and an optional notes field. The owner explicitly requested private GitHub visibility despite a public repository field. The updated 19-domain restricted network draft preserves the latest non-network settings. It has not been published by the agent. Vercel production was refreshed with the current normalized MongoDB URI. Authentication still failed in live logs. Rebuild handoff documents and demo from current evidence.
+
+## 17 December · validation and artifact retention
+Added a validation-only multi-reference MiniLM experiment. Its 50.33% macro F1 did not improve on the 50.35% CPU baseline or 50.47% review policy. It reloaded with identical classes. All 23 files in the private CPU archive including the experiment, and all 17 in the transformer archive matched remote digests. The independent sets were not evaluated again. Use the deployed CPU pipeline for formative review.
+
+## 17 December · regression after environment refresh
+Production inference passed all 17 checks including negation, ordering, paraphrases, semantic matching and synthetic speech. The website passed four public checks. Registration and independent login probes for both intended evaluator roles returned HTTP 503. No production accounts were verified. Cloudinary accepted an authenticated synthetic PDF, a signed download matched its bytes, unsigned retrieval returned 401 and deletion succeeded. This provider test does not verify the signed-in workflow.
+Rebuilt and visually inspected the 4-page IEEEtran paper and 10 slides. The replacement MP4 is 264.2 seconds, with synthetic English narration, live public pages, a labeled local walkthrough and closing slides. Drive requires Google sign-in. The official form remains unsubmitted.
+
+## 17 December · packaging checkpoint
+Next.js production build, TypeScript, ESLint and npm audit passed. The public homepage passed in Firefox 153 and throttled Chromium 156. See evaluation/browser_checks.json. The updated report, slides and synthetic narrated video are retained under docs/submission/rendered. The private worksheet belongs only in the owner's handoff. Keep the repository private, do not submit the form, and preserve the 18 December 15:00 UTC source deadline. Resolve Atlas and test production accounts before any acceptance claim.

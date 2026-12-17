@@ -1,0 +1,32 @@
+[
+  {
+    "id": "WEB-chromium-throttled",
+    "feature": "Public introduction",
+    "environment": "https://examlens-ai.vercel.app",
+    "timestamp": "2026-12-17T19:22:25.490300+00:00",
+    "expected": "200, visible headline, no horizontal overflow",
+    "status": "pass",
+    "browser": "156.0.8078.79",
+    "network": {
+      "offline": false,
+      "latency": 150,
+      "downloadThroughput": 200000,
+      "uploadThroughput": 90000
+    },
+    "elapsed_s": 3.64,
+    "actual": "200, headline visible, fits viewport = True",
+    "evidence": "screenshots/production/chromium-throttled.png"
+  },
+  {
+    "id": "WEB-firefox",
+    "feature": "Public introduction",
+    "environment": "https://examlens-ai.vercel.app",
+    "timestamp": "2026-12-17T19:22:30.310645+00:00",
+    "expected": "200, visible headline, no horizontal overflow",
+    "status": "pass",
+    "browser": "153.0",
+    "elapsed_s": 2.3,
+    "actual": "200, headline visible, fits viewport = True",
+    "evidence": "screenshots/production/firefox.png"
+  }
+]

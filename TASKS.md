@@ -4,10 +4,12 @@
 - [x] Compare review policies on validation only.
 - [x] Stage a train/validation-only Kaggle bundle locally.
 - [x] Build and exercise the study workflow with real CPU inference locally.
-- [x] Deploy two Vercel builds and verify ready state via API.
+- [x] Deploy web, grader and voice builds and verify ready state via API.
 - [x] Verify Hugging Face model weight transfer.
 - [x] Submit one Kaggle run, recover checkpoint and compare validation performance.
 - [x] Test production Whisper and semantic matching.
 - [ ] Verify a hosted OCR runtime for scanned documents.
 - [ ] Verify Atlas and Cloudinary in production. Exercise all live features.
-- [ ] Complete research, instructor approval, device tests, evaluator handoff, recorded demo and student review.
+- [ ] Complete research, instructor approval, device tests, evaluator handoff, fully live recording and student review.
+- [x] Render the report, slides and narrated demo with local and live portions labeled.
+- [ ] Resolve private repository access with the instructor, upload the two files to Drive and verify sharing. The student submits the form.

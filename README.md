@@ -10,6 +10,10 @@ ExamLens helps computer science students turn permitted past papers into a revis
 
 ![Production home page](evaluation/screenshots/production/home.png)
 
+[IEEE-format report](docs/submission/rendered/ExamLens_IEEE_Report.pdf) · [Presentation](docs/submission/rendered/ExamLens_Presentation.pdf) · [Narrated demo](docs/submission/rendered/ExamLens_Narrated_Demo.mp4) · [Disclosure](docs/ai_declaration.md)
+
+The 4:24 demo shows the live public site and a labeled local sign-in workflow. It uses synthetic English narration and synthetic records.
+
 ## The study workflow
 
 Students often have multiple documents and limited time to turn them into practice. A repeated question can be a useful revision signal even when its wording changes. ExamLens keeps the evidence behind each suggestion.
@@ -78,7 +82,7 @@ The reviewed decision rule changed validation macro F1 from 50.35% to 50.47% whi
 
 [Topic matrix](evaluation/confusion_matrices/topic_classifier_confusion_test.png) · [Grading matrix](evaluation/confusion_matrices/answer_grader_confusion_test.png) · [Domain matrix](evaluation/confusion_matrices/answer_grader_confusion_test_unseen_domains.png) · [Full metrics and latency](evaluation/model_metrics.json) · [Model cards](docs/model_cards.md)
 
-The [DistilBERT notebook](ml/notebooks/04_train_answer_grader.ipynb) uses the private training and validation partitions only. [Project state](PROJECT_STATE.md) records job status and checkpoint recovery. Kaggle supplied a CPU runtime. The second epoch achieved **46.65% validation macro F1** against 50.35% for the baseline on identical rows. See the [comparison](ml/results/answer_grader/transformer_comparison.json) and [validation confusion matrix](evaluation/confusion_matrices/distilbert_validation.png). An independent reload reproduced eight saved logits within 0.000002. The stronger CPU baseline remains deployed.
+The [DistilBERT notebook](ml/notebooks/04_train_answer_grader.ipynb) uses the private training and validation partitions only. [Project state](PROJECT_STATE.md) records job status and checkpoint recovery. Kaggle supplied a CPU runtime. The second epoch achieved **46.65% validation macro F1** against 50.35% for the baseline on identical rows. See the [comparison](ml/results/answer_grader/transformer_comparison.json) and [validation confusion matrix](evaluation/confusion_matrices/distilbert_validation.png). An independent reload reproduced eight saved logits within 0.000002. A separate [multi-reference MiniLM candidate](ml/results/answer_grader/semantic_validation.json) achieved 50.33% on the same validation cohort. The stronger CPU baseline remains deployed.
 
 ## Local installation
 

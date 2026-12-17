@@ -5,7 +5,7 @@
     "expected": "Public homepage",
     "actual": "Rendered desktop homepage",
     "status": "pass",
-    "timestamp": "2026-12-17T14:22:43.736854+00:00",
+    "timestamp": "2026-12-17T19:17:30.462292+00:00",
     "environment": "https://examlens-ai.vercel.app"
   },
   {
@@ -14,7 +14,7 @@
     "expected": "No horizontal overflow",
     "actual": "360 px homepage fits",
     "status": "pass",
-    "timestamp": "2026-12-17T14:22:44.006756+00:00",
+    "timestamp": "2026-12-17T19:17:30.643070+00:00",
     "environment": "https://examlens-ai.vercel.app"
   },
   {
@@ -23,7 +23,7 @@
     "expected": "Public explanation",
     "actual": "All steps available",
     "status": "pass",
-    "timestamp": "2026-12-17T14:22:44.489883+00:00",
+    "timestamp": "2026-12-17T19:17:31.467209+00:00",
     "environment": "https://examlens-ai.vercel.app"
   },
   {
@@ -32,7 +32,7 @@
     "expected": "Safe message",
     "actual": "Unavailable message on failed registration",
     "status": "pass",
-    "timestamp": "2026-12-17T14:22:46.418141+00:00",
+    "timestamp": "2026-12-17T19:17:35.378114+00:00",
     "environment": "https://examlens-ai.vercel.app"
   },
   {
@@ -41,7 +41,7 @@
     "expected": "HTTP 201",
     "actual": "503",
     "status": "fail",
-    "timestamp": "2026-12-17T14:22:46.418579+00:00",
+    "timestamp": "2026-12-17T19:17:35.379718+00:00",
     "environment": "https://examlens-ai.vercel.app"
   }
 ]

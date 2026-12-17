@@ -1,0 +1,222 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,amsmath,booktabs,url,cite,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{pine}{HTML}{13483E}
+\tikzset{box/.style={draw=pine,rounded corners=2pt,fill=pine!5,align=center,font=\sffamily\footnotesize,minimum height=8mm,text width=21mm},pathway/.style={-{Stealth[length=1.5mm]},thick,pine}}
+\newcommand{\flow}[3]{\begin{tikzpicture}[node distance=5mm]
+\node[box](a){#1};\node[box,right=of a](b){#2};\node[box,right=of b](c){#3};
+\draw[pathway](a)--(b);\draw[pathway](b)--(c);\end{tikzpicture}}
+\begin{document}
+\title{ExamLens AI: An Integrated Machine Learning Framework for Past-Paper Analysis and Adaptive Viva Preparation}
+\author{\IEEEauthorblockN{Ahmed Raza}
+\IEEEauthorblockA{Department of Intelligent Systems, Robotics and AI\\University of Lahore, Lahore, Pakistan}}
+\maketitle
+\begin{abstract}
+ExamLens AI connects past computer science examinations to written and oral revision. Students inspect extracted questions, identify repeated concepts, supply checked answers and review feedback. A word and character classifier achieved 89.15\% macro F1 on 329 held-out questions. A three-class grader obtained 45.97\% on 1,882 answers to unseen questions. Of 585 incorrect answers, 140 were classified as correct. This error is consequential even in formative practice. The interface therefore exposes the reference and flags uncertain outputs. In a separate validation comparison, partial fine-tuning of DistilBERT yielded 46.65\% macro F1 against 50.35\% for the original baseline. Seventeen checks exercised deployed inference. We distinguish component tests from end-to-end acceptance and make no claim about learning gains.
+\end{abstract}
+\begin{IEEEkeywords}
+formative assessment, short-answer grading, text classification, speech recognition, semantic similarity
+\end{IEEEkeywords}
+\section{Introduction}
+A student preparing for a viva can collect several papers and still lack a starting point. One question might ask for the conditions for deadlock while a second asks when processes can wait indefinitely. Keyword search may miss the connection. Recognizing an explanation in a textbook also differs from explaining it aloud.
+
+ExamLens turns a paper into a source of practice items. Each question retains a link to its paper and, where available, a page number. A student can inspect the proposed topic, correct text, enter a verified reference and compare a response with that reference. The objective is to prioritize revision across the supplied material. The system makes no forecast about future examinations.
+
+\section{Related Work}
+A spreadsheet supports frequency counting and a flashcard deck supports repeated recall. Both require someone to organize the papers first. A conversational assistant can explain individual questions, but a single interaction does not establish a durable record of source pages, corrections and past attempts.
+
+SemEval-2013 Task 7 provides a framework for analyzing student responses against reference answers \cite{sem}. SAF addresses feedback on networking answers \cite{saf}. These tasks illustrate the distinction between deciding a class and explaining why an answer is incomplete. DistilBERT offers a compact transformer for contextual encoding \cite{distil}. MiniLM supplies representations for comparing question meanings \cite{mini}. Whisper enables transcription without collecting a speech training corpus \cite{whisper}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.98\columnwidth]{home.png}
+\caption{The deployed landing page introduces the transition from past papers to practice.}
+\end{figure}
+\section{Problem Definition and Objectives}
+The target user is an undergraduate revising technical material on a phone or laptop. A design persona is a commuter with limited time and occasional access to a quiet room. This is a hypothesis. Discovery interviews and observed student trials remain outstanding.
+
+A student needs to organize papers, identify recurring concepts, practice orally or in writing and retain useful feedback. The application must remain usable without a microphone, reject unauthorized access and distinguish confidence from a course mark. An administrator needs to maintain shared references and inspect aggregate feedback without reading student documents.
+
+\section{Proposed Methodology}
+\subsection{Paper analysis}
+The server validates size and file signature before passing bytes to a short-lived PDF process. The parser retains page order and splits numbered lines. A question without a reference can be analyzed but cannot be graded. Where English OCR is installed, blank pages can be rasterized. Pasted text provides a fallback for scans and unusual layouts.
+
+\begin{figure}[ht]
+\centering\flow{PDF or pasted\\questions}{Split pages\\and classify}{Review topics\\and links}
+\caption{Paper analysis. The learner can correct text and override a topic before practice.}
+\end{figure}
+For a batch of up to 100 questions, MiniLM token embeddings are mean-pooled over nonpadding positions and normalized. An edge joins questions when cosine similarity reaches 0.82. A lexical fallback uses character similarity at 0.78. Normalized exact equality is checked independently. Similar questions can still require different answers if a condition changes.
+
+\subsection{Answer review}
+A voice clip passes through Whisper Base English. The learner edits the transcript or supplies typed text. The server retrieves the reference associated with the selected question. It accepts only structured predictions containing a valid class, feedback, model version and review status.
+
+\begin{figure}[ht]
+\centering\flow{Text or edited\\transcript}{Compare to\\reference}{Class, review\\and feedback}
+\caption{Answer processing. Both question and reference accompany the response.}
+\end{figure}
+\subsection{Adaptive selection}
+Let $f$ denote the proportion of uploaded questions assigned to a topic, $w$ the mean loss on unflagged attempts and $s$ a syllabus match indicator. The loss is zero for correct, one half for partial and one for incorrect. With $I_w$ and $I_s$ indicating signal availability, the priority is
+\begin{equation}
+P=\frac{0.3f+0.4I_ww+0.2I_ss}{0.3+0.4I_w+0.2I_s}.
+\end{equation}
+Without syllabus data or attempts, $P=f$. Two deadlock questions out of five give a share of 0.4. If the first unflagged attempt is incorrect and there is no syllabus, priority becomes $0.52/0.7\approx0.743$. The bars still show frequency. Priority determines their order. These heuristic weights require a learner study.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=4mm]
+\node[box](a){Topic shares\\and syllabus};
+\node[box,right=of a](b){Rank eligible\\questions};
+\node[box,right=of b](c){Practice and\\save attempt};
+\draw[pathway](a)--(b);\draw[pathway](b)--(c);
+\draw[pathway](c.south)--++(0,-5mm)-|(b.south);
+\node[font=\scriptsize,below=6mm of b]{Update weakness from unflagged attempts};
+\end{tikzpicture}
+\caption{Adaptive selection excludes items already asked in the session and penalizes previously attempted questions.}
+\end{figure}
+
+\section{Dataset Collection and Preparation}
+The broad classifier uses GATE CSE questions \cite{gate}. A separate 27-topic corpus is reserved for further research \cite{fine}. Grading combines permitted SemEval subsets and SAF English. Intermediate credit maps to the partial class. The audit compared 18,988 CSV and Parquet records across seven fields. All matched within the recorded numeric tolerance. The two formats describe the same examples.
+
+V3 removed 13 cross-split question or template candidates from training and validation, withheld 115 training rows associated with overlapping references and quarantined 607 DigiKlausur examples pending rights clarification. Of 21,502 input rows, 20,767 remain across the three tasks. Grading splits use question families. Repeated templates and synonyms may survive automated screening.
+
+\begin{table}[ht]
+\centering\caption{V3 partitions. Domain denotes the additional unseen-domain holdout. The last three rows partition grading.}
+\begin{tabular}{lrrrr}\toprule
+Task & Train & Validation & Test & Domain\\\midrule
+Eight topics &1,630&327&329& ---\\
+Fine topics &2,213&442&443& ---\\
+Grading &7,659&1,614&1,882&4,228\\\midrule
+Incorrect &2,161&447&585&1,630\\
+Partial &2,227&526&540&893\\
+Correct &3,271&641&757&1,705\\\bottomrule
+\end{tabular}
+\end{table}
+\section{Machine Learning Models}
+\subsection{Topic classification}
+TF--IDF weights terms by how well they distinguish documents. Word unigrams and bigrams capture phrases. Character sequences of three to five symbols retain fragments of technical vocabulary. Both use sublinear term frequency. A linear support vector machine (SVM) learns separating margins in this sparse space. Its best recorded topic validation macro F1 was 91.70\%. Multinomial naive Bayes with smoothing $\alpha=0.1$ reached 92.32\% and was selected. Scores are temperature-scaled. The system returns Unknown below 0.60 or when no letters are present. This rule cannot detect every unsupported discipline.
+
+\subsection{Reference-based grading}
+The CPU grader derives word and character overlap, cosine similarities and 64-dimensional latent semantic features from the question, reference and response. The selected histogram gradient boosting model balances class weights and uses 100 iterations, learning rate 0.06 and at most 15 leaves per tree. The CPU seed was 2468. Source identifiers and target labels are excluded from the predictors.
+
+A separate policy discounts the correct-class probability by a factor of 0.9 for label selection. It checks negation, opposing terms, short responses and numeric disagreements. Exact reference matches and constrained ordering rules require review with no numeric confidence. These checks cannot prove logical equivalence.
+
+\subsection{Transformer experiment}
+The notebook encodes a question, one or more references and the response as separated fields. The longest field is shortened first, retaining material at both ends. Only training and validation data enter the private Kaggle job. Package downloads failed in the first runtime. The offline revision requested a T4 but did not receive CUDA. The completed job used CPU PyTorch, froze the embeddings and five blocks and optimized the last block and classification head using AdamW, seed 42, batch size 24, learning rate $5\times10^{-5}$, weight decay 0.01 and a 128-token limit.
+\section{System Architecture and Implementation}
+Next.js route handlers own access control, usage limits and persistence. React components implement the library, analysis, practice and history screens. MongoDB models one bounded workspace per account with a unique email index. A revision check prevents silent concurrent overwrites. Embedded records link subjects, papers, questions and attempts. An attempt snapshots the reference, response, model version, result and time. A separate indexed collection expires rate-limit counters.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm]
+\node[box](a){Browser\\React};
+\node[box,right=of a](b){Node.js\\Next.js API};
+\node[box,right=of b](c){FastAPI\\CPU, MiniLM};
+\node[box,below=7mm of a](d){MongoDB\\accounts};
+\node[box,below=7mm of b](e){Cloudinary\\private files};
+\node[box,below=7mm of c](f){Whisper\\speech};
+\draw[pathway](a)--(b);\draw[pathway](b)--(c);
+\draw[pathway](b.south west)--(d.north);\draw[pathway](b)--(e);\draw[pathway](c)--(f);
+\end{tikzpicture}
+\caption{Configured architecture. The server controls storage operations. Deployment acceptance is reported separately.}
+\end{figure}
+
+The paper endpoint accepts a PDF or text. The grade endpoint receives a question identifier, answer and mode. The admin endpoint returns aggregate activity and permits maintenance of shared cited questions. Personal uploads remain scoped to the owner. Inference uses private CPU binaries and checks pinned semantic and speech weights. A combined Python deployment exceeded the package limit. A separate speech function resolved the build failure. No ongoing notebook is required for inference.
+
+\section{Experimental Results and Evaluation}
+\subsection{Frozen CPU results}
+The original independent evaluations were preserved. Macro F1 averages the per-class harmonic means of precision and recall. The unseen-domain cohort has a different class mixture and question distribution. Its higher score alone cannot establish better generalization. Table II reports raw model predictions before review rules.
+
+\begin{table}[ht]
+\centering\caption{Independent CPU results in percent. P and R are macro averages. WF1 is weighted F1.}
+\begin{tabular}{lrrrrr}\toprule
+Cohort & Accuracy & P & R & F1 & WF1\\\midrule
+Topics &89.36&89.30&89.38&89.15&89.14\\
+Questions &46.28&45.92&46.13&45.97&46.36\\
+Domains &58.25&55.31&54.87&54.95&57.91\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering\caption{Topic confusion counts. Rows are true labels and columns are predictions in the same order.}
+\begin{tabular}{lrrrrrrrr}\toprule
+Topic &1&2&3&4&5&6&7&8\\\midrule
+1 Networks&42&0&0&0&0&0&0&0\\
+2 Architecture&0&34&0&0&0&2&1&0\\
+3 Logic&0&1&39&0&0&0&0&1\\
+4 Aptitude&3&2&1&28&6&0&1&0\\
+5 Mathematics&0&0&1&3&35&0&3&1\\
+6 Operating systems&0&3&0&1&0&37&0&0\\
+7 Programming&0&0&0&0&3&1&37&1\\
+8 Computation&0&0&0&0&0&0&0&42\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering\caption{Unseen-question grading confusion counts.}
+\begin{tabular}{lrrr}\toprule
+Actual / predicted & Incorrect & Partial & Correct\\\midrule
+Incorrect &303&142&140\\
+Partial &123&218&199\\
+Correct &190&217&350\\\bottomrule
+\end{tabular}
+\end{table}
+
+Aptitude confused the topic model most often. Six aptitude items moved into mathematics. For grading, 199 partial responses received full credit while 190 correct answers were labeled incorrect. A fixed balanced 21-item subset yielded 14 matches. It overlaps the test cohort and cannot replace the full result.
+
+The CPU files occupy 2.00 and 11.73 MB respectively. Median local prediction times over 50 single-item measurements were 11.48 and 18.25 ms, with 95th percentiles of 34.05 and 24.20 ms. These exclude network transport and cold starts.
+
+\subsection{Validation comparison}
+On 1,614 answers the review policy raised macro F1 from 50.35\% to 50.47\%, while accuracy declined from 51.36\% to 50.99\%. Adding MiniLM cosine and distance features including maximum and mean similarities across multiple references yielded 50.33\% macro F1. The validation difference is too small to recommend changing the deployment.
+
+DistilBERT reached 41.38\% and 46.65\% macro F1 over two epochs, respectively. Training losses fell from 0.994 to 0.893. The selected second checkpoint achieved 47.52\% validation accuracy. An independent NumPy forward pass on eight validation examples matched saved logits within $2\times10^{-6}$. A stack paraphrase was labeled partial with probability 0.381. The stronger baseline was retained. No independent test was used for these comparisons.
+
+\subsection{Functional and deployment evidence}
+The Vercel landing page, mobile layout and guide loaded. Registration returned HTTP 503 with a safe message. Vercel reached Atlas over TLS but database authentication failed. Signed-in browser evidence covers local storage only. A separate Cloudinary test uploaded an authenticated PDF, retrieved identical bytes and deleted the asset.
+
+All 17 production inference checks passed. Two paraphrased deadlock questions reached cosine similarity 0.976. Whisper reproduced a synthetic sentence describing a stack correctly but another phrasing yielded errors. These observations cannot estimate word error rate for student speech.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.98\columnwidth]{analysis.png}
+\caption{Local browser run with an original five-question worksheet. Two questions share the operating systems topic.}
+\end{figure}
+\begin{figure}[ht]
+\centering\includegraphics[width=.98\columnwidth]{written.png}
+\caption{Local written practice. The answer omits the condition of no preemption. The learner can inspect the reference and review the model decision.}
+\end{figure}
+
+\section{Security, Privacy and Limitations}
+Passwords use bcrypt at cost 12. A random session value is held in an HTTP-only cookie. The server stores a keyed digest with expiry. Production requires secure transport. An immutable account identifier controls administrative access. Server checks limit file size, validate input shape and restrict AI operations to 50 daily requests per account. PDFs are untrusted data and cannot issue model commands.
+
+Coverage is narrow. Multiple valid explanations, units and diagrams can cause misclassification. Review prompts can fire on harmless wording differences. A high model score alone is insufficient for consequential assessment.
+
+\section{Conclusion and Future Work}
+A paper can lead directly to reference-based written or oral practice. Evidence is strongest for topic classification. Grading remains formative. The next priorities are deployment acceptance, subject-specific rubrics and a prospective learner study. A future comparison should measure whether students identify omissions more accurately after seeing a review prompt.
+
+\appendices
+\section{Audit and student evaluation}
+The evidence folder includes JSON results, split counts, confusion matrices, API examples and screenshots. Twelve Python tests and three local API suites passed. Thirty local browser and API checks passed, including the following cases.
+\begin{table}[ht]
+\centering\caption{Selected checks on synthetic accounts and inputs.}
+\begin{tabular}{lll}\toprule
+ID & Expected outcome & Observation\\\midrule
+P06 & Student denied admin & HTTP 403\\
+P11 & Extract and retrieve & Five items, bytes equal\\
+P17 & Transcribe test audio & Editable text\\
+P18 & Save edited response & Text matched\\
+P22 & Retain history & Two after login\\
+P23 & Deny second student & HTTP 404\\
+P28 & Edit shared bank & CRUD passed\\\bottomrule
+\end{tabular}
+\end{table}
+Five students should each complete the paper, reference, practice and return-to-history tasks without coaching. Record consent, completion, observed errors and resulting fixes. No student observations or instructor approvals are claimed.
+
+\section{Attribution and assistance}
+SemEval material is subject to CC BY-SA 3.0 and SAF to CC BY 4.0. The fine-topic source declares CC BY 4.0. The GATE listing declares CC0, with underlying paper rights unconfirmed. The private corpus was normalized, grouped and filtered. Ahmed Raza is the sole student. ChatGPT and Codex assisted substantially with implementation, audits, experiments, testing, deployment and writing. This is a university project report prepared in conference format.
+
+\begin{thebibliography}{8}
+\bibitem{sem} M. Dzikovska et al., SemEval-2013 Task 7, Joint Student Response Analysis and Recognizing Textual Entailment Challenge, \emph{SemEval}, 2013. \url{https://aclanthology.org/S13-2045/}
+\bibitem{saf} A. Filighera et al., Your Answer is Incorrect... Would you like to know why? Introducing a Bilingual Short Answer Feedback Dataset, \emph{ACL}, 2022. \url{https://aclanthology.org/2022.acl-long.587/}
+\bibitem{distil} V. Sanh et al., DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter, arXiv:1910.01108, 2019.
+\bibitem{mini} W. Wang et al., MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers, \emph{NeurIPS}, 2020.
+\bibitem{whisper} A. Radford et al., Robust Speech Recognition via Large-Scale Weak Supervision, \emph{ICML}, 2023.
+\bibitem{gate} S. Sahu, GATE CSE Question Classification Dataset, Kaggle, 2025. \url{https://www.kaggle.com/datasets/sakshi2409/gate-cse-question-classification-dataset}
+\bibitem{fine} Computer Science Course Queries, Mendeley Data, ver. 2. \url{https://data.mendeley.com/datasets/w5zt9n6vsc/2}
+\end{thebibliography}
+\end{document}
