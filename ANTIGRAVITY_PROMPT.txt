@@ -38,3 +38,29 @@ webapp/components/Study.tsx
 webapp/lib/categories.ts
 webapp/lib/reviews.ts
 webapp/tests/identity.test.mjs
+
+## 2026-12-18T06:59:30Z · Add study files, A4 export, notifications, analytics and grading checks
+Base main b78f27cf58876b2ca966fdf95cfae4571602d5ad. Route /files, POST /api/organize for account embedded bookmarks, categories and notes, POST /api/visit for tab counts in events. Browser print to PDF. Build, TypeScript, 4 fixture tests and local Chromium owner moderation, maintenance and restore passed. Lint zero errors and three warnings. Deployment and production checks next. Rollback saved outside Git.
+webapp/app/api/[...route]/route.ts
+webapp/app/globals.css
+webapp/app/layout.tsx
+webapp/app/privacy/page.tsx
+webapp/components/Auth.tsx
+webapp/components/Owner.tsx
+webapp/components/Questions.tsx
+webapp/components/StudyFiles.tsx
+webapp/components/Visit.tsx
+webapp/components/Workspace.tsx
+webapp/components/client.ts
+webapp/lib/auth.ts
+webapp/lib/control.ts
+webapp/lib/core.ts
+webapp/lib/identity.ts
+webapp/lib/organize.ts
+webapp/lib/papers.ts
+webapp/lib/policy.ts
+webapp/lib/practice.ts
+webapp/lib/reviews.ts
+webapp/lib/safeguards.ts
+webapp/lib/study.ts
+webapp/tests/identity.test.mjs

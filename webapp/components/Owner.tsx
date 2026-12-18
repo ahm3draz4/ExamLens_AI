@@ -89,7 +89,12 @@ const choices: Record<string, readonly string[]> = {
 };
 function initialModels(provider: string) {
   return provider === "gemini"
-    ? ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview"]
+    ? [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-3.8-flash",
+      ]
     : ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"];
 }
 const labels: Record<string, string> = {
@@ -190,7 +195,8 @@ export function Owner() {
   const users = data?.accounts ?? [],
     events = data?.entries ?? [],
     ai = events.filter((e) => e.provider),
-    ops = events.filter((e) => !e.provider);
+    ops = events.filter((e) => !e.provider && e.target !== "visit"),
+    visits = events.filter((e) => e.target === "visit");
   const students = users.filter((u) => u.role === "Student");
   const total = (k: "docs" | "generated" | "written" | "viva" | "exams") =>
     users.reduce((s, u) => s + u[k], 0);
@@ -344,6 +350,44 @@ export function Owner() {
             ].includes(tab) && (
               <section className="panel stack">
                 <h2>Application telemetry</h2>
+                <p>
+                  {visits.length} recorded page views ·{" "}
+                  {new Set(visits.map((e) => e.actor)).size} browser tab
+                  sessions ·{" "}
+                  {visits.filter((e) => e.result.startsWith("small")).length}{" "}
+                  small screen ·{" "}
+                  {visits.filter((e) => e.result.startsWith("large")).length}{" "}
+                  large screen ·{" "}
+                  {visits.filter((e) => e.result.endsWith("external")).length}{" "}
+                  external referrals
+                </p>
+                <p>
+                  Unique people, conversion and duration unavailable.
+                  First-party counts can include automation.
+                </p>
+                {Array.from(new Set(visits.map((e) => e.action))).map((k) => (
+                  <div key={k}>
+                    {k}{" "}
+                    <meter
+                      value={visits.filter((e) => e.action === k).length}
+                      max={visits.length}
+                    />{" "}
+                    {visits.filter((e) => e.action === k).length}
+                  </div>
+                ))}
+                <p>
+                  Student snapshot · {students.filter((u) => u.verified).length}
+                  /{students.length} verified ·{" "}
+                  {students.filter((u) => u.google).length} Google ·{" "}
+                  {students.filter((u) => !u.google).length} password ·{" "}
+                  {students.filter((u) => u.returning).length} with multiple
+                  recorded sign-ins
+                </p>
+                <p>
+                  {ai.filter((e) => e.result === "HTTP 429").length} recorded AI
+                  rate limits · {data.mailRemaining} daily email reservations
+                  remaining
+                </p>
                 <p>
                   Today (UTC) · {data.budget.calls}/{data.config.requests}{" "}
                   requests and {data.budget.tokens}/{data.config.tokens} tokens

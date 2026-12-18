@@ -881,3 +881,46 @@ dialog textarea {
     display: none;
   }
 }
+.printGuide {
+  overflow-wrap: anywhere;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 19mm 16mm;
+    @bottom-center {
+      content: "ExamLens AI   ·   " counter(page) " / " counter(pages);
+    }
+  }
+  body:has(.printGuide) :is(.workspace, .desk, .printGuide) {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none;
+    border: none;
+  }
+  body:has(.printGuide) .workspace > :not(.desk),
+  body:has(.printGuide) .desk > :not(.printGuide) {
+    display: none !important;
+  }
+  .printGuide section {
+    break-inside: avoid;
+    padding: 8pt 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .printGuide p {
+    font:
+      11pt/1.5 Georgia,
+      serif;
+    color: black;
+  }
+  .printGuide h3 {
+    font-size: 12pt;
+  }
+}

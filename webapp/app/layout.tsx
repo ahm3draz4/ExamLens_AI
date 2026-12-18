@@ -4,6 +4,7 @@ import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./globals.css";
 
+import { Visit } from "@/components/Visit";
 import { Feedback } from "@/components/Reviews";
 import { Theme } from "@/components/Theme";
 import { settings } from "@/lib/control";
@@ -20,6 +21,11 @@ export async function generateMetadata() {
   const s = await publicSite().catch(() => undefined);
   return {
     ...metadata,
+    openGraph: {
+      title: s?.metadata || "ExamLens AI",
+      description: metadata.description || "",
+      type: "website",
+    },
     title: s?.metadata || metadata.title,
     ...(s?.favicon ? { icons: { icon: s.favicon } } : {}),
   };
@@ -33,6 +39,7 @@ export default async function Layout({
     <html lang="en">
       <body>
         <Theme policy={await settings().catch(() => initial)}>{children}</Theme>
+        <Visit />
         <Feedback />
       </body>
     </html>

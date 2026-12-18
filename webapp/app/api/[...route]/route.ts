@@ -76,6 +76,26 @@ async function dispatch(req: NextRequest, context: Context) {
   }
   if (key === "POST auth/login" || key === "POST auth/register")
     return authenticate(id, await body());
+  if (key === "POST visit") {
+    const { session, page, device, source } = z
+      .object({
+        session: z.uuid(),
+        page: z.string().regex(/^\/[a-z-]{0,30}$/),
+        device: z.enum(["small", "large"]),
+        source: z.enum(["direct", "internal", "external"]),
+      })
+      .parse(await body());
+    const { ip } = await import("@/lib/identity");
+    const { digest } = await import("@/lib/auth");
+    await reserve("visits:" + ip(req), 300, 900000);
+    await record({
+      actor: digest("visit:" + session).slice(0, 20),
+      target: "visit",
+      action: page,
+      result: device + " " + source,
+    });
+    return ok();
+  }
   if (key === "POST reviews")
     return json(await submitReview(req, await body()), 201);
   const user = await current(req);
@@ -191,6 +211,10 @@ async function dispatch(req: NextRequest, context: Context) {
       key === "POST study" ? 201 : 200,
     );
   }
+  if (key === "POST organize")
+    return json(
+      await (await import("@/lib/organize")).organize(user, await body()),
+    );
   const catalog = [
     "GET stats",
     "GET questions",
@@ -230,12 +254,16 @@ async function dispatch(req: NextRequest, context: Context) {
       return json({ user: publicUser(user) });
     }
     case "GET stats":
+      const site = await publicSite();
       return json({
         subjects: user.subjects,
         papers: user.papers,
         questions,
         attempts: user.attempts,
-        navStudy: (await publicSite())?.navStudy,
+        navStudy: site?.navStudy,
+        announcement: site?.announcement,
+        muted: !!user.muted,
+        notices: user.notices || [],
         disabled: cfg.disabled,
         defaultLevel: cfg.level,
         maxQuestions: cfg.questions,
@@ -278,6 +306,11 @@ async function dispatch(req: NextRequest, context: Context) {
       const batch = user.questions.filter((q) => q.paperId === paperId);
       await reserve(user._id);
       const similarity = await analyze(user, batch);
+      (await import("@/lib/identity")).notify(
+        user,
+        "Topic analysis completed.",
+        "analysis",
+      );
       await save(user);
       return json({ questions: batch, similarity });
     }

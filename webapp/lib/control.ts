@@ -27,6 +27,10 @@ function sql() {
   return db;
 }
 async function state(): Promise<State> {
+  const s = await storedState();
+  return { ...s, config: schema.parse(s.config) };
+}
+async function storedState(): Promise<State> {
   if (local)
     return (
       JSON.parse(
@@ -195,6 +199,9 @@ export async function snapshot(a: Account, url: URL) {
               created: 1,
               lastLogin: 1,
               operator: 1,
+              verified: 1,
+              googleId: 1,
+              logins: 1,
               disabled: 1,
               dailyCap: 1,
               "materials.id": 1,
@@ -218,13 +225,23 @@ export async function snapshot(a: Account, url: URL) {
     cap: u.dailyCap,
     created: u.created,
     last: u.lastLogin,
+    verified: !!u.verified,
+    google: !!u.googleId,
+    returning: (u.logins?.length || 0) > 1,
     docs: u.materials?.length ?? 0,
-    generated: u.questions.filter((q) => q.study).length,
-    written: u.attempts.filter((t) => t.mode === "written").length,
-    viva: u.attempts.filter((t) => t.mode === "viva").length,
+    generated: (u.questions || []).filter((q) => q.study).length,
+    written: (u.attempts || []).filter((t) => t.mode === "written").length,
+    viva: (u.attempts || []).filter((t) => t.mode === "viva").length,
     exams: u.exams?.length ?? 0,
   }));
   const cfg = await state();
+  const mailKey = "mail-budget-" + Math.floor(Date.now() / 86400000);
+  const used = local
+    ? Number(
+        sql().prepare("SELECT count FROM usage WHERE id=?").get(mailKey)
+          ?.count || 0,
+      )
+    : (await (await remote()).usage.findOne({ _id: mailKey }))?.count || 0;
   const today = local
     ? null
     : await (
@@ -237,6 +254,7 @@ export async function snapshot(a: Account, url: URL) {
   return {
     budget: { tokens: today?.tokens ?? 0, calls: today?.calls ?? 0 },
     accounts,
+    mailRemaining: Math.max(0, cfg.config.emailLimit - used),
     entries,
     usage: await usageSummary(),
     config: cfg.config,

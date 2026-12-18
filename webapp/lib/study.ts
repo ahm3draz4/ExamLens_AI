@@ -167,7 +167,23 @@ async function generate(a: Account, m: Material, raw: unknown) {
         text += " Include the related point about " + other.concept + ".";
         reference += " " + other.quote;
       }
-      if (old.has(text)) continue;
+      if (
+        old.has(text) ||
+        !reference.trim() ||
+        !m.pages[page - 1] ||
+        !quote.trim() ||
+        text.length > 4000 ||
+        reference.length > 4000
+      )
+        continue;
+      if (
+        choices.length &&
+        (new Set(choices.map((v) => v.trim().toLowerCase())).size !==
+          choices.length ||
+          choices.filter((x) => x === reference).length !== 1)
+      )
+        continue;
+      old.add(text);
       const source =
         m.name +
         " · " +
@@ -233,6 +249,11 @@ async function generate(a: Account, m: Material, raw: unknown) {
     q.modelVersion = v.model_version + "+extractive-v1";
   });
   a.questions.unshift(...result);
+  (await import("./identity")).notify(
+    a,
+    result.length + " new practice questions saved.",
+    "studylens",
+  );
   await save(a);
   return { count: result.length };
 }
@@ -280,6 +301,11 @@ export async function study(
     };
     await putFile(m.id, file);
     mats.unshift(m);
+    (await import("./identity")).notify(
+      a,
+      "Study PDF processed · " + m.name,
+      "materials",
+    );
     try {
       await save(a);
     } catch (err) {

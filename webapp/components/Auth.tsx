@@ -29,13 +29,15 @@ export function Auth({
     api<typeof opts>("auth/options")
       .then(O)
       .catch(() => {});
-    const p = new URLSearchParams(location.search);
-    if (p.has("google"))
-      setError(
-        "Google sign-in failed. For existing accounts, use your original login.",
-      );
-    if (p.has("reset"))
-      setError("Password changed. Log in with your new password.");
+    queueMicrotask(() => {
+      const p = new URLSearchParams(location.search);
+      if (p.has("google"))
+        setError(
+          "Google sign-in failed. For existing accounts, use your original login.",
+        );
+      if (p.has("reset"))
+        setError("Password changed. Log in with your new password.");
+    });
   }, []);
   const [visible, setVisible] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -167,9 +169,13 @@ export function Auth({
               </Link>
             </p>
             {opts.google && (
-              <a className="btn" href="/api/auth/google">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => location.assign("/api/auth/google")}
+              >
                 Continue with Google
-              </a>
+              </button>
             )}
           </form>
         )}

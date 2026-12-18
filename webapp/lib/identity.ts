@@ -6,7 +6,7 @@ import {
   createPublicKey,
   verify,
 } from "node:crypto";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import { Account, fail, local, requireSetting, title } from "./core";
@@ -300,31 +300,35 @@ export async function recovery(req: NextRequest, action: string, raw: unknown) {
   const now = Date.now();
   if (action === "forgot") {
     await audit("recovery", "requested");
-    if (
-      !a ||
-      a.disabled ||
-      isAdmin(a) ||
-      now - (a.challenge?.sent || 0) < 60000
-    )
-      return generic();
-    try {
-      await reserve("resend:" + digest(email), 4, 3600000);
-      const code = randomInt(1000000).toString().padStart(6, "0");
-      a.challenge = {
-        hash: digest("reset:" + a._id + code),
-        until: now + 600000,
-        tries: 0,
-        sent: now,
-      };
-      await save(a);
-      await send(
-        email,
-        a.googleId ? "google" : "reset",
-        a.googleId ? "" : code,
-      );
-    } catch {
-      /* Same public result for unavailable accounts and failed delivery. */
-    }
+    const schedule = async () => {
+      if (
+        !a ||
+        a.disabled ||
+        isAdmin(a) ||
+        now - (a.challenge?.sent || 0) < 60000
+      )
+        return;
+      try {
+        await reserve("resend:" + digest(email), 4, 3600000);
+        const code = randomInt(1000000).toString().padStart(6, "0");
+        a.challenge = {
+          hash: digest("reset:" + a._id + code),
+          until: now + 600000,
+          tries: 0,
+          sent: now,
+        };
+        await save(a);
+        await send(
+          email,
+          a.googleId ? "google" : "reset",
+          a.googleId ? "" : code,
+        );
+      } catch {
+        /* Same public result for unavailable accounts and failed delivery. */
+      }
+    };
+    if (local) await schedule();
+    else after(schedule);
     return generic();
   }
   const c = a?.challenge;

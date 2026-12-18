@@ -467,6 +467,11 @@ export function Assessment({ a }: { a: Attempt }) {
         </b>
         {a.review && <strong>Check this result with a tutor</strong>}
       </div>
+      <small>
+        {a.modelVersion === "human-reviewed"
+          ? "Human review"
+          : "Automated practice feedback · verify with your course materials"}
+      </small>
       <p>{a.feedback}</p>
       <Feedback question={a.questionId} attempt={a.id} />
       <div className="pairs">

@@ -14,6 +14,9 @@ export type Topic = ReturnType<
   typeof import("../lib/intelligence").rankTopics
 >[number];
 export type Stats = {
+  notices: NonNullable<import("../lib/core").Account["notices"]>;
+  muted: boolean;
+  announcement?: string;
   navStudy?: string;
   disabled: string[];
   defaultLevel: string;
@@ -40,6 +43,7 @@ export const nav = [
   "materials",
   "mock",
   "progress",
+  "files",
 ];
 export const labels: Record<string, string> = {
   correct: "Correct",

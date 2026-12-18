@@ -22,7 +22,13 @@ export function requireSetting(key: string) {
 export const title = z.string().trim().min(1).max(120);
 export const content = z.string().trim().min(1).max(4000);
 export const confidence = z.number().min(0).max(1).nullable();
-export type Subject = { id: string; name: string; syllabus?: string[] };
+export type Subject = {
+  semester?: string;
+  notes?: string;
+  id: string;
+  name: string;
+  syllabus?: string[];
+};
 export type Paper = {
   id: string;
   subjectId: string;
@@ -32,6 +38,7 @@ export type Paper = {
   incompletePages: number[];
 };
 export type Question = {
+  bookmarked?: boolean;
   id: string;
   subjectId: string;
   paperId: string;
@@ -70,6 +77,7 @@ export type Attempt = {
   reference: string;
 };
 export type Material = {
+  tag?: string;
   id: string;
   name: string;
   original: string;

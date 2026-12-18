@@ -56,6 +56,11 @@ export async function addPaper(user: Account, input: unknown) {
   const similarity = await analyze(user, questions);
   if (file) await putFile(paper.id, file);
   user.papers.unshift(paper);
+  (await import("./identity")).notify(
+    user,
+    "Paper processed and topics analyzed · " + paper.title,
+    "analysis",
+  );
   user.questions.unshift(...questions);
   try {
     await save(user);

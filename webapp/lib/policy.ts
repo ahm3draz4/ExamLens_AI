@@ -56,6 +56,7 @@ export const schema = z
       "gemini-2.5-flash",
       "gemini-2.5-flash-lite",
       "gemini-3-flash-preview",
+      "gemini-3.8-flash",
     ]),
     groqModel: z.enum([
       "openai/gpt-oss-120b",

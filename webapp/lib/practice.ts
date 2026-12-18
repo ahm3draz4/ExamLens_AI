@@ -1,3 +1,4 @@
+import { safeguards } from "./safeguards";
 import { rankTopics } from "./intelligence";
 export { rankTopics } from "./intelligence";
 import { randomUUID } from "node:crypto";
@@ -201,6 +202,7 @@ export async function scoreAnswer(
     fail(422, "Add a verified reference answer before grading.");
   await reserve(user._id);
   const result = await grade(question.text, question.reference, answer);
+  const checked = safeguards(question.reference, answer);
   const attempt = {
     id: randomUUID(),
     questionId,
@@ -211,10 +213,15 @@ export async function scoreAnswer(
     question: question.text,
     reference: question.reference,
     label: result.label,
-    review: result.review_required,
+    review:
+      result.review_required ||
+      checked.review ||
+      (result.confidence !== null && result.confidence < 0.6),
     confidence: result.confidence,
     modelVersion: result.model_version,
-    feedback: result.feedback,
+    feedback:
+      result.feedback +
+      (checked.advice ? " · Rule checks · " + checked.advice : ""),
   };
   user.attempts.unshift(attempt);
   await save(user);

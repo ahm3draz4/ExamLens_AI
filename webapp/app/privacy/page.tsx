@@ -42,6 +42,29 @@ export default function Privacy() {
           material identifiers, question counts and reports you submit. Keep
           sensitive information out of issue reports.
         </p>
+        <h2>Feedback and privacy</h2>
+        <p>
+          Feedback can be anonymous. Signed-in reports link to your account. The
+          owner may inspect a disputed item and response. Only feedback text
+          with publication consent and owner approval can appear publicly.
+          Feedback and account records remain until removed. Request deletion or
+          withdraw consent via Feedback, including a contact address for
+          identity checks. Never send a password or code.
+        </p>
+        <p>
+          First-party page counts use a random tab identifier, page path, broad
+          referral source and screen size. No fingerprinting. Usage events
+          expire after 90 days. Do Not Track disables page counts. Where
+          configured, Google supplies verified identity and the email provider
+          processes transactional messages.
+        </p>
+        <h2>Terms of use</h2>
+        <p>
+          Upload only materials you may use. Keep personal and confidential data
+          out of study files. Check source citations and calculations.
+          Predictions and grades can be wrong. Do not use this service for
+          official grading or unauthorized exam assistance.
+        </p>
         <h2>Your controls</h2>
         <p>
           Use Papers to remove uploaded papers or Subjects to remove a subject.

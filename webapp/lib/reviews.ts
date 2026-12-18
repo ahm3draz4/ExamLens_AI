@@ -134,6 +134,12 @@ export async function submitReview(
       .prepare("INSERT INTO reviews VALUES(?,?,?)")
       .run(row._id, 0, JSON.stringify(row));
   else await (await collection()).insertOne(row);
+  if (data.test) {
+    const persisted = await find(row._id);
+    if (persisted.data.text !== data.text || persisted.actor !== row.actor)
+      fail(503, "Could not verify receipt.");
+    return { id: row._id, persisted: true, signedIn: !!row.actor };
+  }
   return { id: row._id };
 }
 async function find(id: string): Promise<Review> {

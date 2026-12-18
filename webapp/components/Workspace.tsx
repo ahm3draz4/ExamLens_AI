@@ -36,6 +36,7 @@ import {
 import { Analysis, HistoryList, QuestionBank } from "./Questions";
 import { Papers, Subjects } from "./Library";
 import { Study } from "./Study";
+import { Inbox, StudyFiles } from "./StudyFiles";
 import { Admin } from "./Admin";
 import { Practice } from "./Practice";
 
@@ -54,6 +55,7 @@ const icons = [
   Files,
   ListChecks,
   ChartNoAxesColumn,
+  BookOpen,
 ];
 const labelsNav = [
   "Overview",
@@ -70,6 +72,7 @@ const labelsNav = [
   "My Materials",
   "Mock Exams",
   "Progress",
+  "Study files",
 ];
 
 type Session = { user: User; stats: Stats };
@@ -179,7 +182,7 @@ export function Workspace({ section }: { section: string }) {
           {user.role === "owner" && (
             <Link href="/owner">Owner Control Center</Link>
           )}
-          {[0, 1, 2, 3, 10, 11, 4, 5, 6, 12, 13, 7, 8, 9].map((i) => {
+          {[0, 14, 1, 2, 3, 10, 11, 4, 5, 6, 12, 13, 7, 8, 9].map((i) => {
             const route = nav[i];
             if (route === "admin" && user.role === "student") return null;
             const Icon = icons[i];
@@ -241,7 +244,13 @@ export function Workspace({ section }: { section: string }) {
             {["studylens", "materials", "mock", "progress"].includes(
               section,
             ) && <Study {...data} section={section} />}
-            {section === "dashboard" && <Dashboard stats={stats} />}
+            {section === "dashboard" && (
+              <>
+                <Inbox {...data} />
+                <Dashboard stats={stats} />
+              </>
+            )}
+            {section === "files" && <StudyFiles {...data} />}
             {section === "subjects" && <Subjects {...data} />}
             {section === "papers" && <Papers {...data} />}
             {section === "analysis" && <Analysis stats={stats} />}

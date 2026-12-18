@@ -177,3 +177,14 @@ test("feedback consent, duplicate rejection, student isolation, moderation and n
   assert.equal(saved.notices.length, 1);
   assert.equal((await reviews()).length, 3);
 });
+test("deterministic unit, number, formula and polarity checks", () => {
+  const { safeguards: s } = lib("./safeguards");
+  assert.equal(s("12.0 ms", "12 ms").review, false);
+  for (const [x, y] of [
+    ["12 ms", "12 s"],
+    ["4", "5"],
+    ["v = d/t", "v = dt"],
+    ["A queue uses FIFO", "A queue does not use FIFO"],
+  ])
+    assert.equal(s(x, y).review, true);
+});

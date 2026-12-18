@@ -97,6 +97,13 @@ export async function authenticate(
       await bcrypt.hash(password, 12),
     );
     user.verified = verified;
+    if (verified)
+      (await import("./identity")).notify(
+        user,
+        "Email verified.",
+        "settings",
+        true,
+      );
   } else {
     const existing = await readUser({ email });
     const ok = existing
