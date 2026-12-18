@@ -76,3 +76,26 @@ webapp/lib/study.ts
 webapp/lib/tracking.ts
 Live Vercel a3b03b6bccf47f4280008dead49b87a688de1a40 READY. Both evaluator logins returned HTTP 200. Browser results in evaluation/professional_checks.json include denial of Owner reads and writes for both roles, topic evidence, persisted study materials and cited local Professor answers. No production Owner or external requests tested.
 New files webapp/tests/professional_live.py and evaluation/professional_checks.json. Use the same opt-in credentials as study_live.py with its synthetic material retained.
+Production regression suite passed 30/30 on a3b03b6. Updated IEEE report (4 pages) and narrated demo (4:46, live StudyLens and CMS chapters alongside retained local chapters). Evidence in evaluation/production_journey.json. Next check local lesson guidance display and feature controls.
+docs/submission/README.md
+docs/submission/main.tex
+docs/submission/presentation.py
+docs/submission/produce.py
+docs/submission/rendered/ExamLens_IEEE_Report.pdf
+docs/submission/rendered/ExamLens_Narrated_Demo.mp4
+docs/submission/rendered/ExamLens_Presentation.pdf
+docs/submission/rendered/Narration.md
+evaluation/deployment_status.json
+evaluation/production_journey.json
+evaluation/screenshots/production/admin.png
+evaluation/screenshots/production/analysis.png
+evaluation/screenshots/production/dashboard.png
+evaluation/screenshots/production/history-mobile.png
+evaluation/screenshots/production/history.png
+evaluation/screenshots/production/home.png
+evaluation/screenshots/production/mobile.png
+evaluation/screenshots/production/reference.png
+evaluation/screenshots/production/speech.png
+evaluation/screenshots/production/upload.png
+evaluation/screenshots/production/written.png
+evaluation/test_results.json

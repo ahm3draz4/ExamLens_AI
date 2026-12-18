@@ -65,7 +65,7 @@ for x,txt1,txt2 in [(54,'MongoDB Atlas','Student records'),(451,'Cloudinary','Au
  box(x,152,295,104,lime);txt(x+18,211,txt1,24,ink,'b');txt(x+18,175,txt2,18)
 for x,y in [(200,600),(600,600),(995,995)]:
  c.setStrokeColor(HexColor(white));c.setLineWidth(2);c.line(y,378,x,256)
-txt(54,90,'Configured architecture. Atlas authentication is still pending.',19,white)
+txt(54,90,'Verified on Vercel with Atlas persistence and private Cloudinary retrieval.',19,white)
 begin(9,'Evaluation','Classification is the stronger task')
 for i,(title,val,n) in enumerate([('Topic classifier',89.15,329),('Unseen questions',45.97,1882),('Unseen domains',54.95,4228)]):
  y=447-128*i;txt(55,y,title,23,ink,'b');txt(55,y-35,f'{n:,} test rows',17,leaf)
@@ -73,10 +73,10 @@ for i,(title,val,n) in enumerate([('Topic classifier',89.15,329),('Unseen questi
  txt(998,y-15,f'{val:.2f}%',30,ink,'b')
 txt(55,98,'Test macro F1 above. On 1,614 validation answers, the baseline scored 50.35% and DistilBERT 46.65%.',20)
 begin(10,'Conclusion','Check the reference. Practice again.',True)
-for i,(title,t) in enumerate([('Evidence','17 production inference checks and 30 local browser/API checks passed.'),('Access','Atlas rejected login. Verify production accounts and storage before submission.'),('Next study','Observe five students, study partial credit and measure transcription errors.')]):
+for i,(title,t) in enumerate([('Evidence','17 hosted inference checks and 30 live browser/API checks passed.'),('Access','Student and administrator sessions passed separate role checks.'),('Next study','Observe five students, study partial credit and measure transcription errors.')]):
  y=444-128*i;txt(56,y,title,24,lime,'b');txt(56,y-43,t,24,white)
 txt(56,84,'examlens-ai.vercel.app     /     Sources and AI assistance in the report',19,lime)
 c.save()
 doc=fitz.open(out)
-for j,i in enumerate([7,8,9],11):doc[i].get_pixmap(matrix=fitz.Matrix(1.2,1.2)).save(film/f'{j}.png')
+for j,i in enumerate([7,8,9],13):doc[i].get_pixmap(matrix=fitz.Matrix(1.2,1.2)).save(film/f'{j}.png')
 print('slides',len(doc))

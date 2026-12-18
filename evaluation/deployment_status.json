@@ -1,5 +1,5 @@
 {
-  "web_revision": "fcd654dc87ab799f3c83815b57667c1fcf15334e",
+  "web_revision": "a3b03b6bccf47f4280008dead49b87a688de1a40",
   "worker_revision": "9738db098224887408d2726ba0c4f7bccf726cd8",
   "live": "https://examlens-ai.vercel.app",
   "inference": "https://examlens-ai-grader.vercel.app",
@@ -12,7 +12,7 @@
   "atlas": "Authenticated. Live writes, edits, reads, new-session retrieval and test record deletion passed.",
   "cloudinary": "Live authenticated PDF upload 201, fresh-session byte match, cross-user denial 404 and temporary paper removal passed.",
   "github": "private",
-  "last_probe": "2026-12-17T20:06:24.706233+00:00",
+  "last_probe": "2026-12-18T06:34:43.534565+00:00",
   "evaluator_login_probes": {
     "student": 200,
     "admin": 200,

@@ -28,7 +28,7 @@ A spreadsheet supports frequency counting and a flashcard deck supports repeated
 SemEval-2013 Task 7 provides a framework for analyzing student responses against reference answers \cite{sem}. SAF addresses feedback on networking answers \cite{saf}. These tasks illustrate the distinction between deciding a class and explaining why an answer is incomplete. DistilBERT offers a compact transformer for contextual encoding \cite{distil}. MiniLM supplies representations for comparing question meanings \cite{mini}. Whisper enables transcription without collecting a speech training corpus \cite{whisper}.
 
 \begin{figure}[t]
-\centering\includegraphics[width=.98\columnwidth]{home.png}
+\centering\includegraphics[width=.87\columnwidth]{home.png}
 \caption{The deployed landing page introduces the transition from past papers to practice.}
 \end{figure}
 \section{Problem Definition and Objectives}
@@ -54,11 +54,11 @@ A voice clip passes through Whisper Base English. The learner edits the transcri
 \caption{Answer processing. Both question and reference accompany the response.}
 \end{figure}
 \subsection{Adaptive selection}
-Let $f$ denote the proportion of uploaded questions assigned to a topic, $w$ the mean loss on unflagged attempts and $s$ a syllabus match indicator. The loss is zero for correct, one half for partial and one for incorrect. With $I_w$ and $I_s$ indicating signal availability, the priority is
+For each topic, the signals are the fraction of distinct papers covering it, share of explicit marks, syllabus match, dependency cues in notes and mean loss on unflagged attempts (zero, half or one for correct, partial or incorrect). With default weights $w=(30,20,20,15,15)$, only available signals $A$ enter the ranking:
 \begin{equation}
-P=\frac{0.3f+0.4I_ww+0.2I_ss}{0.3+0.4I_w+0.2I_s}.
+P=\frac{\sum_{i\in A}w_i x_i}{\sum_{i\in A}w_i}.
 \end{equation}
-Without syllabus data or attempts, $P=f$. Two deadlock questions out of five give a share of 0.4. If the first unflagged attempt is incorrect and there is no syllabus, priority becomes $0.52/0.7\approx0.743$. The bars still show frequency. Priority determines their order. These heuristic weights require a learner study.
+With recurrence on two of five papers and one incorrect attempt alone, $P=(30\times0.4+15)/45=0.6$. These priorities guide revision. Their effectiveness requires a learner study.
 
 \begin{figure}[ht]
 \centering
@@ -119,7 +119,9 @@ Next.js route handlers own access control, usage limits and persistence. React c
 \caption{Configured architecture. The server controls storage operations. Deployment acceptance is reported separately.}
 \end{figure}
 
-The paper endpoint accepts a PDF or text. The grade endpoint receives a question identifier, answer and mode. The admin endpoint returns aggregate activity and permits maintenance of shared cited questions. Personal uploads remain scoped to the owner. Inference uses private CPU binaries and checks pinned semantic and speech weights. A combined Python deployment exceeded the package limit. A separate speech function resolved the build failure. No ongoing notebook is required for inference.
+StudyLens retrieves matching excerpts with page citations. External generation is disabled. It turns PDF passages into cited questions and flashcards using templates. A classifier suggests topics. Past-paper matches inform ordering. Generated items never count as recurrence. Mock exams use exact matching for choices and arithmetic, and self-assessment otherwise.
+
+Administrators manage accounts, shared questions, issues and website drafts. Private files remain owner-scoped. Splitting speech from grading resolved a Vercel package limit.
 
 \section{Experimental Results and Evaluation}
 \subsection{Frozen CPU results}
@@ -168,17 +170,17 @@ On 1,614 answers the review policy raised macro F1 from 50.35\% to 50.47\%, whil
 DistilBERT reached 41.38\% and 46.65\% macro F1 over two epochs, respectively. Training losses fell from 0.994 to 0.893. The selected second checkpoint achieved 47.52\% validation accuracy. An independent NumPy forward pass on eight validation examples matched saved logits within $2\times10^{-6}$. A stack paraphrase was labeled partial with probability 0.381. The stronger baseline was retained. No independent test was used for these comparisons.
 
 \subsection{Functional and deployment evidence}
-The Vercel landing page, mobile layout and guide loaded. Registration returned HTTP 503 with a safe message. Vercel reached Atlas over TLS but database authentication failed. Signed-in browser evidence covers local storage only. A separate Cloudinary test uploaded an authenticated PDF, retrieved identical bytes and deleted the asset.
+Rotating the Atlas credential resolved an HTTP 503 failure. Thirty live browser and API checks passed. An independent session retrieved identical PDF bytes and both saved attempts. The administrator received HTTP 404 for the student document. A response that omitted one deadlock condition received full credit, illustrating the need for review.
 
 All 17 production inference checks passed. Two paraphrased deadlock questions reached cosine similarity 0.976. Whisper reproduced a synthetic sentence describing a stack correctly but another phrasing yielded errors. These observations cannot estimate word error rate for student speech.
 
 \begin{figure}[ht]
-\centering\includegraphics[width=.98\columnwidth]{analysis.png}
-\caption{Local browser run with an original five-question worksheet. Two questions share the operating systems topic.}
+\centering\includegraphics[width=.87\columnwidth]{analysis.png}
+\caption{Live browser run with an original five-question worksheet. Two questions share the operating systems topic.}
 \end{figure}
 \begin{figure}[ht]
-\centering\includegraphics[width=.98\columnwidth]{written.png}
-\caption{Local written practice. The answer omits the condition of no preemption. The learner can inspect the reference and review the model decision.}
+\centering\includegraphics[width=.87\columnwidth]{written.png}
+\caption{Live written practice. The answer omits the condition of no preemption. The learner can inspect the reference and review the model decision.}
 \end{figure}
 
 \section{Security, Privacy and Limitations}
@@ -187,7 +189,7 @@ Passwords use bcrypt at cost 12. A random session value is held in an HTTP-only 
 Coverage is narrow. Multiple valid explanations, units and diagrams can cause misclassification. Review prompts can fire on harmless wording differences. A high model score alone is insufficient for consequential assessment.
 
 \section{Conclusion and Future Work}
-A paper can lead directly to reference-based written or oral practice. Evidence is strongest for topic classification. Grading remains formative. The next priorities are deployment acceptance, subject-specific rubrics and a prospective learner study. A future comparison should measure whether students identify omissions more accurately after seeing a review prompt.
+A paper can lead directly to reference-based written or oral practice. Evidence is strongest for topic classification. Grading remains formative. The next priorities are subject-specific rubrics and a prospective learner study. A future comparison should measure whether students identify omissions more accurately after seeing a review prompt.
 
 \appendices
 \section{Audit and student evaluation}
