@@ -141,7 +141,7 @@ export async function analyze(user: Account, questions: Question[]) {
 
 export function rankTopics(user: Account, subjectId?: string) {
   const questions = user.questions.filter(
-    (q) => !subjectId || q.subjectId === subjectId,
+    (q) => !q.study && (!subjectId || q.subjectId === subjectId),
   );
   const ids = new Set(questions.map((q) => q.id));
   const topics = Array.from(new Set(questions.map((q) => q.topic)));
@@ -153,10 +153,7 @@ export function rankTopics(user: Account, subjectId?: string) {
     .map((topic) => {
       const count = questions.filter((q) => q.topic === topic).length;
       const attempts = user.attempts.filter(
-        (a) =>
-          a.topic === topic &&
-          (!subjectId || ids.has(a.questionId)) &&
-          !a.review,
+        (a) => a.topic === topic && ids.has(a.questionId) && !a.review,
       );
       const weakness = attempts.reduce(
         (sum, a) =>
@@ -185,7 +182,10 @@ export function chooseQuestion(user: Account, input: unknown, catalog = bank) {
   if (subjectId && subjectId !== "bank") byId(user.subjects, subjectId);
   const focus = rankTopics(user, subjectId);
   const available = (q: Question) =>
-    q.reference && (!topic || q.topic === topic) && !exclude.includes(q.id);
+    !user.materials?.some((m) => m.id === q.paperId && m.blocked) &&
+    q.reference &&
+    (!topic || q.topic === topic) &&
+    !exclude.includes(q.id);
   const privateQuestions = user.questions.filter(
     (q) => available(q) && (!subjectId || subjectId === q.subjectId),
   );
@@ -220,6 +220,8 @@ export async function scoreAnswer(
     })
     .parse(input);
   const question = byId([...user.questions, ...catalog], questionId);
+  if (user.materials?.some((m) => m.id === question.paperId && m.blocked))
+    fail(403, "This bank is paused.");
   if (!question.reference)
     fail(422, "Add a verified reference answer before grading.");
   await reserve(user._id);

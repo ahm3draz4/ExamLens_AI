@@ -43,6 +43,15 @@ export type Question = {
   similarIds: string[];
   modelVersion: string;
   source?: string;
+  study?: {
+    kind: string;
+    level: string;
+    concept: string;
+    chapter: string;
+    quote: string;
+    choices: string[];
+    hits: number;
+  };
 };
 export type Attempt = {
   id: string;
@@ -60,7 +69,28 @@ export type Attempt = {
   question: string;
   reference: string;
 };
+export type Material = {
+  id: string;
+  name: string;
+  original: string;
+  subjectId: string;
+  pages: string[];
+  blocked?: boolean;
+};
+export type Exam = {
+  date: string;
+  title: string;
+  score: number;
+  total: number;
+  material: string;
+};
 export type Account = {
+  disabled?: boolean;
+  draft?: import("./site").Site;
+  site?: import("./site").Site;
+  materials?: Material[];
+  exams?: Exam[];
+  issues?: { id: string; text: string; resolved: boolean }[];
   _id: string;
   published?: Question[];
   revision: number;

@@ -1,0 +1,107 @@
+[
+  {
+    "check": "admin login",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:09.151936+00:00"
+  },
+  {
+    "check": "Draft isolated from homepage",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:12.639732+00:00"
+  },
+  {
+    "check": "Reload saved draft",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:13.395652+00:00"
+  },
+  {
+    "check": "Live publication without deploy",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:13.795954+00:00"
+  },
+  {
+    "check": "Reject markup",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:13.898938+00:00"
+  },
+  {
+    "check": "Original homepage restored",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:14.335912+00:00"
+  },
+  {
+    "check": "student login",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:16.028360+00:00"
+  },
+  {
+    "check": "Deny CMS access",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:16.348610+00:00"
+  },
+  {
+    "check": "Batch PDF extraction",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:18.799841+00:00"
+  },
+  {
+    "check": "Other account cannot edit",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:18.938274+00:00"
+  },
+  {
+    "check": "Page edit persisted",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:19.672516+00:00"
+  },
+  {
+    "check": "Question generation",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:20.704154+00:00"
+  },
+  {
+    "check": "Seven types and cited answers",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:20.857311+00:00"
+  },
+  {
+    "check": "Past-paper match",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:20.857685+00:00"
+  },
+  {
+    "check": "Numerical result",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:20.858179+00:00"
+  },
+  {
+    "check": "Persisted exam",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:21.957211+00:00"
+  },
+  {
+    "check": "written StudyLens grading",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:23.244177+00:00"
+  },
+  {
+    "check": "viva StudyLens grading",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:23.959533+00:00"
+  },
+  {
+    "check": "Mobile materials layout",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:24.970121+00:00"
+  },
+  {
+    "check": "Rename material",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:25.127283+00:00"
+  },
+  {
+    "check": "Remove temporary PDF",
+    "status": "pass",
+    "timestamp": "2026-12-17T20:36:25.631604+00:00"
+  }
+]

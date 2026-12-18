@@ -236,3 +236,60 @@ export async function sharedQuestions() {
     )?.published ?? []
   );
 }
+
+export async function publicSite() {
+  const id = process.env.ADMIN_ACCOUNT_ID;
+  if (!id) return;
+  if (local) return (await readUser({ _id: id }))?.site;
+  return (
+    await (
+      await remote()
+    ).users.findOne({ _id: id }, { projection: { site: 1 } })
+  )?.site;
+}
+// Return metadata only. Never expose study pages, private answers or file URLs.
+export async function roster(page: number) {
+  const list = local
+    ? sqlite()
+        .prepare("SELECT value FROM users ORDER BY id LIMIT 51 OFFSET ?")
+        .all(page * 50)
+        .map((x) => JSON.parse(String(x.value)) as Account)
+    : await (
+        await remote()
+      ).users
+        .find(
+          {},
+          {
+            projection: {
+              name: 1,
+              disabled: 1,
+              issues: 1,
+              "materials.id": 1,
+              "materials.blocked": 1,
+              "questions.study.kind": 1,
+              "questions.paperId": 1,
+            },
+          },
+        )
+        .sort({ _id: 1 })
+        .skip(page * 50)
+        .limit(51)
+        .toArray();
+  return {
+    more: list.length > 50,
+    users: list
+      .slice(0, 50)
+      .filter((a) => a._id !== process.env.ADMIN_ACCOUNT_ID)
+      .map((a) => ({
+        id: a._id,
+        name: a.name,
+        disabled: !!a.disabled,
+        issues: a.issues ?? [],
+        materials: (a.materials ?? []).map((m) => ({
+          id: m.id,
+          blocked: !!m.blocked,
+          count: a.questions.filter((q) => q.paperId === m.id).length,
+        })),
+      })),
+  };
+}

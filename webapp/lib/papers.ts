@@ -64,6 +64,7 @@ export async function addPaper(user: Account, input: unknown) {
 }
 export async function editQuestion(user: Account, id: string, input: unknown) {
   const question = byId(user.questions, id);
+  if (question.study) fail(409, "Edit the source in StudyLens and regenerate.");
   const { text, topic, reference } = z
     .object({
       text: content.optional(),

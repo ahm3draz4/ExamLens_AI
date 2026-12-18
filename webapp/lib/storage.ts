@@ -65,3 +65,28 @@ export async function deleteFile(id: string) {
   if (!["ok", "not found"].includes(response.result))
     fail(503, "Unable to delete file. Please retry.");
 }
+
+export async function brandingImage(file: File) {
+  const b = Buffer.from(await file.arrayBuffer());
+  if (
+    b.length > 1500000 ||
+    !(
+      (file.type === "image/png" &&
+        b.subarray(0, 8).toString("hex") === "89504e470d0a1a0a") ||
+      (file.type === "image/jpeg" &&
+        b.subarray(0, 3).toString("hex") === "ffd8ff")
+    )
+  )
+    fail(415, "Choose a JPEG or PNG up to 1.5 MB.");
+  configure();
+  const result = await cloud.uploader.upload(
+    "data:" + file.type + ";base64," + b.toString("base64"),
+    {
+      resource_type: "image",
+      folder: "examlens-brand",
+      format: "jpg",
+      transformation: [{ width: 1400, height: 1200, crop: "limit" }],
+    },
+  );
+  return result.secure_url;
+}

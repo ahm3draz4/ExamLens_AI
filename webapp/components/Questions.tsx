@@ -196,7 +196,7 @@ function QuestionCard({ q, stats, refresh }: Data & { q: Question }) {
       <div className="row between">
         <span className="chip">{q.topic}</span>
         <small>
-          {paper?.title || "Built-in bank"}
+          {paper?.title || q.source || "Built-in bank"}
           {q.page ? " · p. " + q.page : ""}
           {q.confidence != null
             ? " · " + Math.round(q.confidence * 100) + "% model confidence"
@@ -283,7 +283,7 @@ function QuestionCard({ q, stats, refresh }: Data & { q: Question }) {
             </details>
           )}
           <div className="row between">
-            {q.subjectId !== "bank" && (
+            {!q.study && q.subjectId !== "bank" && (
               <button
                 className="plain"
                 onClick={() => {

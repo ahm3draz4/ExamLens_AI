@@ -34,6 +34,7 @@ import {
 } from "./client";
 import { Analysis, HistoryList, QuestionBank } from "./Questions";
 import { Papers, Subjects } from "./Library";
+import { Study } from "./Study";
 import { Admin } from "./Admin";
 import { Practice } from "./Practice";
 
@@ -48,18 +49,26 @@ const icons = [
   History,
   Settings,
   ShieldCheck,
+  BookOpen,
+  Files,
+  ListChecks,
+  ChartNoAxesColumn,
 ];
 const names = [
-  "Dashboard",
+  "Overview",
   "Subjects",
-  "Papers",
+  "Past Paper Analyzer",
   "Topic analysis",
   "Question bank",
-  "Written practice",
-  "Viva room",
+  "Written Practice",
+  "VivaLens",
   "History",
   "Settings",
   "Administration",
+  "StudyLens AI",
+  "My Materials",
+  "Mock Exams",
+  "Progress",
 ];
 
 type Session = { user: User; stats: Stats };
@@ -163,7 +172,8 @@ export function Workspace({ section }: { section: string }) {
           </button>
         </div>
         <nav aria-label="Student workspace">
-          {nav.map((route, i) => {
+          {[0, 1, 2, 3, 10, 11, 4, 5, 6, 12, 13, 7, 8, 9].map((i) => {
+            const route = nav[i];
             if (route === "admin" && user.role !== "admin") return null;
             const Icon = icons[i];
             return (
@@ -215,6 +225,9 @@ export function Workspace({ section }: { section: string }) {
           )}
         </header>
         {error && <div role="alert">{error}</div>}
+        {["studylens", "materials", "mock", "progress"].includes(section) && (
+          <Study {...data} section={section} />
+        )}
         {section === "dashboard" && <Dashboard stats={stats} />}
         {section === "subjects" && <Subjects {...data} />}
         {section === "papers" && <Papers {...data} />}

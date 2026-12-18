@@ -1,3 +1,4 @@
+import { Editor } from "./Editor";
 import { useEffect, useState, type FormEvent } from "react";
 import { api, issue, type Question } from "./client";
 
@@ -14,6 +15,14 @@ const metrics: Record<string, string> = {
 };
 
 export function Admin() {
+  return (
+    <>
+      <Editor />
+      <AdminSummary />
+    </>
+  );
+}
+function AdminSummary() {
   const [info, setInfo] = useState<Overview>();
   const [edit, setEdit] = useState<Question>();
   const [message, setMessage] = useState("");
@@ -52,7 +61,7 @@ export function Admin() {
     return <div role="status">{message || "Checking model availability…"}</div>;
   return (
     <>
-      <section className="metrics">
+      <section id="metrics" className="metrics">
         {Object.entries(metrics).map(([key, value]) => (
           <div key={key} className="panel">
             {value}
@@ -94,6 +103,7 @@ export function Admin() {
           ))}
         </section>
       </div>
+      <div id="shared" />
       <form
         className="panel stack"
         key={(edit?.id || "new") + info.entries.length}

@@ -26,6 +26,14 @@ export default function Privacy() {
           transcription. Review the transcript before grading. Device speech
           synthesis may use your browser’s voice provider.
         </p>
+        <h2>Study materials and administration</h2>
+        <p>
+          My Materials stores private PDFs, page text, generated questions and
+          practice history. Removing a material also removes its generated bank
+          and associated results. Administrators can see account names, status,
+          material identifiers, question counts and reports you submit. Keep
+          sensitive information out of issue reports.
+        </p>
         <h2>Your controls</h2>
         <p>
           Use Papers to remove uploaded papers or Subjects to remove a subject.

@@ -46,6 +46,7 @@ export async function fromSession(token?: string) {
   const user = await readUser({ _id: token.split(".")[0] });
   if (
     !user ||
+    user.disabled ||
     !user.session ||
     user.session !== digest(token) ||
     user.expires <= Date.now()
@@ -96,6 +97,8 @@ export async function authenticate(action: string, input: unknown) {
       ? await bcrypt.compare(password, existing.passwordHash)
       : await bcrypt.hash(password, 12).then(() => false);
     if (!existing || !ok) fail(401, "Email or password is incorrect.");
+    if (existing.disabled)
+      fail(403, "Account suspended. Contact the administrator.");
     user = existing;
   }
   const value = user._id + "." + token;

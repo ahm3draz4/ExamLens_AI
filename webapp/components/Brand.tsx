@@ -1,29 +1,33 @@
 import Link from "next/link";
 
-export function Brand() {
+export function Brand({ logo }: { logo?: string }) {
   return (
     <Link className="brand" href="/" aria-label="ExamLens AI home">
-      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="12" fill="#123f34" />
-        <circle
-          cx="18"
-          cy="18"
-          r="11"
-          fill="none"
-          stroke="#e2fa98"
-          strokeWidth="3.5"
-        />
-        <path
-          d="m26 26 7 7"
-          stroke="#e2fa98"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M18 10Q19 17 26 18Q19 19 18 26Q17 19 10 18Q17 17 18 10"
-          fill="#e2fa98"
-        />
-      </svg>
+      {logo ? (
+        <img src={logo} width={36} height={36} alt="" />
+      ) : (
+        <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#123f34" />
+          <circle
+            cx="18"
+            cy="18"
+            r="11"
+            fill="none"
+            stroke="#e2fa98"
+            strokeWidth="3.5"
+          />
+          <path
+            d="m26 26 7 7"
+            stroke="#e2fa98"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M18 10Q19 17 26 18Q19 19 18 26Q17 19 10 18Q17 17 18 10"
+            fill="#e2fa98"
+          />
+        </svg>
+      )}
       ExamLens<span>AI</span>
     </Link>
   );

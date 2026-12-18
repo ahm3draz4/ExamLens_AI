@@ -26,6 +26,10 @@ export const nav = [
   "history",
   "settings",
   "admin",
+  "studylens",
+  "materials",
+  "mock",
+  "progress",
 ];
 export const labels: Record<string, string> = {
   correct: "Correct",

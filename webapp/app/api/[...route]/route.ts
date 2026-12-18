@@ -1,3 +1,5 @@
+import { manage } from "@/lib/manage";
+import { study } from "@/lib/study";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -39,6 +41,20 @@ async function dispatch(req: NextRequest, context: Context) {
   if (key === "POST auth/login" || key === "POST auth/register")
     return authenticate(id, await body());
   const user = await current(req);
+  if (resource === "manage" && route.length === 1)
+    return json(
+      await manage(
+        user,
+        req.method,
+        Number(req.nextUrl.searchParams.get("page") || 0),
+        body,
+      ),
+    );
+  if (resource === "study" && route.length <= 2)
+    return json(
+      await study(user, req.method, id, body),
+      key === "POST study" ? 201 : 200,
+    );
   if (resource === "admin" && route.length <= 2)
     return json(await adminAction(user, req.method, id, body));
   const catalog = [
@@ -197,6 +213,8 @@ async function dispatch(req: NextRequest, context: Context) {
         return json({ subject });
       }
       if (req.method === "DELETE") {
+        if (user.materials?.some((m) => m.subjectId === id))
+          fail(409, "Remove the study materials in this subject first.");
         await removePapers(
           user,
           user.papers.filter((p) => p.subjectId === id).map((p) => p.id),
@@ -219,6 +237,8 @@ async function dispatch(req: NextRequest, context: Context) {
         return json({ paper });
       }
       if (req.method === "DELETE") {
+        if (user.materials?.some((m) => m.subjectId === id))
+          fail(409, "Remove the study materials in this subject first.");
         await removePapers(user, [id]);
         await save(user);
         return ok();

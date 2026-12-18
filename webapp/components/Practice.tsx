@@ -229,6 +229,24 @@ export function Practice({
             <small>Question {attempts.length + (result ? 0 : 1)}</small>
           </div>
           <h2>{question.text}</h2>
+          {question.study && (
+            <>
+              <small>{question.source}</small>
+              {question.study.choices.length > 0 && !result && (
+                <div className="row">
+                  {question.study.choices.map((c) => (
+                    <button
+                      key={c}
+                      className="plain"
+                      onClick={() => setAnswer(c)}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
           {result ? (
             <>
               <Assessment key={result.id} a={result} />

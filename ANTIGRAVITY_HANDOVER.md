@@ -1,0 +1,36 @@
+# ExamLens AI · continuation record
+
+Upgrade the live examination study platform with source-grounded teaching, evidence-weighted analysis and controlled administration. Private https://github.com/ahm3draz4/ExamLens_AI · main · /workspace/ExamLens_AI. Base 793bbd39dd39142170aae5739962e4271df91ea1. Use git rev-parse HEAD for the exact current checkpoint. Do not push or submit after 18 Dec 2026 15:00 UTC (20:00 PKT). Student submits the form. Keep private until explicit approval.
+
+Next.js App Router, React and Node in webapp. Vercel https://examlens-ai.vercel.app and private FastAPI https://examlens-ai-grader.vercel.app with separate Whisper service. MongoDB examlens.users holds revision-controlled accounts, session digests, subjects, papers, questions, attempts, materials with page text, exams, issues and administrator site/draft/shared entries. usage holds expiring counts. Cloudinary authenticated raw PDFs, public brand media. Never disclose documents or credentials. See webapp/app/api/[...route]/route.ts for /api/auth, profile, subjects, papers, stats, history, questions, grade, viva, transcribe, admin, manage, study. Admin bound by ADMIN_ACCOUNT_ID. No verified owner ID yet. Never promote an evaluator or trust a self-asserted name or email.
+
+Vault names Kaggle, Huggingface, mongodb, vercel, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET. Production MONGODB_URI is rotated. Do NOT overwrite it from the older vault URI. Preserve AUTH_SECRET, INFERENCE_TOKEN, INFERENCE_URL, VOICE_TOKEN, VOICE_URL and ADMIN_ACCOUNT_ID. Authorized operators use the private vault and existing Vercel project. No keys in chat, Git or logs. Models ml/models/topic_classifier and ml/models/answer_grader backed up on private Hugging Face. StudyLens uses templates, trained classification, existing grading, all-MiniLM-L6-v2-onnx-1110a243fd and faster-whisper-base.en-int8-3d3d5dee26. Do not retrain. Kaggle 152844005 completed on CPU and lost on validation.
+
+Run cd webapp && npm ci && npm run check && npm run build. From repository root run python scripts/check_evidence.py. Deploy only tested web changes using bash ../scratch/final/deploy-study.sh in this environment or an authorized existing Vercel project with webapp as root. Keep existing production variables. Rollback identifier privately saved outside Git in ../scratch/final/pre-owner-deployment. Tests webapp/tests/journey.py and study_live.py need explicit LIVE_EXAMLENS=1 and private TEST_ADMIN_EMAIL, TEST_ADMIN_PASSWORD, TEST_STUDENT_EMAIL, TEST_STUDENT_PASSWORD. Avoid simultaneous logins. Original 30 live and 17 worker cases passed. New study checks in evaluation/study_checks.json. Run in controlled windows. Keep credentials and raw inputs outside Git.
+
+Report docs/submission/rendered/ExamLens_IEEE_Report.pdf and video docs/submission/rendered/ExamLens_Narrated_Demo.mp4. Working outputs ../artifacts/submission. Student must verify email, visibility, academic evidence, AI declaration, upload paper/video to Drive and submit personally. Updated presentation/report sources staged, live chapter capture and video assembly pending.
+evaluation/study_checks.json
+webapp/app/api/[...route]/route.ts
+webapp/app/globals.css
+webapp/app/page.tsx
+webapp/app/privacy/page.tsx
+webapp/components/Admin.tsx
+webapp/components/Brand.tsx
+webapp/components/Editor.tsx
+webapp/components/Landing.tsx
+webapp/components/Practice.tsx
+webapp/components/Questions.tsx
+webapp/components/Study.tsx
+webapp/components/Workspace.tsx
+webapp/components/client.ts
+webapp/lib/auth.ts
+webapp/lib/core.ts
+webapp/lib/manage.ts
+webapp/lib/notes.ts
+webapp/lib/papers.ts
+webapp/lib/practice.ts
+webapp/lib/site.ts
+webapp/lib/storage.ts
+webapp/lib/store.ts
+webapp/lib/study.ts
+webapp/tests/study_live.py
