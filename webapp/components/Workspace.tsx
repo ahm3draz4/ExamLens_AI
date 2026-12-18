@@ -54,7 +54,7 @@ const icons = [
   ListChecks,
   ChartNoAxesColumn,
 ];
-const names = [
+const labelsNav = [
   "Overview",
   "Subjects",
   "Past Paper Analyzer",
@@ -139,6 +139,9 @@ export function Workspace({ section }: { section: string }) {
     );
   const { user, stats } = session;
   const data = { stats, refresh };
+  const names = labelsNav.map((label, i) =>
+    i === 10 && stats.navStudy ? stats.navStudy : label,
+  );
   const heading = names[nav.indexOf(section)];
   const displayName = user.name.trim().split(/\s/)[0];
   return (
@@ -172,9 +175,12 @@ export function Workspace({ section }: { section: string }) {
           </button>
         </div>
         <nav aria-label="Student workspace">
+          {user.role === "owner" && (
+            <Link href="/owner">Owner Control Center</Link>
+          )}
           {[0, 1, 2, 3, 10, 11, 4, 5, 6, 12, 13, 7, 8, 9].map((i) => {
             const route = nav[i];
-            if (route === "admin" && user.role !== "admin") return null;
+            if (route === "admin" && user.role === "student") return null;
             const Icon = icons[i];
             return (
               <div key={route}>
@@ -225,21 +231,29 @@ export function Workspace({ section }: { section: string }) {
           )}
         </header>
         {error && <div role="alert">{error}</div>}
-        {["studylens", "materials", "mock", "progress"].includes(section) && (
-          <Study {...data} section={section} />
-        )}
-        {section === "dashboard" && <Dashboard stats={stats} />}
-        {section === "subjects" && <Subjects {...data} />}
-        {section === "papers" && <Papers {...data} />}
-        {section === "analysis" && <Analysis stats={stats} />}
-        {section === "questions" && <QuestionBank {...data} />}
-        {(section === "written" || section === "viva") && (
-          <Practice {...data} mode={section} speak={user.speak} />
-        )}
-        {section === "admin" && user.role === "admin" && <Admin />}
-        {section === "history" && <HistoryList {...data} />}
-        {section === "settings" && (
-          <Preferences user={user} refresh={refresh} />
+        {stats.disabled.includes(
+          section === "materials" ? "studylens" : section,
+        ) ? (
+          <div role="status">This feature is currently disabled.</div>
+        ) : (
+          <>
+            {["studylens", "materials", "mock", "progress"].includes(
+              section,
+            ) && <Study {...data} section={section} />}
+            {section === "dashboard" && <Dashboard stats={stats} />}
+            {section === "subjects" && <Subjects {...data} />}
+            {section === "papers" && <Papers {...data} />}
+            {section === "analysis" && <Analysis stats={stats} />}
+            {section === "questions" && <QuestionBank {...data} />}
+            {(section === "written" || section === "viva") && (
+              <Practice {...data} mode={section} speak={user.speak} />
+            )}
+            {section === "admin" && user.role !== "student" && <Admin />}
+            {section === "history" && <HistoryList {...data} />}
+            {section === "settings" && (
+              <Preferences user={user} refresh={refresh} />
+            )}
+          </>
         )}
         <footer className="row between">
           <Link href="/privacy">Privacy and study data</Link>

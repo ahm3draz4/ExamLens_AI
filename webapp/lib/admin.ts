@@ -22,6 +22,13 @@ export async function adminAction(
   read: () => Promise<unknown>,
 ) {
   if (!isAdmin(user)) fail(403, "Administrator access required.");
+  if (user._id !== process.env.ADMIN_ACCOUNT_ID) {
+    const root = await (
+      await import("./store")
+    ).readUser({ _id: process.env.ADMIN_ACCOUNT_ID || "none" });
+    if (!root) fail(503, "Shared bank unavailable.");
+    user = root;
+  }
   const entries = (user.published ??= []);
   if (method === "GET" && !id) {
     const usage = await usageSummary();

@@ -13,6 +13,7 @@ import { putFile, deleteFile } from "./storage";
 import { validateFile } from "./request";
 import { extract, classify } from "./ai";
 import { cleanPages, notes, kinds } from "./notes";
+import { available, settings } from "./control";
 import { defaults } from "./site";
 
 function discard(a: Account, id: string) {
@@ -37,11 +38,14 @@ async function generate(a: Account, m: Material, raw: unknown) {
   const { level, types, count, chapter } = z
     .object({
       level: z.enum(["Easy", "Medium", "Hard"]),
-      types: z.array(z.enum(kinds)).min(1).max(7),
+      types: z.array(z.enum(kinds)).min(1).max(8),
       count: z.number().int().min(1).max(25),
       chapter: z.string().max(100),
     })
     .parse(raw);
+  const cfg = await settings();
+  available(cfg, "generate");
+  if (count > cfg.questions) fail(400, "Please request fewer questions.");
   const all = notes(m.pages);
   const facts = all
     .filter((f) => !chapter || f.chapter === chapter)
@@ -71,7 +75,18 @@ async function generate(a: Account, m: Material, raw: unknown) {
           /^\s*(?:(?:is defined as|refers to|means|is|are|denotes|describes)\s+|[:–—]\s*)/i,
           "",
         );
-      if (kind === "Numerical") {
+      if (kind === "Derivation") {
+        if (
+          !f.formula ||
+          !quote.includes("=") ||
+          !/(?:therefore|substitut|hence|implies|derive|⇒|=>|=.*=)/i.test(quote)
+        )
+          continue;
+        text =
+          "Reproduce the supported steps for " +
+          concept +
+          " and state each assumption given.";
+      } else if (kind === "Numerical") {
         if (!f.formula && !/\d\s+[+×*÷/-]\s+\d/.test(quote)) continue;
         const match = quote.match(
           /(?:^|[=\s])([0-9]{1,6}(?:\.\d+)?)\s*([+×*÷/−-])\s*([0-9]{1,6}(?:\.\d+)?)(?=\s|$|[.,;])/,
@@ -227,6 +242,7 @@ export async function study(
   id: string | undefined,
   read: (upload?: boolean) => Promise<unknown>,
 ) {
+  const cfg = await settings();
   const mats = (a.materials ??= []);
   if (method === "GET" && !id)
     return {
@@ -239,10 +255,11 @@ export async function study(
       .object({ file: z.instanceof(File), subjectId: title })
       .parse(await read(true));
     byId(a.subjects, subjectId);
-    if (mats.length >= 15) fail(409, "Limit of 15 materials reached.");
+    if (mats.length >= cfg.documents) fail(409, "Material limit reached.");
     await validateFile(file, true);
     await reserve(a._id);
     const data = await extract(file);
+    if (data.pages.length > cfg.pages) fail(413, "Page limit exceeded.");
     const pages = cleanPages(data.pages);
     if (!pages.some((p) => p.trim()))
       fail(
@@ -310,6 +327,7 @@ export async function study(
     m.pages[page - 1] = text;
   } else if (op === "clear") discard(a, m.id);
   else if (op === "exam") {
+    available(cfg, "mock");
     const { items } = z
       .object({
         items: z

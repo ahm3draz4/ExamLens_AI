@@ -8,7 +8,11 @@ import {
   title,
 } from "./core";
 
-async function call<T>(path: string, data: object, schema: z.ZodType<T>) {
+import { measured } from "./tracking";
+function call<T>(path: string, data: object, schema: z.ZodType<T>) {
+  return measured(path, () => invoke(path, data, schema));
+}
+async function invoke<T>(path: string, data: object, schema: z.ZodType<T>) {
   const url = new URL(path, requireSetting("INFERENCE_URL"));
   const token = requireSetting("INFERENCE_TOKEN");
   if (

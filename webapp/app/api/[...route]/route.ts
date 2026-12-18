@@ -1,3 +1,14 @@
+import {
+  settings,
+  available,
+  record,
+  updateControl,
+  snapshot,
+} from "@/lib/control";
+import { context as tracking } from "@/lib/tracking";
+import { isOwner, isAdmin } from "@/lib/auth";
+import { teach } from "@/lib/professor";
+import { publicSite } from "@/lib/store";
 import { manage } from "@/lib/manage";
 import { study } from "@/lib/study";
 import { randomUUID } from "node:crypto";
@@ -38,25 +49,109 @@ async function dispatch(req: NextRequest, context: Context) {
   const [resource, id, action] = route;
   const key = req.method + " " + route.join("/");
   const body = (upload = false) => readInput(req, upload);
+  if (key === "POST auth/register") {
+    const cfg = await settings();
+    if (cfg.maintenance) fail(503, "Registration paused.");
+    available(cfg, "registration");
+  }
   if (key === "POST auth/login" || key === "POST auth/register")
     return authenticate(id, await body());
   const user = await current(req);
-  if (resource === "manage" && route.length === 1)
-    return json(
-      await manage(
-        user,
-        req.method,
-        Number(req.nextUrl.searchParams.get("page") || 0),
-        body,
-      ),
-    );
-  if (resource === "study" && route.length <= 2)
+  const ctx = tracking.getStore();
+  if (ctx) ctx.id = user._id;
+  const cfg = await settings();
+  if (resource === "owner") {
+    if (!isOwner(user)) fail(403, "Owner access required.");
+    if (key === "GET owner") return json(await snapshot(user, req.nextUrl));
+    if (key === "POST owner")
+      return json(await updateControl(user, await body()));
+    if (key === "POST owner/probe")
+      return json(
+        await teach(user, cfg, {
+          action: "Ask",
+          material: "",
+          level: "Beginner",
+          query: "What is the speed and why?",
+          consent: true,
+          probe: true,
+        }),
+      );
+    if (key === "GET owner/health")
+      return json(await (await import("@/lib/storage")).health());
+    fail(404, "Unknown operation.");
+  }
+  if (
+    cfg.maintenance &&
+    !isOwner(user) &&
+    !["GET profile", "POST auth/logout"].includes(key)
+  )
+    fail(503, cfg.message || "Maintenance in progress.");
+  if ((resource === "manage" || resource === "admin") && route.length <= 2) {
+    if (!isAdmin(user)) fail(403, "Administrator required.");
+    let result = "failure",
+      action = req.method;
+    let target = resource;
+    const read = async (upload = false) => {
+      const data = await body(upload);
+      if (resource === "manage") {
+        const obj = z
+          .object({
+            op: z.enum([
+              "restore",
+              "image",
+              "draft",
+              "publish",
+              "reset",
+              "account",
+              "material",
+              "issue",
+            ]),
+            owner: z.uuid().optional(),
+          })
+          .parse(data);
+        action = obj.op;
+        target = obj.owner ?? target;
+      }
+      return data;
+    };
+    try {
+      const value =
+        resource === "manage"
+          ? await manage(
+              user,
+              req.method,
+              Number(req.nextUrl.searchParams.get("page") || 0),
+              read,
+            )
+          : await adminAction(user, req.method, id, read);
+      result = "success";
+      return json(value);
+    } finally {
+      if (req.method !== "GET")
+        await record({
+          actor: user._id,
+          action: resource + "/" + action,
+          target,
+          result,
+        });
+    }
+  }
+  if (resource === "papers" || resource === "analyze") available(cfg, "papers");
+  if (resource === "analyze") available(cfg, "analysis");
+  if (resource === "viva" || resource === "transcribe") available(cfg, "viva");
+  if (resource === "transcribe") available(cfg, "speech");
+  if (key === "POST teach") {
+    available(cfg, "studylens");
+    await reserve(user._id);
+    return json(await teach(user, cfg, await body()));
+  }
+  if (resource === "study" && route.length <= 2) {
+    if (id !== "report") available(cfg, "studylens");
     return json(
       await study(user, req.method, id, body),
       key === "POST study" ? 201 : 200,
     );
-  if (resource === "admin" && route.length <= 2)
-    return json(await adminAction(user, req.method, id, body));
+  }
   const catalog = [
     "GET stats",
     "GET questions",
@@ -101,10 +196,18 @@ async function dispatch(req: NextRequest, context: Context) {
         papers: user.papers,
         questions,
         attempts: user.attempts,
-        topics: rankTopics(
-          user,
-          req.nextUrl.searchParams.get("subjectId") || undefined,
-        ),
+        navStudy: (await publicSite())?.navStudy,
+        disabled: cfg.disabled,
+        defaultLevel: cfg.level,
+        maxQuestions: cfg.questions,
+        external: cfg.external,
+        topics: cfg.disabled.includes("analysis")
+          ? []
+          : rankTopics(
+              user,
+              req.nextUrl.searchParams.get("subjectId") || undefined,
+              cfg.weights,
+            ),
       });
     case "GET subjects":
       return json({ subjects: user.subjects });
@@ -149,8 +252,14 @@ async function dispatch(req: NextRequest, context: Context) {
     case "POST viva/start":
     case "POST viva/next":
       return json({ question: chooseQuestion(user, await body(), catalog) });
-    case "POST grade":
-      return json(await scoreAnswer(user, await body(), catalog), 201);
+    case "POST grade": {
+      const data = await body();
+      available(
+        cfg,
+        z.object({ mode: z.enum(["written", "viva"]) }).parse(data).mode,
+      );
+      return json(await scoreAnswer(user, data, catalog), 201);
+    }
     case "POST feedback": {
       const { attemptId, ...rating } = z
         .object({
@@ -253,7 +362,7 @@ async function dispatch(req: NextRequest, context: Context) {
 async function handle(req: NextRequest, context: Context) {
   let response: NextResponse;
   try {
-    response = await dispatch(req, context);
+    response = await tracking.run({ id: "" }, () => dispatch(req, context));
   } catch (err) {
     if (err instanceof Fault)
       response = json({ error: err.message }, err.status);

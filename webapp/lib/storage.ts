@@ -90,3 +90,22 @@ export async function brandingImage(file: File) {
   );
   return result.secure_url;
 }
+
+export async function health() {
+  configure();
+  const start = Date.now();
+  const [storage, inference] = await Promise.all([
+    cloud.api
+      .ping()
+      .then((r: { status: string }) => r.status === "ok")
+      .catch(() => false),
+    fetch(new URL("/health", requireSetting("INFERENCE_URL")), {
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(12000),
+    })
+      .then((r) => r.ok)
+      .catch(() => false),
+  ]);
+  return { database: true, storage, inference, ms: Date.now() - start };
+}

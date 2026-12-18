@@ -1,4 +1,10 @@
 export const defaults = {
+  social: "",
+  metadata: "ExamLens AI | Past papers and viva practice",
+  navStudy: "StudyLens AI",
+  loginText: "Welcome back",
+  registerText: "Create an account",
+  favicon: "",
   heading: "Turn past papers",
   accent: "into practice.",
   description:

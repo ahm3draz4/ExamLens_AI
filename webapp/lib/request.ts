@@ -60,6 +60,11 @@ export async function validateFile(file: File, pdf: boolean) {
   if (file.size > maxFile) fail(413, "Files must be 4 MB or smaller.");
   const bytes = Buffer.from(await file.slice(0, 1024).arrayBuffer());
   if (pdf) {
+    const { available, settings } = await import("./control");
+    const cfg = await settings();
+    available(cfg, "pdf");
+    if (file.size > cfg.fileMB * 1000000)
+      fail(413, "File exceeds the configured upload limit.");
     if (
       file.type !== "application/pdf" ||
       !bytes.subarray(0, 5).equals(Buffer.from("%PDF-"))

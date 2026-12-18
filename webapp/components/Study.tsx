@@ -1,3 +1,4 @@
+import { Professor } from "./Professor";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Material, Exam, Question } from "../lib/core";
@@ -232,7 +233,12 @@ export function Study({ stats, refresh, section }: Data & { section: string }) {
         {message || (busy ? "Saving…" : "")}
       </div>
       {m && section !== "progress" && (
-        <Reader key={m.id} {...{ m, stats, run, busy, section }} />
+        <>
+          {section === "studylens" && !m.blocked && (
+            <Professor key={m.id} m={m} stats={stats} />
+          )}
+          <Reader key={m.id} {...{ m, stats, run, busy, section }} />
+        </>
       )}
       <details className="panel">
         <summary>Report an issue</summary>
@@ -279,7 +285,7 @@ function Reader({
   const [chapter, C] = useState(""),
     [page, P] = useState(0),
     [types, T] = useState([...kinds]),
-    [count, N] = useState(8),
+    [count, N] = useState(Math.min(8, stats.maxQuestions)),
     [mode, V] = useState(section === "mock" ? "Mock exam" : "Questions");
   const facts = notes(m.pages);
   const chapters = Array.from(new Set(facts.map((f) => f.chapter)));
@@ -471,7 +477,7 @@ function Reader({
               <div className="lensGrid">
                 <label>
                   Difficulty for new questions
-                  <select name="level" defaultValue="Medium">
+                  <select name="level" defaultValue={stats.defaultLevel}>
                     <option>Easy</option>
                     <option>Medium</option>
                     <option>Hard</option>
@@ -483,7 +489,7 @@ function Reader({
                     type="number"
                     required
                     min={1}
-                    max={25}
+                    max={stats.maxQuestions}
                     value={count || ""}
                     onChange={(e) => N(+e.target.value)}
                   />
@@ -515,7 +521,12 @@ function Reader({
                 against the cited page.
               </p>
               <div className="row">
-                <button className="btn" disabled={busy || !types.length}>
+                <button
+                  className="btn"
+                  disabled={
+                    busy || !types.length || stats.disabled.includes("generate")
+                  }
+                >
                   Generate questions
                 </button>
                 {!!bank.length && (
@@ -543,16 +554,24 @@ function Reader({
       {!m.blocked && !!bank.length && (
         <section className="panel stack">
           <div className="row">
-            {["Questions", "Flashcards", "Quiz", "Mock exam"].map((t) => (
-              <button
-                key={t}
-                className={mode === t ? "btn" : "plain"}
-                aria-pressed={mode === t}
-                onClick={() => V(t)}
-              >
-                {t}
-              </button>
-            ))}
+            {["Questions", "Flashcards", "Quiz", "Mock exam"]
+              .filter(
+                (t) =>
+                  t === "Questions" ||
+                  !stats.disabled.includes(
+                    t === "Flashcards" ? "flashcards" : "mock",
+                  ),
+              )
+              .map((t) => (
+                <button
+                  key={t}
+                  className={mode === t ? "btn" : "plain"}
+                  aria-pressed={mode === t}
+                  onClick={() => V(t)}
+                >
+                  {t}
+                </button>
+              ))}
           </div>
           <p>
             {ranked.length} matching items · {past.length} past questions in
@@ -564,7 +583,7 @@ function Reader({
             <Test
               key={mode + ranked.map((x) => x.q.id).join() + count}
               questions={ranked
-                .slice(0, Math.max(1, Math.min(25, count)))
+                .slice(0, Math.max(1, Math.min(stats.maxQuestions, count)))
                 .map((x) => x.q)}
               {...{ mode, path, run, busy }}
             />
@@ -620,8 +639,28 @@ function Test({
     [self, S] = useState<Record<string, boolean>>({}),
     [review, R] = useState(false),
     [score, G] = useState<number>();
+  const [remaining, clock] = useState<number | null>(null);
+  useEffect(() => {
+    if (remaining === null || review) return;
+    const timeout = setTimeout(() => {
+      if (remaining <= 1) R(true);
+      clock(remaining - 1);
+    }, 1000);
+    return () => clearTimeout(timeout);
+  }, [remaining, review]);
   return (
     <div className="stack">
+      {!review &&
+        (remaining === null ? (
+          <button
+            className="plain"
+            onClick={() => clock(questions.length * 120)}
+          >
+            Start timer · 2 minutes per item (optional)
+          </button>
+        ) : (
+          <b>{remaining} seconds remaining</b>
+        ))}
       <h2>
         {mode} · {questions.length} items
       </h2>
@@ -658,6 +697,16 @@ function Test({
           {review && (
             <>
               <strong>Reference · {q.reference}</strong>
+              <small>
+                Rubric ·{" "}
+                {q.study!.kind === "Numerical"
+                  ? "Correct operation and result, with units if given."
+                  : q.study!.kind === "Multiple choice"
+                    ? "Select the matching term."
+                    : "Identify " +
+                      q.study!.concept +
+                      " and cover each key point in the source."}
+              </small>
               <small>
                 {q.source} · {q.study!.quote}
               </small>

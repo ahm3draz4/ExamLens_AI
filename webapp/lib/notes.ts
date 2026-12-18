@@ -6,6 +6,7 @@ export const kinds = [
   "Numerical",
   "Viva",
   "Definition",
+  "Derivation",
 ];
 export function cleanPages(pages: string[]) {
   const seen = new Set<string>();

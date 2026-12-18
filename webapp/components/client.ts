@@ -1,5 +1,5 @@
 export type User = {
-  role: "admin" | "student";
+  role: "admin" | "owner" | "student";
   id: string;
   name: string;
   email: string;
@@ -7,8 +7,15 @@ export type User = {
 };
 export type { Subject, Paper, Question, Attempt } from "../lib/core";
 import type { Subject, Paper, Question, Attempt } from "../lib/core";
-export type Topic = { topic: string; count: number; priority: number };
+export type Topic = ReturnType<
+  typeof import("../lib/intelligence").rankTopics
+>[number];
 export type Stats = {
+  navStudy?: string;
+  disabled: string[];
+  defaultLevel: string;
+  external: boolean;
+  maxQuestions: number;
   subjects: Subject[];
   papers: Paper[];
   questions: Question[];

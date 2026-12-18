@@ -29,6 +29,9 @@ export async function addPaper(user: Account, input: unknown) {
   const extracted = file
     ? await extract(file)
     : { pages: [text!], incomplete_pages: [] };
+  const cfg = await (await import("./control")).settings();
+  if (extracted.pages.length > cfg.pages || user.papers.length >= cfg.documents)
+    fail(413, "Document or page limit reached.");
   const paper = {
     id: randomUUID(),
     subjectId,

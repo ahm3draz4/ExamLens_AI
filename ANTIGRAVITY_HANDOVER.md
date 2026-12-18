@@ -34,3 +34,43 @@ webapp/lib/storage.ts
 webapp/lib/store.ts
 webapp/lib/study.ts
 webapp/tests/study_live.py
+
+## Professional build on 504c44afac64f21c52527e21494ac914055ba7ae
+See PROJECT_STATE.md for test scope. New POST /api/teach and GET/POST /api/owner, GET /api/owner/health. MongoDB controls stores validated policy and revision history, events retains 90 days of safe activity, generationBudget counts conservative reservations per UTC day, generationSlots holds expiring leases. Accounts can carry operator, disabled and dailyCap fields. See webapp/lib/{control,policy,professor,intelligence}.ts. Usage summaries are bounded. Failed or concurrent reservations can consume quota. Provider-reported usage is distinct from reserved limits.
+Owner setup requires verification of the existing personal account by its holder. While signed in check /api/profile user.id privately. Confirm it is neither evaluator nor the designated admin. Bind OWNER_ACCOUNT_ID in production Vercel and redeploy. Verify /owner and rerun role checks. No public escalation route.
+Gemini gemini-2.5-flash and Groq openai/gpt-oss-120b are provisional adapter defaults, disabled. No eligible credentials or official model/free-tier verification here. Proxy denied official provider sites. After policy activation check docs and free-only eligibility before using GEMINI_API_KEY and GEMINI_FREE_CONFIRMED or GROQ_API_KEY and GROQ_FREE_CONFIRMED in private server bindings. Never enable paid usage. Test synthetic prompts, validate token metadata, quotas, fallback and grounding before choosing providers. Student consent required.
+Modified paths for this checkpoint
+webapp/app/[section]/page.tsx
+webapp/app/api/[...route]/route.ts
+webapp/app/globals.css
+webapp/app/layout.tsx
+webapp/app/owner/page.tsx
+webapp/app/page.tsx
+webapp/components/Auth.tsx
+webapp/components/Editor.tsx
+webapp/components/Landing.tsx
+webapp/components/Owner.tsx
+webapp/components/Professor.tsx
+webapp/components/Questions.tsx
+webapp/components/Study.tsx
+webapp/components/Theme.tsx
+webapp/components/Workspace.tsx
+webapp/components/client.ts
+webapp/lib/admin.ts
+webapp/lib/ai.ts
+webapp/lib/auth.ts
+webapp/lib/control.ts
+webapp/lib/core.ts
+webapp/lib/intelligence.ts
+webapp/lib/manage.ts
+webapp/lib/notes.ts
+webapp/lib/papers.ts
+webapp/lib/policy.ts
+webapp/lib/practice.ts
+webapp/lib/professor.ts
+webapp/lib/request.ts
+webapp/lib/site.ts
+webapp/lib/storage.ts
+webapp/lib/store.ts
+webapp/lib/study.ts
+webapp/lib/tracking.ts

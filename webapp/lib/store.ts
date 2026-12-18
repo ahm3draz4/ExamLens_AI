@@ -11,13 +11,14 @@ const globals = globalThis as typeof globalThis & {
 };
 function collections(db: NonNullable<typeof mongoose.connection.db>) {
   return {
+    db,
     users: db.collection<Account>("users"),
     usage: db.collection<{ _id: string; expires: Date; count: number }>(
       "usage",
     ),
   };
 }
-async function remote() {
+export async function remote() {
   globals.examlensMongo ??= (async () => {
     const conn = await mongoose.connect(requireSetting("MONGODB_URI"), {
       bufferCommands: false,
@@ -64,7 +65,7 @@ async function remote() {
   return globals.examlensMongo;
 }
 
-function sqlite() {
+export function sqlite() {
   if (!local) fail(503, "Local storage is disabled.");
   if (globals.examlensSql) return globals.examlensSql;
   mkdirSync(".local-data", { recursive: true, mode: 0o700 });

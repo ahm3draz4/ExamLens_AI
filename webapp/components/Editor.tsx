@@ -3,6 +3,7 @@ import { api, issue } from "./client";
 import { defaults, type Site } from "../lib/site";
 import { Landing } from "./Landing";
 type Management = {
+  versions: Site[];
   draft: Site;
   site: Site;
   more: boolean;
@@ -25,7 +26,7 @@ const tabs = [
   "Feedback",
   "Settings",
 ];
-export function Editor() {
+export function Editor({ owner = false }: { owner?: boolean } = {}) {
   const [tab, T] = useState("Overview"),
     [data, D] = useState<Management>(),
     [content, C] = useState(defaults),
@@ -43,7 +44,7 @@ export function Editor() {
   }, []);
   async function act(
     payload?: object,
-    key?: "logo" | "illustration",
+    key?: "logo" | "illustration" | "favicon",
     offset = page,
   ) {
     B(true);
@@ -73,7 +74,7 @@ export function Editor() {
   const fields = (Object.keys(defaults) as (keyof Site)[]).filter((k) =>
     tab === "Subjects"
       ? k === "categories"
-      : !["categories", "logo", "illustration"].includes(k),
+      : !["categories", "logo", "illustration", "favicon"].includes(k),
   );
   return (
     <section className="panel stack lens">
@@ -99,6 +100,22 @@ export function Editor() {
       <div role="status">{busy ? "Working…" : message}</div>
       {data && (
         <>
+          {owner &&
+            tab === "Settings" &&
+            data.versions.map((v, i) => (
+              <div key={i} className="line">
+                {v.heading} · {v.announcement}
+                <button
+                  className="plain"
+                  onClick={() => {
+                    if (confirm("Restore this publication?"))
+                      void act({ op: "restore", index: i, confirm: true });
+                  }}
+                >
+                  Restore publication {i + 1}
+                </button>
+              </div>
+            ))}
           {(tab === "Website Editor" || tab === "Subjects") && (
             <fieldset disabled={busy} className="stack">
               <legend>{tab}</legend>
@@ -123,7 +140,7 @@ export function Editor() {
                 ))}
               </div>
               {tab === "Website Editor" &&
-                (["logo", "illustration"] as const).map((k) => (
+                (["logo", "illustration", "favicon"] as const).map((k) => (
                   <label key={k}>
                     Upload {k} · public JPEG or PNG
                     <input

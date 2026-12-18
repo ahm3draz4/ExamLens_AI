@@ -324,16 +324,18 @@ export function Analysis({ stats }: { stats: Stats }) {
   }
   const total = topics.reduce((sum, t) => sum + t.count, 0);
   const repeated = stats.questions.filter(
-    (q) => q.similarIds.length && (!subject || subject === q.subjectId),
+    (q) =>
+      !q.study && q.similarIds.length && (!subject || subject === q.subjectId),
   ).length;
   return (
     <>
       <div className="panel stack">
         <h2>Revision priorities</h2>
         <p>
-          Frequency, syllabus matches and previous answers guide this order. The
-          bars show each topic’s share of past questions. Future exams may
-          differ.
+          Priority combines recurrence, marks, syllabus matches, prerequisites
+          and weakness. Missing signals are excluded and weights rescaled.
+          Scores are not probabilities. The bars show each topic’s share of past
+          questions. Future exams may differ.
         </p>
         <label>
           Subject
@@ -376,6 +378,50 @@ export function Analysis({ stats }: { stats: Stats }) {
                   {t.count} / {total} ({Math.round((100 * t.count) / total)}%)
                 </span>
               </div>
+              <details>
+                <summary>
+                  Priority {Math.round(t.priority * 100)}/100 · {t.papers}{" "}
+                  distinct papers ·{" "}
+                  {t.allocated
+                    ? t.allocated + " stated marks"
+                    : "Marks unavailable"}
+                </summary>
+                <p>{t.strategy}</p>
+                <p>
+                  Observed signals ·{" "}
+                  {Object.entries(t.signals)
+                    .filter(([, v]) => v !== null)
+                    .map(
+                      ([k, v]) => k + " " + Math.round(Number(v) * 100) + "%",
+                    )
+                    .join(" · ")}
+                </p>
+                <p>
+                  Patterns ·{" "}
+                  {t.patterns.join(", ") || "No explicit command words"} ·
+                  Syllabus matches · {t.aligned.join(", ") || "None recorded"}
+                </p>
+                {t.links.map((g, i) => (
+                  <p key={i}>Related wording · {g.join(" / ")}</p>
+                ))}
+                {t.sources.map((x, i) => (
+                  <p key={i}>
+                    <b>
+                      {x.title} · {x.chapter} · p. {x.page} · {x.concept}
+                    </b>
+                    <br />
+                    {x.quote}
+                  </p>
+                ))}
+                {t.dependencies.map((x, i) => (
+                  <p key={i}>Possible prerequisite · {x}</p>
+                ))}
+                <p>Suggested practice · {t.suggestion}</p>
+                <small>
+                  Broad CS classifier. For other subjects, review or edit topics
+                  in the question bank.
+                </small>
+              </details>
               <div className="bar">
                 <div style={{ width: (100 * t.count) / total + "%" }} />
               </div>

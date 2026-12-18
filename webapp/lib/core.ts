@@ -85,6 +85,11 @@ export type Exam = {
   material: string;
 };
 export type Account = {
+  created?: number;
+  lastLogin?: number;
+  operator?: boolean;
+  dailyCap?: number;
+  siteHistory?: import("./site").Site[];
   disabled?: boolean;
   draft?: import("./site").Site;
   site?: import("./site").Site;

@@ -85,3 +85,6 @@ Preserved the last working deployment identifier privately before upgrading. Add
 
 ## 17 December 20:36 UTC · StudyLens live checkpoint
 The second build separated website controls from slow model health requests. Live tests persisted an unpublished draft, published an announcement, restored the prior homepage, rejected markup, denied student access and verified StudyLens. See evaluation/study_checks.json. The new mission covers free generative integration, advanced analysis, Professor and secure owner controls. No readiness index or planner. See ANTIGRAVITY_HANDOVER.md.
+
+## 18 Dec 2026 · Professional upgrade build
+Previous live checkpoint 504c44afac64f21c52527e21494ac914055ba7ae. Weighted topic evidence, StudyLens Professor, optional external adapters and Owner controls passed Next production build. Local synthetic browser checks passed for owner login, admin denial, confirmation, contrast, maintenance, flags, restore and audit. External generation and production owner remain unverified. Next deploy web and check the live roles.

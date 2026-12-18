@@ -4,16 +4,35 @@ import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./globals.css";
 
-export const metadata: Metadata = {
+import { Theme } from "@/components/Theme";
+import { settings } from "@/lib/control";
+import { publicSite } from "@/lib/store";
+import { initial } from "@/lib/policy";
+export const dynamic = "force-dynamic";
+const metadata: Metadata = {
   title: "ExamLens AI | Past papers and viva practice",
   description:
     "Find recurring topics in your computer science papers and practice explaining your answers in writing or out loud.",
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export async function generateMetadata() {
+  const s = await publicSite().catch(() => undefined);
+  return {
+    ...metadata,
+    title: s?.metadata || metadata.title,
+    ...(s?.favicon ? { icons: { icon: s.favicon } } : {}),
+  };
+}
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Theme policy={await settings().catch(() => initial)}>{children}</Theme>
+      </body>
     </html>
   );
 }

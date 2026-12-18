@@ -6,7 +6,13 @@ import Link from "next/link";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { Brand, StudyArt } from "./Brand";
 import { api, issue, nav } from "./client";
-export function Auth({ register }: { register: boolean }) {
+export function Auth({
+  register,
+  site,
+}: {
+  register: boolean;
+  site?: import("../lib/site").Site;
+}) {
   const ready = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -34,7 +40,11 @@ export function Auth({ register }: { register: boolean }) {
       <section>
         <Brand />
         <form method="post" onSubmit={submit} className="stack">
-          <h1>{register ? "Create an account" : "Welcome back"}</h1>
+          <h1>
+            {register
+              ? site?.registerText || "Create an account"
+              : site?.loginText || "Welcome back"}
+          </h1>
           <p>
             {register
               ? "Keep all your papers and practice in one place."

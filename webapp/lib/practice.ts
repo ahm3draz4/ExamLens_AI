@@ -1,3 +1,5 @@
+import { rankTopics } from "./intelligence";
+export { rankTopics } from "./intelligence";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { Account, Question, content, fail, Fault, byId, title } from "./core";
@@ -137,38 +139,6 @@ export async function analyze(user: Account, questions: Question[]) {
     }
   }
   return "semantic";
-}
-
-export function rankTopics(user: Account, subjectId?: string) {
-  const questions = user.questions.filter(
-    (q) => !q.study && (!subjectId || q.subjectId === subjectId),
-  );
-  const ids = new Set(questions.map((q) => q.id));
-  const topics = Array.from(new Set(questions.map((q) => q.topic)));
-  const subjects = user.subjects.filter(
-    (s) => !subjectId || s.id === subjectId,
-  );
-  const syllabus = subjects.flatMap((s) => s.syllabus ?? []);
-  return topics
-    .map((topic) => {
-      const count = questions.filter((q) => q.topic === topic).length;
-      const attempts = user.attempts.filter(
-        (a) => a.topic === topic && ids.has(a.questionId) && !a.review,
-      );
-      const weakness = attempts.reduce(
-        (sum, a) =>
-          sum + (a.label === "correct" ? 0 : a.label === "partial" ? 0.5 : 1),
-        0,
-      );
-      // Omit unavailable components and rescale. Upload date is not an exam date.
-      const priority =
-        ((0.3 * count) / questions.length +
-          (attempts.length ? (0.4 * weakness) / attempts.length : 0) +
-          (syllabus.includes(topic) ? 0.2 : 0)) /
-        (0.3 + (attempts.length ? 0.4 : 0) + (syllabus.length ? 0.2 : 0));
-      return { topic, count, priority };
-    })
-    .sort((a, b) => b.priority - a.priority);
 }
 
 export function chooseQuestion(user: Account, input: unknown, catalog = bank) {

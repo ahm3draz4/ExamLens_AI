@@ -13,14 +13,20 @@ function digest(value: string) {
     fail(503, "Authentication requires a secure server secret.");
   return createHmac("sha256", key).update(value).digest("hex");
 }
+export const isOwner = (account: Account) =>
+  !!process.env.OWNER_ACCOUNT_ID &&
+  process.env.OWNER_ACCOUNT_ID !== process.env.ADMIN_ACCOUNT_ID &&
+  account._id === process.env.OWNER_ACCOUNT_ID;
 export const isAdmin = (account: Account) =>
+  isOwner(account) ||
+  !!account.operator ||
   Boolean(
     process.env.ADMIN_ACCOUNT_ID &&
     account._id === process.env.ADMIN_ACCOUNT_ID,
   );
 export function publicUser(account: Account) {
   return {
-    role: isAdmin(account) ? "admin" : "student",
+    role: isOwner(account) ? "owner" : isAdmin(account) ? "admin" : "student",
     id: account._id,
     email: account.email,
     name: account.name,
@@ -79,6 +85,7 @@ export async function authenticate(action: string, input: unknown) {
   if (register) {
     user = {
       _id: randomUUID(),
+      created: Date.now(),
       name: title.parse((input as { name: string }).name),
       email,
       passwordHash: await bcrypt.hash(password, 12),
@@ -102,6 +109,7 @@ export async function authenticate(action: string, input: unknown) {
     user = existing;
   }
   const value = user._id + "." + token;
+  user.lastLogin = Date.now();
   user.session = digest(value);
   user.expires = Date.now() + duration * 1000;
   if (register) await addUser(user);
