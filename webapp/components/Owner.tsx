@@ -10,6 +10,7 @@ import { Theme } from "./Theme";
 import type { snapshot } from "../lib/control";
 type Data = Awaited<ReturnType<typeof snapshot>>;
 const tabs = [
+  "Email and Authentication",
   "Overview",
   "Website Editor",
   "Appearance",
@@ -67,6 +68,7 @@ const sections: Record<string, (keyof Policy)[]> = {
     "rubric",
     "questions",
   ],
+  "Email and Authentication": ["sender", "support", "emailLimit", "recovery"],
   "Feature Controls": [
     "fileMB",
     "pages",
@@ -135,7 +137,7 @@ function Bars({ values }: { values: Record<string, number> }) {
 export function Owner() {
   const [data, D] = useState<Data>(),
     [p, S] = useState(initial),
-    [tab, T] = useState(tabs[0]),
+    [tab, T] = useState("Overview"),
     [msg, M] = useState(""),
     [busy, B] = useState(false),
     [search, Q] = useState(""),
@@ -254,6 +256,7 @@ export function Owner() {
         {data && (
           <>
             {[
+              "Email and Authentication",
               "Overview",
               "Analytics",
               "Token Usage",
@@ -328,6 +331,7 @@ export function Owner() {
               </>
             )}
             {[
+              "Email and Authentication",
               "Overview",
               "Analytics",
               "AI Control Center",
@@ -539,6 +543,41 @@ export function Owner() {
             )}
             {tab === "Website Editor" && <Editor owner />}
             {tab === "Academic Content" && <Admin />}
+            {tab === "Email and Authentication" && (
+              <section className="panel stack">
+                <h2>{data.emailProvider}</h2>
+                <p>
+                  Provider acceptance does not confirm delivery. Delivery
+                  receipts unavailable.
+                </p>
+                {Array.from(
+                  new Set(
+                    events
+                      .filter((e) => e.target === "mail")
+                      .map((e) => e.action + " " + e.result),
+                  ),
+                ).map((s) => (
+                  <p key={s}>
+                    {s} ·{" "}
+                    {
+                      events.filter((e) => e.action + " " + e.result === s)
+                        .length
+                    }
+                  </p>
+                ))}
+                <button
+                  className="btn"
+                  disabled={data.emailProvider === "Unavailable"}
+                  onClick={() =>
+                    api("owner/mail", {})
+                      .then(() => M("Test accepted for sender address."))
+                      .catch((e) => M(issue(e)))
+                  }
+                >
+                  Test sender address
+                </button>
+              </section>
+            )}
             {sections[tab] && (
               <fieldset className="stack panel" disabled={busy}>
                 <legend>Live settings</legend>

@@ -1,4 +1,5 @@
 "use client";
+import { Security } from "./Access";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import {
@@ -251,7 +252,25 @@ export function Workspace({ section }: { section: string }) {
             {section === "admin" && user.role !== "student" && <Admin />}
             {section === "history" && <HistoryList {...data} />}
             {section === "settings" && (
-              <Preferences user={user} refresh={refresh} />
+              <>
+                <Preferences user={user} refresh={refresh} />
+                <section className="panel">
+                  <h2>Account access</h2>
+                  <p>
+                    {user.verified
+                      ? "Verified email"
+                      : "Email verification not recorded"}{" "}
+                    · One active session. Signing in again revokes this session.
+                  </p>
+                  <details>
+                    <summary>Recent logins</summary>
+                    {user.logins.map((t) => (
+                      <p key={t}>{new Date(t).toLocaleString()}</p>
+                    ))}
+                  </details>
+                </section>
+                {user.role !== "student" && <Security active={user.factor} />}
+              </>
             )}
           </>
         )}

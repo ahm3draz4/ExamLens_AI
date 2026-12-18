@@ -85,6 +85,22 @@ export type Exam = {
   material: string;
 };
 export type Account = {
+  googleId?: string;
+  verified?: boolean;
+  challenge?: import("./identity").Challenge;
+  muted?: boolean;
+  notices?: {
+    id: string;
+    text: string;
+    path: string;
+    time: number;
+    read: boolean;
+  }[];
+  logins?: number[];
+  factor?: import("./factor").Factor;
+  pendingFactor?: { key: string; expires: number };
+  step?: number;
+
   created?: number;
   lastLogin?: number;
   operator?: boolean;

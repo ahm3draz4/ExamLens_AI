@@ -7,6 +7,14 @@ import {
 } from "@/lib/control";
 import { context as tracking } from "@/lib/tracking";
 import { isOwner, isAdmin } from "@/lib/auth";
+import {
+  google,
+  registration,
+  recovery,
+  testEmail,
+  provider,
+  googleReady,
+} from "@/lib/identity";
 import { teach } from "@/lib/professor";
 import { publicSite } from "@/lib/store";
 import { manage } from "@/lib/manage";
@@ -49,10 +57,21 @@ async function dispatch(req: NextRequest, context: Context) {
   const [resource, id, action] = route;
   const key = req.method + " " + route.join("/");
   const body = (upload = false) => readInput(req, upload);
+  if (key === "GET auth/options")
+    return json({
+      google: googleReady(),
+      mail: !!provider(),
+      recovery: !!provider() && (await settings()).recovery !== false,
+    });
+  if (key === "GET auth/google" || key === "GET auth/google/callback")
+    return google(req, !action);
+  if (["POST auth/forgot", "POST auth/verify", "POST auth/reset"].includes(key))
+    return recovery(req, id, await body());
   if (key === "POST auth/register") {
     const cfg = await settings();
     if (cfg.maintenance) fail(503, "Registration paused.");
     available(cfg, "registration");
+    return registration(req, await body());
   }
   if (key === "POST auth/login" || key === "POST auth/register")
     return authenticate(id, await body());
@@ -60,8 +79,20 @@ async function dispatch(req: NextRequest, context: Context) {
   const ctx = tracking.getStore();
   if (ctx) ctx.id = user._id;
   const cfg = await settings();
+  if (key === "POST factor")
+    return json(
+      await (await import("@/lib/factor")).factor(user, await body()),
+    );
+  if (
+    user.factor &&
+    ["owner", "admin", "manage"].includes(resource) &&
+    req.method !== "GET" &&
+    Date.now() - (user.step || 0) > 600000
+  )
+    fail(403, "Confirm sensitive access in Settings first.");
   if (resource === "owner") {
     if (!isOwner(user)) fail(403, "Owner access required.");
+    if (key === "POST owner/mail") return json(await testEmail());
     if (key === "GET owner") return json(await snapshot(user, req.nextUrl));
     if (key === "POST owner")
       return json(await updateControl(user, await body()));

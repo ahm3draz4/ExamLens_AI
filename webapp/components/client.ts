@@ -4,6 +4,9 @@ export type User = {
   name: string;
   email: string;
   speak: boolean;
+  verified: boolean;
+  factor: boolean;
+  logins: number[];
 };
 export type { Subject, Paper, Question, Attempt } from "../lib/core";
 import type { Subject, Paper, Question, Attempt } from "../lib/core";

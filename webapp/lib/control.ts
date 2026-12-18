@@ -243,6 +243,7 @@ export async function snapshot(a: Account, url: URL) {
     history: cfg.history,
     revision: cfg.revision,
     version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? "Unavailable",
+    emailProvider: (await import("./identity")).provider() || "Unavailable",
     bindings: {
       Gemini:
         !!process.env.GEMINI_API_KEY &&

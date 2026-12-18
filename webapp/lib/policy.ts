@@ -31,6 +31,13 @@ const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
 export const schema = z
   .object({
     maintenance: z.boolean(),
+    recovery: z.boolean().default(true),
+    sender: z
+      .string()
+      .regex(/^[a-zA-Z0-9 ._-]{2,50}$/)
+      .default("ExamLens AI"),
+    support: text.default("Use Feedback on ExamLens for support."),
+    emailLimit: number(100).default(50),
     message: text,
     disabled: z.array(z.enum(features)).max(features.length),
     weights: z.object({
@@ -91,6 +98,10 @@ export const schema = z
 export type Policy = z.infer<typeof schema>;
 export const initial: Policy = {
   maintenance: false,
+  recovery: true,
+  sender: "ExamLens AI",
+  support: "Use Feedback on ExamLens for support.",
+  emailLimit: 50,
   message: "Study services are temporarily paused.",
   disabled: [],
   weights,

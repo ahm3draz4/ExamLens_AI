@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkFactor } from "./factor";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { randomUUID, createHmac, randomBytes } from "node:crypto";
@@ -7,7 +8,7 @@ import { readUser, addUser, save, reserve } from "./store";
 
 const cookie = "examlens-session";
 const duration = 7 * 86400;
-function digest(value: string) {
+export function digest(value: string) {
   const key = requireSetting("AUTH_SECRET");
   if (key.length < 32)
     fail(503, "Authentication requires a secure server secret.");
@@ -31,6 +32,9 @@ export function publicUser(account: Account) {
     email: account.email,
     name: account.name,
     speak: account.speak,
+    verified: !!account.verified,
+    factor: !!account.factor,
+    logins: account.logins || [],
   };
 }
 function sessionCookie(res: NextResponse, value: string) {
@@ -60,7 +64,7 @@ export async function fromSession(token?: string) {
     fail(401, "Please log in again.");
   return user;
 }
-const credentials = z.object({
+export const credentials = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
   password: z
     .string()
@@ -68,7 +72,11 @@ const credentials = z.object({
     .max(72)
     .refine((p) => Buffer.byteLength(p) <= 72),
 });
-export async function authenticate(action: string, input: unknown) {
+export async function authenticate(
+  action: string,
+  input: unknown,
+  verified = false,
+) {
   const register = action === "register";
   const parsed = (
     register ? credentials.extend({ name: title }) : credentials
@@ -80,34 +88,68 @@ export async function authenticate(action: string, input: unknown) {
     );
   const { email, password } = parsed.data;
   await reserve("auth-" + digest(email), 12, 900000);
-  const token = randomBytes(32).toString("hex");
+
   let user: Account;
   if (register) {
-    user = {
-      _id: randomUUID(),
-      created: Date.now(),
-      name: title.parse((input as { name: string }).name),
+    user = newAccount(
+      title.parse((input as { name: string }).name),
       email,
-      passwordHash: await bcrypt.hash(password, 12),
-      session: "",
-      expires: 0,
-      speak: false,
-      revision: 0,
-      subjects: [],
-      papers: [],
-      questions: [],
-      attempts: [],
-    };
+      await bcrypt.hash(password, 12),
+    );
+    user.verified = verified;
   } else {
     const existing = await readUser({ email });
     const ok = existing
       ? await bcrypt.compare(password, existing.passwordHash)
       : await bcrypt.hash(password, 12).then(() => false);
-    if (!existing || !ok) fail(401, "Email or password is incorrect.");
+    if (!existing || !ok) {
+      if (existing && isAdmin(existing)) {
+        const { notify } = await import("./identity");
+        notify(
+          existing,
+          "An unsuccessful sign-in was detected. Check account security.",
+          "settings",
+          true,
+        );
+        await save(existing).catch(() => {});
+      }
+      fail(401, "Email or password is incorrect.");
+    }
     if (existing.disabled)
       fail(403, "Account suspended. Contact the administrator.");
+    await checkFactor(existing, (input as { code?: string }).code);
     user = existing;
   }
+  return signIn(user, register);
+}
+export function newAccount(
+  name: string,
+  email: string,
+  passwordHash: string,
+): Account {
+  return {
+    _id: randomUUID(),
+    created: Date.now(),
+    name,
+    email,
+    passwordHash,
+    session: "",
+    expires: 0,
+    speak: false,
+    revision: 0,
+    subjects: [],
+    papers: [],
+    questions: [],
+    attempts: [],
+  };
+}
+export async function signIn(
+  user: Account,
+  register: boolean,
+  response?: NextResponse,
+) {
+  const token = randomBytes(32).toString("hex");
+  user.logins = [Date.now(), ...(user.logins || [])].slice(0, 15);
   const value = user._id + "." + token;
   user.lastLogin = Date.now();
   user.session = digest(value);
@@ -115,10 +157,11 @@ export async function authenticate(action: string, input: unknown) {
   if (register) await addUser(user);
   else await save(user);
   return sessionCookie(
-    NextResponse.json(
-      { user: publicUser(user) },
-      { status: register ? 201 : 200 },
-    ),
+    response ??
+      NextResponse.json(
+        { user: publicUser(user) },
+        { status: register ? 201 : 200 },
+      ),
     value,
   );
 }

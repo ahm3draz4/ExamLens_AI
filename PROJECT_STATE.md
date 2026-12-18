@@ -99,3 +99,19 @@ Remaining work in order
 1. Verify account ownership privately before enabling /owner. Test actual Owner login, CMS rollback, limits, role administration, audit and maintenance safely in isolation. Account listing capped at 1,000 and events at 2,000 per query. Limited theme and content controls. No complete provider billing or storage dashboard.
 2. Resolve official provider access and free-only credentials. Benchmark academic correctness, reasoning, citations, JSON, latency and quota, then select primary/fallback. No live token, provider failure, quota concurrency or external teaching claims. Local retrieval and templates depend on explicit text. Semantic links use existing embeddings. Dependency cues, suggested marks and difficulty are heuristics. Out-of-domain teaching, derivation support, unit checking and personalized feedback remain limited.
 3. Preserve private GitHub until explicit approval. Final report, slides and demo updated in docs/submission/rendered. Keep the form worksheet outside Git. Verify required student details and outstanding human evidence, arrange instructor repository access and manually share only report and demo on Drive. No automated form submission.
+
+## 2026-12-18T06:53:33Z · Add optional Google identity, transactional verification, recovery and staff TOTP
+Base main 438b46f919980b3f3a2e9eced25972c3eea2338e. TypeScript and local isolated test passed including cooldown, five tries, expiry, one-use grant, old password and session denial, TOTP replay and recovery codes with simulated Brevo transport. Vercel production bindings missing. Google RS256 state nonce PKCE callback /api/auth/google/callback needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. No email-only linking. EMAIL_FROM and BREVO_API_KEY or RESEND_API_KEY enable codes and verification collection. Without them original registration remains active. Staff use Settings for optional enrollment. Production remains 45d392f. GitHub observed public independently. Official pricing hosts for email and console blocked. No personal browser session or owner ID. Next add review workflows.
+webapp/app/api/[...route]/route.ts
+webapp/components/Access.tsx
+webapp/components/Auth.tsx
+webapp/components/Owner.tsx
+webapp/components/Workspace.tsx
+webapp/components/client.ts
+webapp/lib/auth.ts
+webapp/lib/control.ts
+webapp/lib/core.ts
+webapp/lib/factor.ts
+webapp/lib/identity.ts
+webapp/lib/policy.ts
+webapp/tests/identity.test.mjs
