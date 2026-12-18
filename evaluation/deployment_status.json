@@ -35,7 +35,7 @@
   },
   "prior_registration": "HTTP 201",
   "prior_latest_checks": "Both evaluator logins HTTP 200. Live Groq teaching, preparation, topic analysis and feedback verified. See coaching_checks.json. Historical regression and activation suites were not repeated.",
-  "current_access": {
+  "at_reset": {
     "accounts": 1,
     "role": "owner",
     "registration": 403,
@@ -43,5 +43,14 @@
     "retired_admin_login": 401,
     "authenticated_pdfs_at_reset": 0,
     "owner_login": "untested"
+  },
+  "current_access": {
+    "student_login": "Chromium passed",
+    "student_owner_access": 403,
+    "subjects": 3,
+    "study_pdfs": 3,
+    "practice_questions": 18,
+    "registration": 403,
+    "former_evaluators": "retired"
   }
 }

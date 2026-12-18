@@ -1,6 +1,6 @@
 # Remaining dependencies · 18 December 2026
 
-**Current access** Only the Owner account remains after the 18 December reset. Registration is paused and all previous evaluator credentials are invalid. Earlier test evidence predates this reset.
+**Current access** The Owner and one new private student account have access following the 18 December reset. Registration is paused and all previous evaluator credentials are invalid. Earlier test evidence predates this reset.
 
 
 - **Atlas recovered.** The sensitive Vercel binding works. Personal Vault still needs synchronization after rotation. Preserve the working production setting. Review pre-existing unrestricted IP access before broader use. Restrict to approved egress addresses when available. Revoke temporary Atlas management access after handoff.

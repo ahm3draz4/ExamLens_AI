@@ -183,7 +183,7 @@ async function generate(a: Account, m: Material, raw: unknown) {
           choices.filter((x) => x === reference).length !== 1)
       )
         continue;
-      old.add(text);
+      // Reserve text only when selected below. Candidates still need to compete across types.
       const source =
         m.name +
         " · " +

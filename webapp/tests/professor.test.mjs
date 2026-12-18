@@ -208,3 +208,29 @@ test("free Groq only, task selection and saved shutdown", async () => {
   env.GROQ_FREE_CONFIRMED = "false";
   assert.equal(providers.routes(policy, "Teach", "topic").length, 0);
 });
+
+test("StudyLens selects new questions and excludes previously saved text", async () => {
+  const { study } = moduleUnderTest("study", {
+    "./core": moduleUnderTest("core", {}, { process: { env: {} } }),
+    "./notes": moduleUnderTest("notes", {}),
+    "./store": { reserve() {}, save() {} },
+    "./identity": { notify() {} },
+    "./control": { settings: () => ({ questions: 10 }), available() {} },
+    "./ai": { classify: rows => ({ items: rows.map(() => ({ unsupported: true })) }) },
+    "./storage": {}, "./site": {}, "./request": {},
+  });
+  const learner = {
+    questions: [],
+    materials: [{
+      id: "guide", name: "Structures.pdf", subjectId: "cs",
+      pages: ["A stack is a last-in first-out structure. A queue is a first-in first-out structure."],
+    }],
+  };
+  const generate = () => study(learner, "POST", "guide", () => ({
+    op: "generate", types: ["Definition"], level: "Easy", chapter: "", count: 1,
+  }));
+  assert.equal((await generate()).count, 1);
+  assert.equal((await generate()).count, 1);
+  assert.equal(new Set(learner.questions.map(q => q.text)).size, 2);
+  await assert.rejects(generate, { status: 422 });
+});
