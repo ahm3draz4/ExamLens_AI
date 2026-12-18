@@ -236,3 +236,20 @@ webapp/lib/professor.ts
 webapp/lib/providers.ts
 webapp/tests/professor.test.mjs
 webapp/tests/provider-probe.mjs
+
+## 18 December 2026 · Production 817d7c7
+Vercel READY at https://examlens-ai.vercel.app. Evaluator student and administrator login returned 200. Live Chromium StudyLens returned an exact PDF quote and cleared consent. Without consent, retrieval stayed local. Groq openai/gpt-oss-120b handled teaching and advisory feedback with unchanged saved grade. qwen/qwen3.8-27b returned solved questions and topic guidance. The topic check was run separately with a subject filter to isolate the synthetic paper. See evaluation/coaching_checks.json. Each selected model passed 4/4 synthetic checks, one batch per model. These are smoke tests only. No model training, grading threshold changes or holdout access.
+Owner model and token controls passed local Chromium tests. Live student denied Owner access (403). Owner identity unbound. Google, mail and recovery disabled per live auth options. Gemini generation removed. OpenRouter unavailable (proxy 403 and missing private binding). Groq can switch between its two verified models. Reuse docs/operations.md for activation and test prerequisites. Report updated to four pages. Prior demo retained. No form submission.
+
+Release evidence and reproduction files
+
+- BLOCKERS.md
+- README.md
+- docs/REQUIREMENTS_TRACEABILITY.md
+- docs/operations.md
+- docs/submission/main.tex
+- docs/submission/rendered/ExamLens_IEEE_Report.pdf
+- evaluation/coaching_checks.json
+- evaluation/deployment_status.json
+- scripts/free_benchmark.py
+- webapp/tests/coaching_live.py

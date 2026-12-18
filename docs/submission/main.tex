@@ -119,7 +119,7 @@ Next.js route handlers own access control, usage limits and persistence. React c
 \caption{Configured architecture. The server controls storage operations. Deployment acceptance is reported separately.}
 \end{figure}
 
-StudyLens retrieves matching excerpts with page citations. External generation is disabled. It turns PDF passages into cited questions and flashcards using templates. A classifier suggests topics. Past-paper matches inform ordering. Generated items never count as recurrence. Mock exams use exact matching for choices and arithmetic, and self-assessment otherwise.
+StudyLens retrieves matching excerpts with page citations. With consent, Groq can explain excerpts and suggest feedback without changing grades. It turns PDF passages into cited questions and flashcards using templates. A classifier suggests topics. Past-paper matches inform ordering. Generated items never count as recurrence. Mock exams use exact matching for choices and arithmetic, and self-assessment otherwise.
 
 Administrators manage accounts, shared questions, issues and website drafts. Private files remain owner-scoped. Splitting speech from grading resolved a Vercel package limit.
 

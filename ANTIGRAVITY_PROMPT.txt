@@ -1,45 +1,11 @@
 Resume ExamLens AI at /workspace/ExamLens_AI on main, https://github.com/ahm3draz4/ExamLens_AI. Read AGENTS.md, PROJECT_STATE.md, BLOCKERS.md, docs/operations.md and ANTIGRAVITY_HANDOVER.md. Inspect git status, git rev-parse HEAD and the last verification entry. Preserve production https://examlens-ai.vercel.app, the private inference service and rollback deployment. GitHub was already public at the latest unauthenticated check. Do not change visibility. Never commit after 18 December 2026 15:00 UTC (20:00 PKT), submit the form, pay for services, retrain models or share secrets. Never replace the working Vercel MONGODB_URI with the stale Vault value. Use authorized private bindings only.
 
-The live web source is 3ec9f473652d109dbaba25a8e733a67eedee747b. Reuse feedback moderation, academic disputes, weighted analysis, StudyLens, study files, browser A4 print, notifications, optional staff TOTP, analytics and the existing login framework. Review evaluation/activation_checks.json and evaluation/production_journey.json before testing. Local fixture tests and successful public production requests are separate evidence.
+## 18 December 2026 · Production 817d7c7
+Vercel READY at https://examlens-ai.vercel.app. Evaluator student and administrator login returned 200. Live Chromium StudyLens returned an exact PDF quote and cleared consent. Without consent, retrieval stayed local. Groq openai/gpt-oss-120b handled teaching and advisory feedback with unchanged saved grade. qwen/qwen3.8-27b returned solved questions and topic guidance. The topic check was run separately with a subject filter to isolate the synthetic paper. See evaluation/coaching_checks.json. Each selected model passed 4/4 synthetic checks, one batch per model. These are smoke tests only. No model training, grading threshold changes or holdout access.
+Owner model and token controls passed local Chromium tests. Live student denied Owner access (403). Owner identity unbound. Google, mail and recovery disabled per live auth options. Gemini generation removed. OpenRouter unavailable (proxy 403 and missing private binding). Groq can switch between its two verified models. Reuse docs/operations.md for activation and test prerequisites. Report updated to four pages. Prior demo retained. No form submission.
 
+Continue only outstanding work. Respect the 18 December cutoff. Preserve trained models, local evidence, private document access checks and current production bindings. No paid services. Verify remote main before editing. Keep Groq primary on the confirmed free plan. Do not repeat live probes on the limited evaluator budget. For OpenRouter, confirm openrouter.ai access and OPENROUTER_API_KEY privately. Use docs/operations.md to check zero-cost :free models and test switching with synthetic content only. Never enable Gemini or paid fallback. Do not log keys or personal content.
 First verify the holder’s personal account privately through /api/profile. Never infer the owner from a name, email, evaluator or admin. Privately bind the verified UUID as OWNER_ACCOUNT_ID in Vercel and redeploy. Verify /owner, role boundaries, audit, email settings, review moderation, notifications and safe rollback. Use disposable isolated accounts for destructive actions and MFA tests.
 Then verify Google OAuth with GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET using https://examlens-ai.vercel.app/api/auth/google/callback. Confirm new verified student sign-in and no privilege escalation or automatic email linking. Configure one verified free sender with EMAIL_FROM plus BREVO_API_KEY or RESEND_API_KEY. Verify actual delivery to a dedicated authorized non-owner mailbox, code expiry, resend cooldown, five attempts, one-time reset grant, old password rejection and session invalidation. Never alter evaluator passwords. Registration currently remains available without mail verification until the sender is configured.
-Only after verifying account-specific free eligibility, set GEMINI_API_KEY with GEMINI_FREE_CONFIRMED or GROQ_API_KEY with GROQ_FREE_CONFIRMED privately. Check current official model availability. Compare both with synthetic academic questions for grounding, reasoning, JSON, latency and quota before selecting a winner. Verify token counts, fallback, consent and concurrent limits. Keep the CPU baseline, MiniLM, Whisper and extractive fallback. Do not claim gains without held-out evidence. No PWA, backup system, readiness index or planner.
 Use cd webapp && npm run check && node --test tests/identity.test.mjs tests/professor.test.mjs && npm run build. Follow docs/operations.md for live checks. Preserve user records, keep test reviews excluded, document limitations and update all three handover files at every milestone. Use docs/submission/rendered and ../artifacts/submission. Keep the private worksheet outside Git. Report only actual results, exact commit, URLs, deliverables and essential manual actions.
-Final production results 30/30 regression and 15/15 activation checks. Live service bindings remain pending. Refer to PROJECT_STATE.md for scope. Updated delivery paths follow.
-BLOCKERS.md
-README.md
-docs/REQUIREMENTS_TRACEABILITY.md
-docs/operations.md
-evaluation/activation_checks.json
-evaluation/deployment_status.json
-evaluation/production_journey.json
-evaluation/screenshots/production/admin.png
-evaluation/screenshots/production/analysis.png
-evaluation/screenshots/production/dashboard.png
-evaluation/screenshots/production/history-mobile.png
-evaluation/screenshots/production/history.png
-evaluation/screenshots/production/home.png
-evaluation/screenshots/production/mobile.png
-evaluation/screenshots/production/reference.png
-evaluation/screenshots/production/speech.png
-evaluation/screenshots/production/upload.png
-evaluation/screenshots/production/written.png
-evaluation/test_results.json
-webapp/tests/activation_live.py
-
-## Gemini connection preparation · 18 December 2026
-Base 823560e. Production ec4ac5b remains on local retrieval. No private Gemini binding in the current cloud environment or Vercel. Google models endpoint returned 403 without credentials. Real inference remains unverified. No chat credentials copied into tools or source. Rotate any key previously shared in chat.
-Changed webapp/lib/control.ts and webapp/lib/professor.ts for opt-in bootstrap, response schema and usage accounting. Build, type check, targeted lint and three simulated tests in webapp/tests/professor.test.mjs passed. New webapp/tests/gemini-probe.mjs refused missing credentials before sending a request.
-Next bind a replacement GEMINI_API_KEY privately, confirm free-only project status and set GEMINI_FREE_CONFIRMED=true. From webapp run node --use-env-proxy --use-system-ca tests/gemini-probe.mjs gemini-3.8-flash. Only after verified success configure the private key, confirmation and GEMINI_VERIFIED_MODEL with the passing model ID in Vercel Production. Redeploy and test consent, citation and token usage with synthetic material. Existing saved Owner settings override bootstrap.
-
-2026-12-18T07:25:31Z · Vercel production 3ec9f473652d109dbaba25a8e733a67eedee747b READY on https://examlens-ai.vercel.app. Home, both evaluator logins, dashboard and StudyLens returned 200. Synthetic answer matched source. External generation disabled. Neither Vercel nor this cloud instance had a Gemini key binding. Next follow the Gemini preparation steps above. Local deployment note only. Remote Git authentication unavailable during this check.
-
-## 18 December 2026 · Live Gemini eligibility check
-Production 3ec9f473652d109dbaba25a8e733a67eedee747b remains live. GEMINI_API_KEY present in cloud. Authenticated model list HTTP 200. Google returned HTTP 403 on generation, reporting that the current project is ineligible for the free tier. Gemini 3.8 Flash, 2.5 Flash and 2.5 Flash Lite did not generate. No key promoted to production. Do not enable billing. Use an eligible free project or alternative free provider only after verification. Student login, homepage, dashboard and cited local Q&A passed. Browser language unchanged. Updated webapp/tests/gemini-probe.mjs with a sanitized eligibility diagnostic verified with an isolated 403 fixture, plus BLOCKERS.md and evaluation/deployment_status.json. No runtime change.
-
-## 18 December · Groq discovery and benchmark
-Base 8fd1e4c. Groq Free confirmed by account holder. The available Groq_Api_key authenticated and maps to GROQ_API_KEY. Live synthetic results in evaluation/free_benchmark.json with scripts/free_benchmark.py. GPT-OSS 120B and Qwen 3.8 27B each passed four rubric checks. GPT-OSS 20B echoed the prompt, gave an invalid calculation and missed question and citation constraints. Rubric tightened after inspection to require actual division and reject an echoed instruction. This is one synthetic batch per model, not held-out accuracy. Use 120B for detailed reasoning and feedback, Qwen for efficient question generation and topic breakdowns. OPENROUTER_API_KEY absent. Proxy 403 for openrouter.ai. Restricted draft saved for review. Do not enable paid routes. Production still 3ec9f47. Next deploy consent-gated adapters.
-
-## Verified Groq build on 6d1e8e1 · 18 December
-Both live Groq adapter preflights returned the correct speed with an exact source citation and provider-reported usage. GPT-OSS 120B 317 input / 85 output. Qwen 3.8 27B 242 / 84. Build passed, six isolated tests passed, lint zero errors and three warnings. POST /api/teach covers Teach, Prepare, Ask, Improve, Topic and Grade. Separate consent, per-account caches, daily reservations and bounded fallback. Legacy Gemini config migrated, Gemini generation removed. Groq production requires GROQ_API_KEY, GROQ_VERIFIED_MODEL and GROQ_FREE_CONFIRMED. OpenRouter needs OPENROUTER_API_KEY and OPENROUTER_VERIFIED_MODEL ending in :free, a zero-price live catalog check and no paid routing. Only simulated OpenRouter checks passed. Next bind verified Groq credentials privately and verify live. Modified paths below.
+Never fabricate university evidence. Leave Drive sharing and the form to the student.

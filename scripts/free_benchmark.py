@@ -33,6 +33,7 @@ def run(model,router):
         items=requests.get(base+"/models",timeout=12).json()["data"]
         info=next(m for m in items if m["id"]==model)
         assert all(float(info["pricing"][k])==0 for k in ("prompt","completion"))
+        assert all(float(cost)==0 for cost in info["pricing"].values())
         body.update(max_tokens=1000,provider=dict(allow_fallbacks=False,max_price=dict(prompt=0,completion=0,request=0),data_collection="deny"))
     else:
         assert model in ("openai/gpt-oss-120b","openai/gpt-oss-20b","qwen/qwen3.8-27b")
