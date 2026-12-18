@@ -23,7 +23,7 @@
   "regression_revision": "ec4ac5b83216861e0ad17da7f5734a736fb0c0ca",
   "upgrade_checks": "17/17 professional_checks.json on 45d392f",
   "activation": "15/15 activation_checks.json",
-  "owner": "unbound. Local tests only",
+  "owner": "Production OWNER_ACCOUNT_ID bound privately to the holder-supplied profile, distinct from both evaluators. Vercel READY, /owner HTTP 200. Both evaluators signed in and received 403 from GET /api/owner. Holder must confirm dashboard access in their own session and should enable an authenticator. Email ownership unverified.",
   "google": false,
   "mail": false,
   "external_generation": true,

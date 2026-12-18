@@ -253,3 +253,6 @@ Release evidence and reproduction files
 - evaluation/deployment_status.json
 - scripts/free_benchmark.py
 - webapp/tests/coaching_live.py
+
+## 18 December 2026 · Owner redeployment
+Production OWNER_ACCOUNT_ID bound privately to the holder-supplied profile, distinct from both evaluators. Vercel READY, /owner HTTP 200. Both evaluators signed in and received 403 from GET /api/owner. Holder must confirm dashboard access in their own session and should enable an authenticator. Email ownership unverified.
