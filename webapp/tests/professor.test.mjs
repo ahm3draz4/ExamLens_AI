@@ -127,3 +127,92 @@ test("consent, evidence rejection, failover, reported usage, cache and quota ref
   assert.equal(events.at(-1).result, "HTTP 429");
   assert.equal(calls.length, 2);
 });
+test("Gemini requires a confirmed binding and verified model, and respects saved shutdown", async () => {
+  const env = { GEMINI_API_KEY: "fixture", GEMINI_FREE_CONFIRMED: "true" };
+  const policy = moduleUnderTest("policy", {});
+  let saved = null;
+  const { settings } = moduleUnderTest(
+    "control",
+    {
+      "./core": { local: false },
+      "./auth": {},
+      "./policy": policy,
+      "./store": {
+        remote: async () => ({
+          db: { collection: () => ({ findOne: async () => saved }) },
+        }),
+      },
+    },
+    { process: { env } },
+  );
+  assert.equal((await settings()).external, false);
+  env.GEMINI_VERIFIED_MODEL = "gemini-3.8-flash";
+  assert.equal((await settings()).external, true);
+  assert.equal((await settings()).geminiModel, env.GEMINI_VERIFIED_MODEL);
+  env.GEMINI_FREE_CONFIRMED = "false";
+  assert.equal((await settings()).external, false);
+  env.GEMINI_FREE_CONFIRMED = "true";
+  saved = { config: policy.initial, revision: 1, history: [] };
+  assert.equal((await settings()).external, false);
+});
+test("Gemini structured citation and provider token accounting", async () => {
+  const env = { GEMINI_API_KEY: "fixture", GEMINI_FREE_CONFIRMED: "true" };
+  const events = [];
+  const { teach } = moduleUnderTest(
+    "professor",
+    {
+      "./core": moduleUnderTest("core", {}, { process: { env } }),
+      "./notes": {},
+      "./auth": { isOwner: () => true },
+      "./control": {
+        available: () => {},
+        record: async (e) => events.push(e),
+        reserveGeneration: async () => async () => {},
+      },
+    },
+    {
+      process: { env },
+      fetch: async (url, opts) => {
+        const data = JSON.parse(opts.body);
+        assert.ok(
+          data.generationConfig.responseSchema.required.includes("evidence"),
+        );
+        const evidence = JSON.parse(data.contents[0].parts[0].text).evidence[0];
+        const text = JSON.stringify({
+          answer: "5 m/s",
+          evidence,
+          questions: [],
+        });
+        return {
+          ok: true,
+          json: async () => ({
+            usageMetadata: {
+              promptTokenCount: 80,
+              candidatesTokenCount: 31,
+              thoughtsTokenCount: 10,
+            },
+            candidates: [{ content: { parts: [{ text }] } }],
+          }),
+        };
+      },
+    },
+  );
+  const result = await teach(
+    { _id: "test" },
+    {
+      ...moduleUnderTest("policy", {}).initial,
+      external: true,
+      geminiModel: "gemini-3.8-flash",
+    },
+    {
+      material: "",
+      level: "Beginner",
+      action: "Ask",
+      query: "Calculate speed",
+      consent: true,
+      probe: true,
+    },
+  );
+  assert.equal(result.provider, "Gemini");
+  assert.equal(events[0].output, 41);
+});

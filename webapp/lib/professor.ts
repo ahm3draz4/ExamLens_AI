@@ -228,6 +228,25 @@ export async function teach(a: Account, p: Policy, raw: unknown) {
             generationConfig: {
               responseMimeType: "application/json",
               maxOutputTokens: p.output,
+              responseSchema: {
+                type: "OBJECT",
+                required: ["answer", "evidence", "questions"],
+                properties: {
+                  answer: { type: "STRING" },
+                  evidence: { type: "STRING" },
+                  questions: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      required: ["question", "answer"],
+                      properties: {
+                        question: { type: "STRING" },
+                        answer: { type: "STRING" },
+                      },
+                    },
+                  },
+                },
+              },
             },
           }
         : {
@@ -260,7 +279,10 @@ export async function teach(a: Account, p: Policy, raw: unknown) {
         ? data.usageMetadata?.promptTokenCount
         : data.usage?.prompt_tokens;
       output = gem
-        ? data.usageMetadata?.candidatesTokenCount
+        ? typeof data.usageMetadata?.candidatesTokenCount === "number"
+          ? data.usageMetadata.candidatesTokenCount +
+            (data.usageMetadata.thoughtsTokenCount ?? 0)
+          : undefined
         : data.usage?.completion_tokens;
       const text = gem
         ? data.candidates?.[0]?.content?.parts?.[0]?.text

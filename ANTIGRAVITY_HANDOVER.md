@@ -208,3 +208,8 @@ evaluation/screenshots/production/upload.png
 evaluation/screenshots/production/written.png
 evaluation/test_results.json
 webapp/tests/activation_live.py
+
+## Gemini connection preparation · 18 December 2026
+Base 823560e. Production ec4ac5b remains on local retrieval. No private Gemini binding in the current cloud environment or Vercel. Google models endpoint returned 403 without credentials. Real inference remains unverified. No chat credentials copied into tools or source. Rotate any key previously shared in chat.
+Changed webapp/lib/control.ts and webapp/lib/professor.ts for opt-in bootstrap, response schema and usage accounting. Build, type check, targeted lint and three simulated tests in webapp/tests/professor.test.mjs passed. New webapp/tests/gemini-probe.mjs refused missing credentials before sending a request.
+Next bind a replacement GEMINI_API_KEY privately, confirm free-only project status and set GEMINI_FREE_CONFIRMED=true. From webapp run node --use-env-proxy --use-system-ca tests/gemini-probe.mjs gemini-3.8-flash. Only after verified success configure the private key, confirmation and GEMINI_VERIFIED_MODEL with the passing model ID in Vercel Production. Redeploy and test consent, citation and token usage with synthetic material. Existing saved Owner settings override bootstrap.

@@ -18,7 +18,23 @@ type Entry = {
   cache?: boolean;
 };
 type State = { config: Policy; history: Policy[]; revision: number };
-const base: State = { config: initial, history: [], revision: 0 };
+// Only bootstrap a deployment with a verified model. Saved Owner settings win.
+function bootstrap(): State {
+  const model = schema.shape.geminiModel.safeParse(
+    process.env.GEMINI_VERIFIED_MODEL,
+  );
+  const enabled =
+    model.success &&
+    !!process.env.GEMINI_API_KEY &&
+    process.env.GEMINI_FREE_CONFIRMED === "true";
+  return {
+    config: enabled
+      ? { ...initial, external: true, geminiModel: model.data, groq: false }
+      : initial,
+    history: [],
+    revision: 0,
+  };
+}
 function sql() {
   const db = sqlite();
   db.exec(
@@ -38,14 +54,14 @@ async function storedState(): Promise<State> {
           sql().prepare("SELECT value FROM controls WHERE id='main'").get()
             ?.value ?? "null",
         ),
-      ) ?? base
+      ) ?? bootstrap()
     );
   const row = await (
     await remote()
   ).db
     .collection<State & { _id: string }>("controls")
     .findOne({ _id: "main" });
-  return row ?? base;
+  return row ?? bootstrap();
 }
 export async function settings() {
   return (await state()).config;
