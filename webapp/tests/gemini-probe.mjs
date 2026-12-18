@@ -3,6 +3,25 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+let cause;
+async function probeFetch(url, options) {
+  const response = await fetch(url, options);
+  if (response.status === 403) {
+    const body = await response
+      .clone()
+      .json()
+      .catch(() => null);
+    if (
+      /free tier is not available for this project/i.test(
+        body?.error?.message ?? "",
+      )
+    ) {
+      cause =
+        "Project ineligible for free-tier generation. Keep external generation disabled.";
+    }
+  }
+  return response;
+}
 const env = process.env;
 if (!env.GEMINI_API_KEY || env.GEMINI_FREE_CONFIRMED !== "true") {
   console.error(
@@ -28,7 +47,7 @@ function moduleFrom(name, deps = {}) {
       Buffer,
       AbortSignal,
       process: { env },
-      fetch,
+      fetch: probeFetch,
     },
   );
   return exports;
@@ -74,6 +93,7 @@ try {
       model: policy.geminiModel,
       verified: ok,
       status: event?.result ?? "skipped",
+      cause,
       input: event?.input,
       output: event?.output,
       ms: event?.ms,

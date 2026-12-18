@@ -1,5 +1,5 @@
 {
-  "web_revision": "ec4ac5b83216861e0ad17da7f5734a736fb0c0ca",
+  "web_revision": "3ec9f473652d109dbaba25a8e733a67eedee747b",
   "worker_revision": "9738db098224887408d2726ba0c4f7bccf726cd8",
   "live": "https://examlens-ai.vercel.app",
   "inference": "https://examlens-ai-grader.vercel.app",
@@ -12,7 +12,7 @@
   "atlas": "Authenticated. Live writes, edits, reads, new-session retrieval and test record deletion passed.",
   "cloudinary": "Live authenticated PDF upload 201, fresh-session byte match, cross-user denial 404 and temporary paper removal passed.",
   "github": "public (observed without credentials)",
-  "last_probe": "2026-12-18T07:05:05.555980+00:00",
+  "last_probe": "2026-12-18T12:14:52Z",
   "evaluator_login_probes": {
     "student": 200,
     "admin": 200,
@@ -26,5 +26,12 @@
   "owner": "unbound. Local tests only",
   "google": false,
   "mail": false,
-  "external_generation": false
+  "external_generation": false,
+  "gemini": {
+    "list_models": 200,
+    "generate_content": 403,
+    "reason": "Free tier unavailable to current project",
+    "enabled": false
+  },
+  "latest_checks": "Homepage, evaluator login, dashboard and StudyLens local source match passed. Earlier regression results refer to regression_revision."
 }

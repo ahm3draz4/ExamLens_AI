@@ -6,5 +6,5 @@
 - **Academic evidence** Instructor sign-off, original interviews, five observed student sessions and physical device/network tests remain unverified. The student must review the AI assistance declaration and be able to explain and change the implementation.
 
 - **Owner** Production Owner verification needs the holder’s confirmed non-evaluator UUID. See ANTIGRAVITY_HANDOVER.md for the private binding procedure.
-- **Generation** Gemini and Groq eligibility, official model IDs, free limits and live performance remain unverified. The hosted Professor uses local retrieval. Do not enable billing.
+- **Generation** Gemini model listing succeeded, but Google returned HTTP 403 for generation because the current project is ineligible for its free tier. Groq is unbound. The hosted Professor uses local retrieval. Do not enable billing.
 - **Authentication** Google OAuth, verified transactional sender and real registration and recovery delivery tests remain pending. See docs/operations.md.
