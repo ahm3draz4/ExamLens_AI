@@ -163,7 +163,7 @@ export function Practice({
         {attempts.map((a) => (
           <details key={a.id}>
             <summary>{a.question}</summary>
-            <Assessment a={a} />
+            <Assessment a={a} external={stats.external} />
           </details>
         ))}
         <button
@@ -249,7 +249,11 @@ export function Practice({
           )}
           {result ? (
             <>
-              <Assessment key={result.id} a={result} />
+              <Assessment
+                key={result.id}
+                a={result}
+                external={stats.external}
+              />
               <div className="row">
                 <button className="btn" disabled={!!busy} onClick={next}>
                   Next question <ArrowRight />

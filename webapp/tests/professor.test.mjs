@@ -28,80 +28,93 @@ function moduleUnderTest(name, deps, globals = {}) {
   );
   return exports;
 }
-test("consent, evidence rejection, failover, reported usage, cache and quota refusal", async () => {
+function setup() {
   const env = {
-    GEMINI_API_KEY: "fixture",
-    GROQ_API_KEY: "fixture",
-    GEMINI_FREE_CONFIRMED: "true",
+    GROQ_API_KEY: "gsk_fixture",
     GROQ_FREE_CONFIRMED: "true",
+    OPENROUTER_API_KEY: "fixture",
   };
-  const core = moduleUnderTest("core", {}, { process: { env } });
-  const events = [],
-    calls = [];
-  let denied = false,
-    releases = 0;
+  const policy = {
+    ...moduleUnderTest("policy", {}).initial,
+    external: true,
+    routerModel: "example/teaching:free",
+  };
+  const calls = [],
+    events = [];
+  let denied = false;
+  const globals = {
+    process: { env },
+    fetch: async (url, opts) => {
+      if (url.endsWith("/models"))
+        return {
+          ok: true,
+          json: async () => ({
+            data: [
+              {
+                id: "example/teaching:free",
+                pricing: { prompt: "0", completion: "0" },
+              },
+              {
+                id: "example/paid:free",
+                pricing: { prompt: "0", completion: "1" },
+              },
+              {
+                id: "example/hidden:free",
+                pricing: { prompt: "0", completion: "0", request: "0.1" },
+              },
+              {
+                id: "example/other",
+                pricing: { prompt: "0", completion: "0" },
+              },
+            ],
+          }),
+        };
+      const body = JSON.parse(opts.body);
+      calls.push({ url, body });
+      const evidence = url.includes("groq.com")
+        ? "Unsupported quote"
+        : JSON.parse(body.messages[1].content).evidence[0];
+      return {
+        ok: true,
+        json: async () => ({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  answer: "5 m/s",
+                  questions: [],
+                  evidence,
+                }),
+              },
+            },
+          ],
+          usage: { prompt_tokens: 17, completion_tokens: 9 },
+        }),
+      };
+    },
+  };
+  const core = moduleUnderTest("core", {}, globals);
+  const providers = moduleUnderTest("providers", {}, globals);
   const { teach } = moduleUnderTest(
     "professor",
     {
+      "./auth": { isOwner: () => true },
       "./core": core,
       "./notes": {},
-      "./auth": { isOwner: () => true },
+      "./providers": providers,
       "./control": {
         available: () => {},
         record: async (e) => events.push(e),
         reserveGeneration: async () => {
           if (denied) core.fail(429, "quota");
-          return async () => {
-            releases++;
-          };
+          return async () => {};
         },
       },
     },
-    {
-      process: { env },
-      fetch: async (url, options) => {
-        calls.push(url);
-        const answer = {
-          answer: "5 metres per second",
-          questions: [],
-          evidence: "Unsupported quotation",
-        };
-        if (url.includes("googleapis"))
-          return {
-            ok: true,
-            json: async () => ({
-              candidates: [
-                { content: { parts: [{ text: JSON.stringify(answer) }] } },
-              ],
-            }),
-          };
-        answer.evidence = JSON.parse(
-          JSON.parse(options.body).messages[1].content,
-        ).evidence[0];
-        return {
-          ok: true,
-          json: async () => ({
-            usage: { prompt_tokens: 17, completion_tokens: 9 },
-            choices: [{ message: { content: JSON.stringify(answer) } }],
-          }),
-        };
-      },
-    },
+    globals,
   );
-  const policy = {
-    external: true,
-    primary: "Gemini",
-    gemini: true,
-    groq: true,
-    geminiModel: "a",
-    groqModel: "b",
-    input: 6000,
-    output: 800,
-    fallback: true,
-    timeout: 2,
-  };
   const ask = (consent, query = "Find speed") =>
-    teach({ _id: "fixture" }, policy, {
+    teach({ _id: "private-student-id" }, policy, {
       material: "",
       probe: true,
       action: "Ask",
@@ -109,110 +122,89 @@ test("consent, evidence rejection, failover, reported usage, cache and quota ref
       level: "Beginner",
       consent,
     });
+  return {
+    ask,
+    env,
+    calls,
+    events,
+    policy,
+    providers,
+    deny: () => {
+      denied = true;
+    },
+  };
+}
+test("consent, citation rejection, fallback, token counts, cache and rate limits", async () => {
+  const { ask, calls, events, deny, policy } = setup();
   assert.equal((await ask(false)).provider, "Local retrieval");
   assert.equal(calls.length, 0);
-  assert.equal((await ask(true)).provider, "Groq");
+  assert.equal((await ask(true)).provider, "OpenRouter");
   assert.equal(events[0].result, "invalid or unavailable");
+  assert.equal(events[1].fallback, true);
   assert.equal(events[1].input, 17);
   assert.equal(events[1].output, 9);
-  assert.equal(releases, 2);
-  policy.gemini = false;
+  assert.equal(JSON.stringify(calls).includes("private-student-id"), false);
+  const rule = calls[1].body.provider;
+  assert.equal(rule.allow_fallbacks, false);
+  assert.equal(rule.data_collection, "deny");
+  assert.ok(Object.values(rule.max_price).every((v) => v === 0));
+  policy.primary = "OpenRouter";
   await ask(true);
-  assert.equal(events.at(-1).cache, true);
-  denied = true;
-  assert.equal(
-    (await ask(true, "Calculate speed")).provider,
-    "Local retrieval",
-  );
+  assert.ok(events.at(-1).cache);
+  deny();
+  assert.equal((await ask(true, "Other request")).provider, "Local retrieval");
   assert.equal(events.at(-1).result, "HTTP 429");
   assert.equal(calls.length, 2);
 });
-test("Gemini requires a confirmed binding and verified model, and respects saved shutdown", async () => {
-  const env = { GEMINI_API_KEY: "fixture", GEMINI_FREE_CONFIRMED: "true" };
-  const policy = moduleUnderTest("policy", {});
+test("paid, unknown and misleading free names are rejected before inference", async () => {
+  const { providers, policy, calls } = setup();
+  for (const id of [
+    "example/paid:free",
+    "example/other",
+    "example/hidden:free",
+    "unknown/x:free",
+  ]) {
+    await assert.rejects(providers.complete("OpenRouter", id, "", "", policy));
+  }
+  assert.equal(calls.length, 0);
+});
+test("free Groq only, task selection and saved shutdown", async () => {
+  const { providers, env, policy } = setup();
+  delete env.OPENROUTER_API_KEY;
+  assert.equal(
+    providers.routes(policy, "Prepare", "deadlock")[0].model,
+    policy.quickModel,
+  );
+  assert.equal(
+    providers.routes(policy, "Ask", "Calculate speed")[0].model,
+    policy.groqModel,
+  );
+  assert.equal(
+    providers.routes(policy, "Grade", "queue")[1].model,
+    policy.quickModel,
+  );
+  const globals = { process: { env } };
   let saved = null;
   const { settings } = moduleUnderTest(
     "control",
     {
-      "./core": { local: false },
       "./auth": {},
-      "./policy": policy,
+      "./core": { local: false },
+      "./providers": providers,
+      "./policy": moduleUnderTest("policy", {}),
       "./store": {
         remote: async () => ({
           db: { collection: () => ({ findOne: async () => saved }) },
         }),
       },
     },
-    { process: { env } },
+    globals,
   );
   assert.equal((await settings()).external, false);
-  env.GEMINI_VERIFIED_MODEL = "gemini-3.8-flash";
+  env.GROQ_VERIFIED_MODEL = policy.groqModel;
   assert.equal((await settings()).external, true);
-  assert.equal((await settings()).geminiModel, env.GEMINI_VERIFIED_MODEL);
-  env.GEMINI_FREE_CONFIRMED = "false";
+  saved = { config: { ...policy, external: false }, history: [], revision: 1 };
   assert.equal((await settings()).external, false);
-  env.GEMINI_FREE_CONFIRMED = "true";
-  saved = { config: policy.initial, revision: 1, history: [] };
-  assert.equal((await settings()).external, false);
-});
-test("Gemini structured citation and provider token accounting", async () => {
-  const env = { GEMINI_API_KEY: "fixture", GEMINI_FREE_CONFIRMED: "true" };
-  const events = [];
-  const { teach } = moduleUnderTest(
-    "professor",
-    {
-      "./core": moduleUnderTest("core", {}, { process: { env } }),
-      "./notes": {},
-      "./auth": { isOwner: () => true },
-      "./control": {
-        available: () => {},
-        record: async (e) => events.push(e),
-        reserveGeneration: async () => async () => {},
-      },
-    },
-    {
-      process: { env },
-      fetch: async (url, opts) => {
-        const data = JSON.parse(opts.body);
-        assert.ok(
-          data.generationConfig.responseSchema.required.includes("evidence"),
-        );
-        const evidence = JSON.parse(data.contents[0].parts[0].text).evidence[0];
-        const text = JSON.stringify({
-          answer: "5 m/s",
-          evidence,
-          questions: [],
-        });
-        return {
-          ok: true,
-          json: async () => ({
-            usageMetadata: {
-              promptTokenCount: 80,
-              candidatesTokenCount: 31,
-              thoughtsTokenCount: 10,
-            },
-            candidates: [{ content: { parts: [{ text }] } }],
-          }),
-        };
-      },
-    },
-  );
-  const result = await teach(
-    { _id: "test" },
-    {
-      ...moduleUnderTest("policy", {}).initial,
-      external: true,
-      geminiModel: "gemini-3.8-flash",
-    },
-    {
-      material: "",
-      level: "Beginner",
-      action: "Ask",
-      query: "Calculate speed",
-      consent: true,
-      probe: true,
-    },
-  );
-  assert.equal(result.provider, "Gemini");
-  assert.equal(events[0].output, 41);
+  env.GROQ_FREE_CONFIRMED = "false";
+  assert.equal(providers.routes(policy, "Teach", "topic").length, 0);
 });

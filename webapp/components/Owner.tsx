@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { type Policy, initial, features } from "../lib/policy";
+import { type Policy, initial, features, groqModels } from "../lib/policy";
 import { api, issue } from "./client";
 import { Editor } from "./Editor";
 import { ReviewDesk } from "./Reviews";
@@ -41,11 +41,12 @@ const sections: Record<string, (keyof Policy)[]> = {
   ],
   "AI Control Center": [
     "external",
-    "gemini",
+    "router",
     "groq",
     "primary",
     "fallback",
-    "geminiModel",
+    "routerModel",
+    "quickModel",
     "groqModel",
     "timeout",
     "input",
@@ -80,30 +81,23 @@ const sections: Record<string, (keyof Policy)[]> = {
   ],
 };
 const choices: Record<string, readonly string[]> = {
-  primary: ["Gemini", "Groq"],
+  primary: ["OpenRouter", "Groq"],
   font: ["Original", "Sans", "Serif"],
   layout: ["Normal", "Compact"],
   level: ["Easy", "Medium", "Hard"],
-  geminiModel: initialModels("gemini"),
-  groqModel: initialModels("groq"),
+  groqModel: groqModels,
+  quickModel: groqModels,
 };
-function initialModels(provider: string) {
-  return provider === "gemini"
-    ? [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-3-flash-preview",
-        "gemini-3.8-flash",
-      ]
-    : ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.3-70b-versatile"];
-}
 const labels: Record<string, string> = {
   ink: "Primary text",
   paper: "Background",
   secondary: "Secondary text",
   radius: "Corner radius",
   external: "Enable external AI with student consent",
-  gemini: "Allow Gemini",
+  router: "Allow OpenRouter (free only)",
+  routerModel: "Verified zero-price model",
+  quickModel: "Groq · question generation and topic patterns",
+  groqModel: "Groq · tutoring, math and feedback",
   groq: "Allow Groq",
   tokens: "Daily global token budget",
   studentTokens: "Daily tokens per student",
@@ -430,15 +424,39 @@ export function Owner() {
                     ? input + " input / " + output + " output tokens"
                     : "No provider token counts available"}
                 </p>
-                {["ExamLens", "Gemini", "Groq"].map((provider) => (
+                <p>
+                  {ai.filter((e) => e.fallback && !e.cache).length} fallback
+                  requests. Gemini disabled. OpenRouter requires a zero-price
+                  catalog match and disallows paid routing.
+                </p>
+                {["ExamLens", "OpenRouter", "Groq"].map((provider) => (
                   <div key={provider} className="line">
                     {provider} ·{" "}
                     {provider === "ExamLens"
                       ? "Core service"
-                      : data.bindings[provider as "Gemini" | "Groq"]
-                        ? "Free binding confirmed"
+                      : data.bindings[provider as "OpenRouter" | "Groq"]
+                        ? "Binding detected"
                         : "No confirmed free binding"}{" "}
-                    · Last success{" "}
+                    ·{" "}
+                    {
+                      ai.filter((e) => e.provider === provider && !e.cache)
+                        .length
+                    }{" "}
+                    requests ·{" "}
+                    {
+                      ai.filter(
+                        (e) =>
+                          e.provider === provider && e.result !== "success",
+                      ).length
+                    }{" "}
+                    errors ·{" "}
+                    {ai
+                      .filter((e) => e.provider === provider)
+                      .reduce(
+                        (n, e) => n + (e.input || 0) + (e.output || 0),
+                        0,
+                      )}{" "}
+                    reported tokens · Last success{" "}
                     {time(
                       ai.find(
                         (e) =>
@@ -644,7 +662,18 @@ export function Owner() {
                     return (
                       <label key={k}>
                         {label}
-                        {typeof v === "boolean" ? (
+                        {k === "routerModel" ? (
+                          <select
+                            value={p.routerModel}
+                            disabled={!data.routerModels.length}
+                            onChange={(e) => set(e.target.value)}
+                          >
+                            <option value="">No free model selected</option>
+                            {data.routerModels.map((model) => (
+                              <option key={model}>{model}</option>
+                            ))}
+                          </select>
+                        ) : typeof v === "boolean" ? (
                           <input
                             type="checkbox"
                             checked={v}

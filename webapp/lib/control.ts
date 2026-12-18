@@ -1,3 +1,4 @@
+import { keyFor, freeModels } from "./providers";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { type Account, fail, local } from "./core";
@@ -16,24 +17,39 @@ type Entry = {
   input?: number;
   output?: number;
   cache?: boolean;
+  fallback?: boolean;
 };
 type State = { config: Policy; history: Policy[]; revision: number };
-// Only bootstrap a deployment with a verified model. Saved Owner settings win.
 function bootstrap(): State {
-  const model = schema.shape.geminiModel.safeParse(
-    process.env.GEMINI_VERIFIED_MODEL,
+  const active =
+    !!keyFor("Groq") && process.env.GROQ_VERIFIED_MODEL === initial.groqModel;
+  const model = schema.shape.routerModel.safeParse(
+    process.env.OPENROUTER_VERIFIED_MODEL,
   );
-  const enabled =
-    model.success &&
-    !!process.env.GEMINI_API_KEY &&
-    process.env.GEMINI_FREE_CONFIRMED === "true";
+  const routerModel = model.success ? model.data : "";
   return {
-    config: enabled
-      ? { ...initial, external: true, geminiModel: model.data, groq: false }
-      : initial,
+    config: {
+      ...initial,
+      external: active || !!(keyFor("OpenRouter") && routerModel),
+      routerModel,
+    },
     history: [],
     revision: 0,
   };
+}
+function upgrade(config: Policy) {
+  const v = { ...config } as Record<string, unknown>;
+  if ("gemini" in v) {
+    delete v.gemini;
+    delete v.geminiModel;
+    return schema.parse({
+      ...initial,
+      ...v,
+      primary: "Groq",
+      groqModel: initial.groqModel,
+    });
+  }
+  return schema.parse(config);
 }
 function sql() {
   const db = sqlite();
@@ -44,7 +60,7 @@ function sql() {
 }
 async function state(): Promise<State> {
   const s = await storedState();
-  return { ...s, config: schema.parse(s.config) };
+  return { ...s, config: upgrade(s.config), history: s.history.map(upgrade) };
 }
 async function storedState(): Promise<State> {
   if (local)
@@ -278,18 +294,15 @@ export async function snapshot(a: Account, url: URL) {
     revision: cfg.revision,
     version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? "Unavailable",
     emailProvider: (await import("./identity")).provider() || "Unavailable",
-    bindings: {
-      Gemini:
-        !!process.env.GEMINI_API_KEY &&
-        process.env.GEMINI_FREE_CONFIRMED === "true",
-      Groq:
-        !!process.env.GROQ_API_KEY &&
-        process.env.GROQ_FREE_CONFIRMED === "true",
-    },
+    routerModels: keyFor("OpenRouter")
+      ? await freeModels().catch(() => [])
+      : [],
+    bindings: { Groq: !!keyFor("Groq"), OpenRouter: !!keyFor("OpenRouter") },
   };
 }
 export async function reserveGeneration(a: Account, p: Policy, cost: number) {
   if (local) fail(403, "External requests require the production quota store.");
+  await (await import("./store")).reserve("generation-minute", 8, 60000);
   const col = (await remote()).db.collection<{
     _id: string;
     calls: number;

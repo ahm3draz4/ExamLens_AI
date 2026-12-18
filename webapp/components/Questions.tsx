@@ -1,3 +1,4 @@
+import { Coaching } from "./Professor";
 import { Feedback } from "./Reviews";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
@@ -419,6 +420,13 @@ export function Analysis({ stats }: { stats: Stats }) {
                   <p key={i}>Possible prerequisite · {x}</p>
                 ))}
                 <p>Suggested practice · {t.suggestion}</p>
+                {stats.external && (
+                  <Coaching
+                    key={subject + t.topic}
+                    topic={t.topic}
+                    subjectId={subject}
+                  />
+                )}
                 <small>
                   Broad CS classifier. For other subjects, review or edit topics
                   in the question bank.
@@ -443,7 +451,13 @@ export function Analysis({ stats }: { stats: Stats }) {
   );
 }
 
-export function Assessment({ a }: { a: Attempt }) {
+export function Assessment({
+  a,
+  external,
+}: {
+  a: Attempt;
+  external?: boolean;
+}) {
   const [helpful, setHelpful] = useState(a.rating?.helpful);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -473,6 +487,7 @@ export function Assessment({ a }: { a: Attempt }) {
           : "Automated practice feedback · verify with your course materials"}
       </small>
       <p>{a.feedback}</p>
+      {external && <Coaching key={a.id} topic={a.topic} attemptId={a.id} />}
       <Feedback question={a.questionId} attempt={a.id} />
       <div className="pairs">
         <div>
@@ -583,7 +598,7 @@ export function HistoryList({ stats }: { stats: Stats }) {
               {a.review ? "Needs review" : labels[a.label]} · View feedback
             </span>
           </summary>
-          <Assessment a={a} />
+          <Assessment a={a} external={stats.external} />
         </details>
       ))}
       <Pager

@@ -85,6 +85,10 @@ export function Professor({ m, stats }: { m: Material; stats: Stats }) {
             onSubmit={async (e) => {
               e.preventDefault();
               const form = new FormData(e.currentTarget);
+              const consent = e.currentTarget.querySelector<HTMLInputElement>(
+                "input[name=consent]",
+              );
+              if (consent) consent.checked = false;
               B(true);
               E("");
               A(undefined);
@@ -141,8 +145,9 @@ export function Professor({ m, stats }: { m: Material; stats: Stats }) {
               <label>
                 <input type="checkbox" name="consent" /> For this request I
                 agree to send my question and up to five matching excerpts to
-                Gemini or Groq, including fallback. Free services may retain or
-                use data for training. Do not include confidential material.
+                Groq or a verified free OpenRouter model, including fallback.
+                Free services may retain or use data for training. Do not
+                include confidential material.
               </label>
             )}
             <button
@@ -162,13 +167,16 @@ export function Professor({ m, stats }: { m: Material; stats: Stats }) {
               {answer.model && (
                 <>
                   <b>Generated explanation · verify against the source</b>
-                  <p>{answer.text}</p>
+                  <p style={{ whiteSpace: "pre-wrap" }}>{answer.text}</p>
                 </>
               )}
-              {!answer.model && answer.text && <p>{answer.text}</p>}
+              {!answer.model && answer.text && (
+                <p style={{ whiteSpace: "pre-wrap" }}>{answer.text}</p>
+              )}
               {answer.passages.map((v, i) => (
                 <div className="line" key={i}>
                   <b>
+                    {answer.evidence === v.quote.trim() ? "Cited · " : ""}
                     {v.name} · {v.chapter} · p. {v.page}
                   </b>
                   <p>{v.quote}</p>
@@ -185,5 +193,98 @@ export function Professor({ m, stats }: { m: Material; stats: Stats }) {
         </>
       )}
     </section>
+  );
+}
+
+export function Coaching({
+  topic,
+  subjectId,
+  attemptId,
+}: {
+  topic: string;
+  subjectId?: string;
+  attemptId?: string;
+}) {
+  const [result, R] = useState<Answer>(),
+    [busy, B] = useState(false),
+    [message, M] = useState("");
+  return (
+    <details className="stack">
+      <summary>
+        {attemptId ? "Request AI feedback" : "Explain this topic with AI"}
+      </summary>
+      <form
+        className="stack"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const f = e.currentTarget;
+          B(true);
+          M("");
+          R(undefined);
+          try {
+            R(
+              await api<Answer>("teach", {
+                material: "",
+                query: topic,
+                level: "Intermediate",
+                action: attemptId ? "Grade" : "Topic",
+                attemptId,
+                subjectId: subjectId || undefined,
+                consent: true,
+              }),
+            );
+          } catch (err) {
+            M(issue(err));
+          } finally {
+            f.reset();
+            B(false);
+          }
+        }}
+      >
+        <label>
+          <input required type="checkbox" name="consent" /> For this request,
+          send{" "}
+          {attemptId
+            ? "this question, my response and its reference"
+            : "this topic and up to four matching past questions"}{" "}
+          to Groq or a verified free OpenRouter model. Avoid private data.
+          Providers may retain inputs.
+        </label>
+        <button className="btn" disabled={busy}>
+          {busy
+            ? "Reviewing…"
+            : attemptId
+              ? "Review my answer"
+              : "Explain patterns"}
+        </button>
+      </form>
+      {message && <p role="alert">{message}</p>}
+      {result && (
+        <article className="line stack">
+          <b>
+            {result.provider} {result.model} · Advisory only
+          </b>
+          <p style={{ whiteSpace: "pre-wrap" }}>
+            {result.reason || result.text}
+          </p>
+          {result.passages
+            .filter(
+              (x) => !result.evidence || x.quote.trim() === result.evidence,
+            )
+            .map((v, i) => (
+              <p key={i}>
+                {v.name}
+                {v.page ? " · p. " + v.page : ""} · {v.quote}
+              </p>
+            ))}
+          {result.questions?.map((v, i) => (
+            <details key={i}>
+              <summary>{v.question}</summary>
+              {v.answer}
+            </details>
+          ))}
+        </article>
+      )}
+    </details>
   );
 }

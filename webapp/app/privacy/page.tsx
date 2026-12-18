@@ -30,9 +30,18 @@ export default function Privacy() {
         <p>
           StudyLens searches your subject materials within ExamLens. With
           per-request consent, it may send your question and up to five excerpts
-          to Gemini or Groq. Free services may keep inputs for training. Leave
-          consent unchecked for private material. Usage logs retain identifiers,
-          timing and counts for up to 90 days. They exclude passage text.
+          to Groq or a free model through OpenRouter. Free services may keep
+          inputs for training. Leave consent unchecked for private material.
+          Usage logs retain identifiers, timing and counts for up to 90 days.
+          They exclude passage text.
+        </p>
+        <p>
+          Optional topic coaching shares the topic and up to four past
+          questions. Optional answer review shares only the selected question,
+          response and reference. These calls require separate consent. They do
+          not change your trained-model grade. Source labels and account
+          identifiers are excluded from provider prompts. For local processing,
+          leave external consent off.
         </p>
         <h2>Study materials and administration</h2>
         <p>

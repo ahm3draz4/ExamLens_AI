@@ -3,32 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
-let cause;
-async function probeFetch(url, options) {
-  const response = await fetch(url, options);
-  if (response.status === 403) {
-    const body = await response
-      .clone()
-      .json()
-      .catch(() => null);
-    if (
-      /free tier is not available for this project/i.test(
-        body?.error?.message ?? "",
-      )
-    ) {
-      cause =
-        "Project ineligible for free-tier generation. Keep external generation disabled.";
-    }
-  }
-  return response;
-}
 const env = process.env;
-if (!env.GEMINI_API_KEY || env.GEMINI_FREE_CONFIRMED !== "true") {
-  console.error(
-    "Missing private Gemini binding or free-tier confirmation. No request sent.",
-  );
-  process.exit(2);
-}
 const load = createRequire(import.meta.url);
 function moduleFrom(name, deps = {}) {
   const exports = {};
@@ -47,24 +22,32 @@ function moduleFrom(name, deps = {}) {
       Buffer,
       AbortSignal,
       process: { env },
-      fetch: probeFetch,
+      fetch,
     },
   );
   return exports;
 }
 try {
   const { initial, schema } = moduleFrom("policy");
+  const router = process.argv[2]?.endsWith(":free");
   const policy = schema.parse({
     ...initial,
     external: true,
-    groq: false,
     fallback: false,
-    geminiModel: process.argv[2] || "gemini-3.8-flash",
+    groq: !router,
+    router,
+    primary: router ? "OpenRouter" : "Groq",
+    ...(router
+      ? { routerModel: process.argv[2] }
+      : { groqModel: process.argv[2] || initial.groqModel }),
   });
+  const providers = moduleFrom("providers");
+  if (!providers.keyFor(policy.primary)) throw Error();
   let event;
   const { teach } = moduleFrom("professor", {
     "./core": moduleFrom("core"),
     "./notes": {},
+    "./providers": providers,
     "./auth": { isOwner: () => true },
     "./control": {
       available: () => {},
@@ -83,17 +66,17 @@ try {
     probe: true,
   });
   const ok =
-    result.provider === "Gemini" &&
+    result.provider === policy.primary &&
     /\b5(?:\.0+)?\b/.test(result.text) &&
     result.evidence === result.passages[0].quote &&
     event?.input > 0 &&
     event?.output > 0;
   console.log(
     JSON.stringify({
-      model: policy.geminiModel,
+      model: router ? policy.routerModel : policy.groqModel,
       verified: ok,
       status: event?.result ?? "skipped",
-      cause,
+
       input: event?.input,
       output: event?.output,
       ms: event?.ms,
@@ -101,6 +84,6 @@ try {
   );
   if (!ok) process.exitCode = 1;
 } catch {
-  console.error("Gemini preflight failed. No response content logged.");
+  console.error("Provider preflight failed. No response content logged.");
   process.exitCode = 1;
 }

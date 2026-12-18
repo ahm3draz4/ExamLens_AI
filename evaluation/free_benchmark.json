@@ -35,8 +35,8 @@
     "utc": "2026-12-18T12:38:29.508615+00:00",
     "tokens": 579,
     "checks": {
-      "reasoning": true,
-      "math": true,
+      "reasoning": false,
+      "math": false,
       "generation": false,
       "feedback": false
     },
