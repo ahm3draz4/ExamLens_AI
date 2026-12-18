@@ -11,6 +11,15 @@ Web API paths are relative to /api. Model paths refer to the private worker. All
 | Integrated AI | Hosted extraction, classification, semantic matching, grading and Whisper. 17 of 17 worker checks passed. | [API specification](../evaluation/openapi.json) · [Responses](../evaluation/api_examples.json) · [Worker tests](../evaluation/worker_results.json) |
 | Reproducible testing | Run `python scripts/check_evidence.py` offline, then `python scripts/verify_worker.py` with the operator token. Use the case IDs below to locate results. | [Setup and test commands](../README.md#reproduction-and-tests) · [Operations](operations.md) · [Guide pages](PROJECT_REQUIREMENTS.md) |
 
+## Additional acceptance evidence
+
+| Capability | Implementation | Verification |
+|---|---|---|
+| Correctable topic priorities | webapp/lib/intelligence.ts, GET /api/stats | evaluation/professional_checks.json. Missing signals excluded. No predictive validity claimed. |
+| Study materials, question generation and CMS | webapp/lib/study.ts, webapp/lib/manage.ts, /api/study and /api/manage | evaluation/study_checks.json on the preceding CMS deployment |
+| Grounded Professor and role separation | webapp/lib/professor.ts, webapp/lib/control.ts, /api/teach and /api/owner | evaluation/professional_checks.json. Production Owner binding pending. |
+| Optional provider safety | webapp/tests/professor.test.mjs | Run node --test tests/professor.test.mjs in webapp. Synthetic adapters only. |
+
 ## Application cases
 
 |Requirement|Status|Source|Page|Endpoint|Case|Observed|Evidence|Limitation|

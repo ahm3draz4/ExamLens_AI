@@ -109,3 +109,19 @@ webapp/lib/practice.ts
 webapp/lib/professor.ts
 webapp/lib/study.ts
 webapp/tests/professional_live.py
+
+## 18 December 2026 · Current production checkpoint
+Web release 45d392f7df7397eed64d07a484ac739e92ab72e0 READY at https://examlens-ai.vercel.app. Git main also contains evidence and handover changes. Use git rev-parse HEAD to resolve the latest documentation revision. Both logins HTTP 200. Latest 17/17 live checks in evaluation/professional_checks.json cover access denial, topic priority, retrieval and source-linked questions. Earlier 30/30 production regression checks on a3b03b6, 21 StudyLens/CMS checks on the prior CMS release and 17 hosted worker checks are separate. No retraining. Active classification-cpu-v3-1f866038-6fa536 and grading-cpu-v3-5442a3f8-6fa536, pretrained MiniLM and Whisper, extractive Professor. Production build and changed-source lint passed. Two earlier image optimization warnings remain. Local synthetic Owner and Admin browser checks passed again including save, restore, maintenance, feature enforcement, contrast, audit and denial. Fixture-only adapter contract passed for consent, unsupported quote rejection, fallback, usage, cache and quota refusal.
+
+Remaining work in order
+1. Verify account ownership privately before enabling /owner. Test actual Owner login, CMS rollback, limits, role administration, audit and maintenance safely in isolation. Account listing capped at 1,000 and events at 2,000 per query. Limited theme and content controls. No complete provider billing or storage dashboard.
+2. Resolve official provider access and free-only credentials. Benchmark academic correctness, reasoning, citations, JSON, latency and quota, then select primary/fallback. No live token, provider failure, quota concurrency or external teaching claims. Local retrieval and templates depend on explicit text. Semantic links use existing embeddings. Dependency cues, suggested marks and difficulty are heuristics. Out-of-domain teaching, derivation support, unit checking and personalized feedback remain limited.
+3. Preserve private GitHub until explicit approval. Final report, slides and demo updated in docs/submission/rendered. Keep the form worksheet outside Git. Verify required student details and outstanding human evidence, arrange instructor repository access and manually share only report and demo on Drive. No automated form submission.
+BLOCKERS.md
+README.md
+docs/REQUIREMENTS_TRACEABILITY.md
+docs/operations.md
+evaluation/deployment_status.json
+evaluation/professional_checks.json
+webapp/tests/owner_local.py
+webapp/tests/professor.test.mjs

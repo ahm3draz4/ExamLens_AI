@@ -1,6 +1,9 @@
-# Remaining dependencies · 17 December 2026
+# Remaining dependencies · 18 December 2026
 
 - **Atlas recovered.** The sensitive Vercel binding works. Personal Vault still needs synchronization after rotation. Preserve the working production setting. Review pre-existing unrestricted IP access before broader use. Restrict to approved egress addresses when available. Revoke temporary Atlas management access after handoff.
 - **Repository** The owner requested private visibility. The form requests a public link. Obtain instructor acceptance of private read access or the owner’s explicit permission for a reviewed public release. Do not expose historical author email or put passwords in the README.
 - **Google** The official form opened and all fields were inspected. Drive redirects to Google sign-in. With an authorized account, upload the report and demo, grant anyone with the link Viewer access and verify both files signed out. The restricted environment draft was saved for review. The student submits the form personally.
 - **Academic evidence** Instructor sign-off, original interviews, five observed student sessions and physical device/network tests remain unverified. The student must review the AI assistance declaration and be able to explain and change the implementation.
+
+- **Owner** Production Owner verification needs the holder’s confirmed non-evaluator UUID. See ANTIGRAVITY_HANDOVER.md for the private binding procedure.
+- **Generation** Gemini and Groq eligibility, official model IDs, free limits and live performance remain unverified. The hosted Professor uses local retrieval. Do not enable billing.

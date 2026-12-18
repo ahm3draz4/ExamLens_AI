@@ -2,71 +2,86 @@
   {
     "check": "admin login",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:31.840928+00:00"
+    "timestamp": "2026-12-18T06:37:16.965713+00:00"
   },
   {
     "check": "admin denied owner read, change and health",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:32.409056+00:00"
+    "timestamp": "2026-12-18T06:37:17.418960+00:00"
   },
   {
     "check": "admin redirected from owner UI",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:32.747636+00:00"
+    "timestamp": "2026-12-18T06:37:18.145180+00:00"
   },
   {
     "check": "admin CMS permissions",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:32.931489+00:00"
+    "timestamp": "2026-12-18T06:37:19.515652+00:00"
   },
   {
     "check": "student login",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:34.641467+00:00"
+    "timestamp": "2026-12-18T06:37:21.368134+00:00"
   },
   {
     "check": "student denied owner read, change and health",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:35.212871+00:00"
+    "timestamp": "2026-12-18T06:37:21.764304+00:00"
   },
   {
     "check": "student redirected from owner UI",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:35.634464+00:00"
+    "timestamp": "2026-12-18T06:37:22.132137+00:00"
   },
   {
     "check": "student CMS permissions",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:35.810681+00:00"
+    "timestamp": "2026-12-18T06:37:22.357098+00:00"
   },
   {
     "check": "bounded topic priority with observed recurrence",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:35.987001+00:00"
+    "timestamp": "2026-12-18T06:37:22.528394+00:00"
   },
   {
     "check": "persisted study material",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:36.126809+00:00"
+    "timestamp": "2026-12-18T06:37:22.679540+00:00"
   },
   {
     "check": "Professor in Chromium",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:38.984425+00:00"
+    "timestamp": "2026-12-18T06:37:24.815029+00:00"
   },
   {
     "check": "source quote and page without external consent",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:39.148903+00:00"
+    "timestamp": "2026-12-18T06:37:24.964104+00:00"
+  },
+  {
+    "check": "Prepare follow-up answer matches source",
+    "status": "pass",
+    "timestamp": "2026-12-18T06:37:25.098774+00:00"
+  },
+  {
+    "check": "Improve follow-up answer matches source",
+    "status": "pass",
+    "timestamp": "2026-12-18T06:37:25.205437+00:00"
+  },
+  {
+    "check": "suggested marks and depth visible",
+    "status": "pass",
+    "timestamp": "2026-12-18T06:37:25.220908+00:00"
   },
   {
     "check": "unsupported query abstains",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:39.372274+00:00"
+    "timestamp": "2026-12-18T06:37:25.310696+00:00"
   },
   {
     "check": "student denied provider probe",
     "status": "pass",
-    "timestamp": "2026-12-18T06:33:39.541107+00:00"
+    "timestamp": "2026-12-18T06:37:25.425080+00:00"
   }
 ]

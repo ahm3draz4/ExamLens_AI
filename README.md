@@ -6,20 +6,28 @@
 
 ExamLens helps computer science students turn permitted past papers into a revision plan. A student can find recurring concepts across differently worded questions, check a source, give a written or spoken answer and revisit the feedback.
 
-**Production verified on 18 December 2026 PKT.** All 30 live web checks and 17 hosted inference checks passed. Separate evaluator sessions confirmed role separation, Cloudinary document retrieval and MongoDB history. See [live results](evaluation/production_journey.json), [account checks](evaluation/evaluator_checks.json) and [limitations](evaluation/known_limitations.md). The report and video predate the database repair.
+**Production verified on 18 December 2026 PKT.** All 30 live web checks and 17 hosted inference checks passed. Separate evaluator sessions confirmed role separation, Cloudinary document retrieval and MongoDB history. See [live results](evaluation/production_journey.json), [account checks](evaluation/evaluator_checks.json) and [limitations](evaluation/known_limitations.md). The updated paper and video document the recovery.
 
 ![Production home page](evaluation/screenshots/production/home.png)
 
 [IEEE-format report](docs/submission/rendered/ExamLens_IEEE_Report.pdf) · [Presentation](docs/submission/rendered/ExamLens_Presentation.pdf) · [Narrated demo](docs/submission/rendered/ExamLens_Narrated_Demo.mp4) · [Disclosure](docs/ai_declaration.md)
 
-The 4:24 demo shows the live public site and a labeled local sign-in workflow. It uses synthetic English narration and synthetic records.
+The 4:46 demo combines live StudyLens and CMS footage with a labeled local workflow. It uses synthetic English narration and synthetic records.
+
+## StudyLens and administration
+
+Upload permitted PDFs in StudyLens. Teach Me retrieves passages across the subject. Prepare Me makes source-linked questions, Test Me opens practice exams and Improve Me revisits earlier errors. Read the citations before relying on a response. Suggested marks indicate answer depth. They are separate from the practice item count. Coverage depends on text extraction and explicit evidence. The classifier was trained on computer science topics.
+
+The [Owner Control Center](https://examlens-ai.vercel.app/owner) requires a privately verified account UUID in the server setting `OWNER_ACCOUNT_ID`. Never assign a shared evaluator account. See [operations and handover](ANTIGRAVITY_HANDOVER.md). External generation is off by default. Neither billing eligibility nor provider quality has been established. Per-request consent, a confirmed free binding and server quota checks precede external calls.
+
+Authenticated routes include GET /api/stats, GET /api/study and POST /api/teach (material ID, query, level, action and consent). GET /api/owner and POST /api/owner are Owner-only. Configuration saves require the current revision and confirmation. See [StudyLens checks](evaluation/study_checks.json) and [upgrade evidence](evaluation/professional_checks.json). Run `cd webapp && node --test tests/professor.test.mjs` for isolated provider contracts.
 
 ## The study workflow
 
 Students often have multiple documents and limited time to turn them into practice. A repeated question can be a useful revision signal even when its wording changes. ExamLens keeps the evidence behind each suggestion.
 
 1. Add a subject and optional syllabus topics. Upload the original [five-item worksheet](evaluation/sample.pdf) or paste numbered questions. Edit mistakes against the original page.
-2. Inspect predicted topics and related questions. Topic share, syllabus alignment and previous unflagged performance determine priorities. A high frequency cannot predict the next exam.
+2. Inspect predicted topics and related questions. Review the available signals behind each priority. A high frequency cannot predict the next exam.
 3. Attach a checked answer or use the cited question bank. Choose a written response or viva. Optional English speech recognition produces an editable draft. Typed responses always work in the study flow.
 4. Compare the response with the reference and review the proposed class. Rate feedback, select another eligible question or finish a session. History records attempts and supports search.
 5. Administrators maintain additional shared topics, questions, citations and references. They can inspect aggregate activity, rating totals and service versions. Personal records and documents remain owner-scoped.
@@ -66,9 +74,9 @@ Read the [original sources, changes and restrictions](datasets/audit/licence_rep
 
 - **Topics.** The selected scikit-learn pipeline combines word and character TF–IDF with multinomial naive Bayes. Logistic regression and linear SVM candidates were evaluated on validation. Below 0.60 or without letters, the API returns Unknown. Out-of-domain topics may still be assigned high confidence.
 - **Similarity.** Mean-pooled all-MiniLM-L6-v2 ONNX embeddings link candidates at cosine 0.82 over at most 100 questions. Lexical or exact checks are fallbacks. Each link needs inspection.
-- **Grading.** Balanced histogram gradient boosting compares question, reference and response using overlap, TF–IDF and latent semantic features. Confidence is temperature-scaled. [Review rules](inference/evaluation.py) handle selected short forms, negation and conflicting order descriptions. Explicit overrides have no numeric confidence and require manual review. Ratings are stored separately. There is no generative prompt, automatic answer key or automated award of marks.
+- **Grading.** Balanced histogram gradient boosting compares question, reference and response using overlap, TF–IDF and latent semantic features. Confidence is temperature-scaled. [Review rules](inference/evaluation.py) handle selected short forms, negation and conflicting order descriptions. Explicit overrides have no numeric confidence and require manual review. Ratings are stored separately. The trained grader does not generate answers or award examination marks.
 - **Speech.** Whisper Base English runs on the private voice service. The student corrects the transcript before grading. Errors in technical English are possible.
-- **Adaptation.** The normalized priority uses weights 0.3 for frequency, 0.4 for weakness and 0.2 for syllabus agreement. Missing signals drop out. Reviewed answers do not count as performance evidence. Session selection excludes prior items and favors less-practiced questions.
+- **Adaptation.** The normalized priority uses 30% distinct-paper recurrence, 20% detected marks, 20% syllabus alignment, 15% dependency cues and 15% weakness by default. Missing signals drop out. Reviewed answers do not count as performance evidence. Session selection excludes prior items and favors less-practiced questions.
 
 ### Frozen CPU results
 
@@ -149,4 +157,4 @@ The server uses bcrypt cost 12, HTTP-only session cookies, expiry and revocation
 
 Ahmed Raza is the sole student. He supplied the project direction, source package and cloud configuration. ChatGPT and Codex contributed substantially to implementation, ML workflows, testing, debugging and writing. The demo uses synthetic speech. See the [AI-tool disclosure](docs/ai_declaration.md), [research protocol](docs/research.md), [proposal](docs/proposal.pdf) and [project guide mapping](docs/PROJECT_REQUIREMENTS.md). No interviews, student observations or instructor approvals have been invented.
 
-Future priorities include production acceptance, a five-student usability study, richer subject rubrics, evaluation with multiple expert references and technical speech error measurement. Credits include the cited data authors, scikit-learn, Hugging Face, DistilBERT, MiniLM, Whisper, PDFium, Next.js, FastAPI, Lucide, DM Sans, Fraunces and IEEEtran.
+Future priorities include a five-student usability study, richer subject rubrics, evaluation with multiple expert references and technical speech error measurement. Credits include the cited data authors, scikit-learn, Hugging Face, DistilBERT, MiniLM, Whisper, PDFium, Next.js, FastAPI, Lucide, DM Sans, Fraunces and IEEEtran.

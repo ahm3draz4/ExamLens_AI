@@ -62,3 +62,9 @@ The third Kaggle version finished on CPU. Preserve the submission lock. With the
 For a fresh reproduction of the multiple-reference experiment, pass the prepared dataset root and an unused output path to ml/scripts/semantic_candidate.py. The script reads only train and validation. It needs the verified encoder from inference/similarity.py. Compare its output metrics with ml/results/answer_grader/semantic_validation.json. Never load an untrusted joblib file. The private archive also holds ml/models/semantic_candidate/semantic_candidate.joblib. This optional experiment is excluded from the website.
 
 Run python webapp/tests/public_pages.py with system Chromium and Playwright Firefox installed. In a managed proxy environment, FIREFOX_CA may specify the path to the installed workspace CA for a temporary NSS profile. It requires certutil. TLS verification stays enabled. The timings describe one navigation each, including font readiness.
+
+## Professional features
+
+Run node --test tests/professor.test.mjs in webapp for synthetic provider contracts. Test privileged settings on an isolated disposable SQLite development instance only. Bind EXAMLENS_LOCAL=1 and distinct OWNER_ACCOUNT_ID and ADMIN_ACCOUNT_ID to two synthetic accounts. Start npm run dev -- -H 127.0.0.1 -p 3160 there. Supply TEST_OWNER_EMAIL, TEST_OWNER_PASSWORD, TEST_ADMIN_EMAIL and TEST_ADMIN_PASSWORD privately to python tests/owner_local.py with EXAMLENS_LOCAL=1. This changes and restores policy. Check audit and current settings after an interruption. Never run maintenance tests against active learners.
+
+The production opt-in tests in webapp/tests/professional_live.py use dedicated synthetic accounts and the retained deadlock material from study_live.py. These tests invalidate existing evaluator sessions. Run sequentially. See ANTIGRAVITY_HANDOVER.md for the service binding and deployment procedure.
