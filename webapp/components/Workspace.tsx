@@ -361,8 +361,8 @@ function Dashboard({ stats }: { stats: Stats }) {
           <h2>Practice now</h2>
           <p>
             {ready.length
-              ? "Work through your questions or try the built-in question bank."
-              : "You can try the built-in question bank before uploading a paper."}
+              ? "Practice questions with reference answers."
+              : "Upload a paper or add a question with a reference answer to begin."}
           </p>
           {(["written", "viva"] as const).map((m) => (
             <Link className="line row" key={m} href={"/" + m}>

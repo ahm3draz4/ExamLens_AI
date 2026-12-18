@@ -1,3 +1,4 @@
+import { publisherId } from "./core";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import {
@@ -22,10 +23,10 @@ export async function adminAction(
   read: () => Promise<unknown>,
 ) {
   if (!isAdmin(user)) fail(403, "Administrator access required.");
-  if (user._id !== process.env.ADMIN_ACCOUNT_ID) {
+  if (user._id !== publisherId()) {
     const root = await (
       await import("./store")
-    ).readUser({ _id: process.env.ADMIN_ACCOUNT_ID || "none" });
+    ).readUser({ _id: publisherId() || "none" });
     if (!root) fail(503, "Shared bank unavailable.");
     user = root;
   }

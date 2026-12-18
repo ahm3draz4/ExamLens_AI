@@ -1,5 +1,4 @@
 {
-  "web_revision": "817d7c703449dee3fad63193a6ab68f3eee07bea",
   "worker_revision": "9738db098224887408d2726ba0c4f7bccf726cd8",
   "live": "https://examlens-ai.vercel.app",
   "inference": "https://examlens-ai-grader.vercel.app",
@@ -8,16 +7,10 @@
   "voice_build": "READY",
   "grader_package_MB": 368.87,
   "voice_package_MB": 381.89,
-  "registration": "HTTP 201",
   "atlas": "Authenticated. Live writes, edits, reads, new-session retrieval and test record deletion passed.",
   "cloudinary": "Live authenticated PDF upload 201, fresh-session byte match, cross-user denial 404 and temporary paper removal passed.",
   "github": "public (observed without credentials)",
   "last_probe": "2026-12-18T12:44:50.951311+00:00",
-  "evaluator_login_probes": {
-    "student": 200,
-    "admin": 200,
-    "provisioned": true
-  },
   "web_redeploy": "READY",
   "models_endpoint": "HTTP 200, matches W02",
   "regression_revision": "ec4ac5b83216861e0ad17da7f5734a736fb0c0ca",
@@ -33,6 +26,22 @@
     "reason": "Free tier unavailable to current project",
     "enabled": false
   },
-  "latest_checks": "Both evaluator logins HTTP 200. Live Groq teaching, preparation, topic analysis and feedback verified. See coaching_checks.json. Historical regression and activation suites were not repeated.",
-  "openrouter": false
+  "openrouter": false,
+  "prior_web_revision": "817d7c703449dee3fad63193a6ab68f3eee07bea",
+  "prior_evaluator_login_probes": {
+    "student": 200,
+    "admin": 200,
+    "provisioned": true
+  },
+  "prior_registration": "HTTP 201",
+  "prior_latest_checks": "Both evaluator logins HTTP 200. Live Groq teaching, preparation, topic analysis and feedback verified. See coaching_checks.json. Historical regression and activation suites were not repeated.",
+  "current_access": {
+    "accounts": 1,
+    "role": "owner",
+    "registration": 403,
+    "retired_student_login": 401,
+    "retired_admin_login": 401,
+    "authenticated_pdfs_at_reset": 0,
+    "owner_login": "untested"
+  }
 }

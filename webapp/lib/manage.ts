@@ -1,3 +1,4 @@
+import { publisherId } from "./core";
 import { z } from "zod";
 import { type Account, byId, fail } from "./core";
 import { isAdmin, isOwner } from "./auth";
@@ -12,9 +13,9 @@ export async function manage(
 ) {
   if (!isAdmin(user)) fail(403, "Administrator access required.");
   const publisher =
-    user._id === process.env.ADMIN_ACCOUNT_ID
+    user._id === publisherId()
       ? user
-      : await readUser({ _id: process.env.ADMIN_ACCOUNT_ID || "none" });
+      : await readUser({ _id: publisherId() || "none" });
   if (!publisher) fail(503, "Site storage unavailable.");
   if (method === "GET")
     return {
@@ -28,7 +29,7 @@ export async function manage(
   const { op } = z.object({ op: z.string() }).parse(raw);
   if (
     !isOwner(user) &&
-    user._id !== process.env.ADMIN_ACCOUNT_ID &&
+    user._id !== publisherId() &&
     !["issue", "material"].includes(op)
   )
     fail(403, "Insufficient privileges.");

@@ -1,3 +1,4 @@
+import { publisherId } from "./core";
 import { mkdirSync } from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import mongoose from "mongoose";
@@ -226,7 +227,7 @@ export async function usageSummary() {
   );
 }
 export async function sharedQuestions() {
-  const id = process.env.ADMIN_ACCOUNT_ID;
+  const id = publisherId();
   if (!id) return [];
   if (local) return (await readUser({ _id: id }))?.published ?? [];
   return (
@@ -239,7 +240,7 @@ export async function sharedQuestions() {
 }
 
 export async function publicSite() {
-  const id = process.env.ADMIN_ACCOUNT_ID;
+  const id = publisherId();
   if (!id) return;
   if (local) return (await readUser({ _id: id }))?.site;
   return (
@@ -280,7 +281,7 @@ export async function roster(page: number) {
     more: list.length > 50,
     users: list
       .slice(0, 50)
-      .filter((a) => a._id !== process.env.ADMIN_ACCOUNT_ID)
+      .filter((a) => a._id !== publisherId())
       .map((a) => ({
         id: a._id,
         name: a.name,

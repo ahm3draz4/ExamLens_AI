@@ -137,3 +137,8 @@ export type Account = {
 export function byId<T extends { id: string }>(rows: T[], id: string): T {
   return rows.find((r) => r.id === id) ?? fail(404, "Record not found.");
 }
+
+// Shared content must survive retirement of the evaluator administrator.
+export function publisherId() {
+  return process.env.OWNER_ACCOUNT_ID || process.env.ADMIN_ACCOUNT_ID;
+}

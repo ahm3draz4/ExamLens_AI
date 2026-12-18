@@ -1,5 +1,8 @@
 # ExamLens AI
 
+**Current access** Only the Owner account remains after the 18 December reset. Registration is paused and all previous evaluator credentials are invalid. Earlier test evidence predates this reset.
+
+
 [Live application](https://examlens-ai.vercel.app) · [Source repository](https://github.com/ahm3draz4/ExamLens_AI) · [Evidence index](evaluation/README.md) · [Guide compliance](docs/REQUIREMENTS_TRACEABILITY.md) · [Walkthrough](evaluation/evaluator_walkthrough.md)
 
 **AI-Powered Past-Paper Analysis and Adaptive Viva Preparation System**

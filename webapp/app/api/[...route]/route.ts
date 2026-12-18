@@ -29,7 +29,6 @@ import { adminAction } from "@/lib/admin";
 import { reserve, save, sharedQuestions } from "@/lib/store";
 import { transcribe } from "@/lib/ai";
 import {
-  bank,
   rankTopics,
   scoreAnswer,
   chooseQuestion,
@@ -222,8 +221,8 @@ async function dispatch(req: NextRequest, context: Context) {
     "POST viva/next",
     "POST grade",
   ].includes(key)
-    ? [...(await sharedQuestions()), ...bank]
-    : bank;
+    ? await sharedQuestions()
+    : [];
   const questions = [...user.questions, ...catalog];
   const page = () =>
     z.coerce

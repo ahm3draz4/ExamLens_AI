@@ -185,3 +185,7 @@ Owner model and token controls passed local Chromium tests. Live student denied 
 
 ## 18 December 2026 · Owner redeployment
 Production OWNER_ACCOUNT_ID bound privately to the holder-supplied profile, distinct from both evaluators. Vercel READY, /owner HTTP 200. Both evaluators signed in and received 403 from GET /api/owner. Holder must confirm dashboard access in their own session and should enable an authenticator. Email ownership unverified.
+
+## Owner-only production reset · 18 December 2026
+
+The account holder confirmed permanent removal. Atlas readback showed one Owner account, down from 25, with its password hash unchanged and no learning records. The reset cleared feedback, verification challenges, event history and usage counters. Cloudinary confirmed zero authenticated ExamLens PDFs after four removals. New activity can create new counters. Public registration is paused under Owner controls. Both retired evaluator logins returned 401, registration returned 403 and the live login page returned 200. The Owner must sign in again. Personal sign-in was not tested. The temporary maintenance deployment was removed. Shared publishing now uses the Owner and the live catalog excludes built-in examples. Earlier evaluation evidence is historical. Do not recreate shared accounts, run seeding scripts or submit former credentials without new instructions.

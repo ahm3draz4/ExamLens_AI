@@ -104,7 +104,7 @@ export function QuestionBank({ stats, refresh }: Data) {
             }}
           >
             <option value="">All papers</option>
-            <option value="bank">Built-in bank</option>
+            <option value="bank">Shared bank</option>
             {stats.papers.map((p) => (
               <option value={p.id} key={p.id}>
                 {p.title}
@@ -198,7 +198,7 @@ function QuestionCard({ q, stats, refresh }: Data & { q: Question }) {
       <div className="row between">
         <span className="chip">{q.topic}</span>
         <small>
-          {paper?.title || q.source || "Built-in bank"}
+          {paper?.title || q.source || "Shared bank"}
           {q.page ? " · p. " + q.page : ""}
           {q.confidence != null
             ? " · " + Math.round(q.confidence * 100) + "% model confidence"

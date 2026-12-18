@@ -32,7 +32,7 @@ export const defaults = {
     "Use a trusted reference answer, try a question and revisit your feedback the next time you study.",
   faq1Title: "Can I start without a past paper?",
   faq1Body:
-    "Yes. Open the question bank to try the built-in computer science questions. Upload your own papers when you want to explore topic patterns.",
+    "Yes. You can study from uploaded chapters or use questions shared by an administrator. Upload your own papers when you want to explore topic patterns.",
   faq2Title: "Can ExamLens predict my exam?",
   faq2Body:
     "No. Recurring topics are a guide to what you\u2019ve studied, not a forecast. Always check your full syllabus.",

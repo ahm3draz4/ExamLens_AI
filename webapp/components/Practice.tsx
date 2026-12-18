@@ -186,8 +186,7 @@ export function Practice({
         <>
           <h2>Choose your focus</h2>
           <p>
-            We prioritize topics from your papers and use the built-in bank when
-            you have no matching questions with references.
+            Practice questions from your papers or the shared bank with reference answers.
           </p>
           <div className="pairs">
             <label>
@@ -200,7 +199,7 @@ export function Practice({
                 }}
               >
                 <option value="">All subjects</option>
-                <option value="bank">Built-in bank</option>
+                <option value="bank">Shared bank</option>
                 {stats.subjects.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
