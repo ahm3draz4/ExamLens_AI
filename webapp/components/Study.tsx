@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Material, Exam, Question } from "../lib/core";
 import { kinds, notes } from "../lib/notes";
+import { Feedback } from "./Reviews";
 import { api, issue, dateOf } from "./client";
 import type { Data } from "./Workspace";
 
@@ -618,6 +619,7 @@ function Reader({
                   {q.study!.kind} · {q.study!.level} · {q.topic} · {q.source}
                 </small>
                 <strong>{q.text}</strong>
+                <Feedback question={q.id} />
                 <Guidance q={q} />
                 <small>
                   {items} matching past questions across {papers} papers ·{" "}

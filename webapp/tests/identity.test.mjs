@@ -120,3 +120,60 @@ test("isolated recovery, verification controls and TOTP replay protection", asyn
   await factor.checkFactor(staff, codes[0]);
   await assert.rejects(factor.checkFactor(staff, codes[0]));
 });
+test("feedback consent, duplicate rejection, student isolation, moderation and notifications", async () => {
+  const { submitReview, reviewAdmin, reviews, testimonials } = lib("./reviews"),
+    auth = lib("./auth"),
+    db = lib("./store");
+  const req = new NextRequest("https://example.org/api/reviews");
+  const form = {
+    page: "/",
+    rating: 4,
+    text: "Synthetic feedback check",
+    category: "Overall experience",
+  };
+  const { id } = await submitReview(req, form);
+  await assert.rejects(submitReview(req, form));
+  await assert.rejects(
+    submitReview(req, { ...form, text: "<script>code</script>" }),
+  );
+  const owner = auth.newAccount("Owner", "owner@example.org", ""),
+    student = auth.newAccount("Student", "student@example.org", "");
+  process.env.OWNER_ACCOUNT_ID = owner._id;
+  const change = {
+    id,
+    op: "update",
+    version: 0,
+    approved: true,
+    state: "Reviewed",
+  };
+  await assert.rejects(reviewAdmin(student, change));
+  await assert.rejects(reviewAdmin(owner, change));
+  const r = await submitReview(req, {
+    ...form,
+    text: "Synthetic permission check",
+    consent: true,
+  });
+  await reviewAdmin(owner, { ...change, id: r.id });
+  assert.deepEqual(await testimonials(), ["Synthetic permission check"]);
+  student.questions = [{ id: "mine", reference: "First draft" }];
+  await db.addUser(student);
+  const d = {
+    category: "Incorrect reference answer",
+    page: "/questions",
+    text: "",
+    question: "mine",
+  };
+  await assert.rejects(submitReview(req, d, owner));
+  const report = await submitReview(req, d, student);
+  await reviewAdmin(owner, {
+    ...change,
+    id: report.id,
+    approved: false,
+    reference: "Reviewed answer",
+    state: "Resolved",
+  });
+  const saved = await db.readUser({ _id: student._id });
+  assert.equal(saved.questions[0].reference, "Reviewed answer");
+  assert.equal(saved.notices.length, 1);
+  assert.equal((await reviews()).length, 3);
+});

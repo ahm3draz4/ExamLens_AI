@@ -4,6 +4,7 @@ import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./globals.css";
 
+import { Feedback } from "@/components/Reviews";
 import { Theme } from "@/components/Theme";
 import { settings } from "@/lib/control";
 import { publicSite } from "@/lib/store";
@@ -32,6 +33,7 @@ export default async function Layout({
     <html lang="en">
       <body>
         <Theme policy={await settings().catch(() => initial)}>{children}</Theme>
+        <Feedback />
       </body>
     </html>
   );

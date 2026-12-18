@@ -15,6 +15,7 @@ import {
   provider,
   googleReady,
 } from "@/lib/identity";
+import { submitReview, reviews, reviewAdmin } from "@/lib/reviews";
 import { teach } from "@/lib/professor";
 import { publicSite } from "@/lib/store";
 import { manage } from "@/lib/manage";
@@ -75,7 +76,11 @@ async function dispatch(req: NextRequest, context: Context) {
   }
   if (key === "POST auth/login" || key === "POST auth/register")
     return authenticate(id, await body());
+  if (key === "POST reviews")
+    return json(await submitReview(req, await body()), 201);
   const user = await current(req);
+  if (key === "POST dispute")
+    return json(await submitReview(req, await body(), user), 201);
   const ctx = tracking.getStore();
   if (ctx) ctx.id = user._id;
   const cfg = await settings();
@@ -92,6 +97,9 @@ async function dispatch(req: NextRequest, context: Context) {
     fail(403, "Confirm sensitive access in Settings first.");
   if (resource === "owner") {
     if (!isOwner(user)) fail(403, "Owner access required.");
+    if (key === "GET owner/reviews") return json(await reviews());
+    if (key === "POST owner/reviews")
+      return json(await reviewAdmin(user, await body()));
     if (key === "POST owner/mail") return json(await testEmail());
     if (key === "GET owner") return json(await snapshot(user, req.nextUrl));
     if (key === "POST owner")

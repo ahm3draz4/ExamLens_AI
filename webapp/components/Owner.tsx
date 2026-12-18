@@ -4,12 +4,14 @@ import Link from "next/link";
 import { type Policy, initial, features } from "../lib/policy";
 import { api, issue } from "./client";
 import { Editor } from "./Editor";
+import { ReviewDesk } from "./Reviews";
 import { Admin } from "./Admin";
 import { Landing } from "./Landing";
 import { Theme } from "./Theme";
 import type { snapshot } from "../lib/control";
 type Data = Awaited<ReturnType<typeof snapshot>>;
 const tabs = [
+  "Feedback and Reviews",
   "Email and Authentication",
   "Overview",
   "Website Editor",
@@ -256,6 +258,7 @@ export function Owner() {
         {data && (
           <>
             {[
+              "Feedback and Reviews",
               "Email and Authentication",
               "Overview",
               "Analytics",
@@ -331,6 +334,7 @@ export function Owner() {
               </>
             )}
             {[
+              "Feedback and Reviews",
               "Email and Authentication",
               "Overview",
               "Analytics",
@@ -540,6 +544,13 @@ export function Owner() {
                     </article>
                   ))}
               </>
+            )}
+            {(tab === "Overview" || tab === "Feedback and Reviews") && (
+              <ReviewDesk
+                start={start}
+                end={end}
+                summary={tab === "Overview"}
+              />
             )}
             {tab === "Website Editor" && <Editor owner />}
             {tab === "Academic Content" && <Admin />}

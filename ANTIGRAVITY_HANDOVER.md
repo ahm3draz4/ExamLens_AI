@@ -141,3 +141,17 @@ webapp/lib/factor.ts
 webapp/lib/identity.ts
 webapp/lib/policy.ts
 webapp/tests/identity.test.mjs
+
+## 2026-12-18T06:55:42Z · Collect visitor feedback and route academic disputes to owner review
+Base main 3b445f0984e092e49824a319911cf7a371a92eb6. GET and POST /api/owner/reviews, POST /api/reviews and /api/dispute. MongoDB reviews holds consent, moderation, issue pointers and test exclusions. Local tests passed for duplicate rejection, consent, authorization, correction and notification. Awaiting rollout. Next integrate workspace exports, inbox and grade safeguards.
+webapp/app/api/[...route]/route.ts
+webapp/app/globals.css
+webapp/app/layout.tsx
+webapp/app/page.tsx
+webapp/components/Owner.tsx
+webapp/components/Questions.tsx
+webapp/components/Reviews.tsx
+webapp/components/Study.tsx
+webapp/lib/categories.ts
+webapp/lib/reviews.ts
+webapp/tests/identity.test.mjs

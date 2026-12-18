@@ -1,3 +1,4 @@
+import { Feedback } from "./Reviews";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import {
@@ -259,6 +260,7 @@ function QuestionCard({ q, stats, refresh }: Data & { q: Question }) {
       ) : (
         <>
           <h3>{q.text}</h3>
+          {q.subjectId !== "bank" && <Feedback question={q.id} />}
           {changed && <div role="status">Changes saved.</div>}
           {q.reference ? (
             <details>
@@ -466,6 +468,7 @@ export function Assessment({ a }: { a: Attempt }) {
         {a.review && <strong>Check this result with a tutor</strong>}
       </div>
       <p>{a.feedback}</p>
+      <Feedback question={a.questionId} attempt={a.id} />
       <div className="pairs">
         <div>
           <strong>Your answer</strong>
