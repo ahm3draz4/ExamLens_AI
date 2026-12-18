@@ -153,7 +153,12 @@ export function Auth({
               </button>
             )}
             {!register && (
-              <button className="plain" type="button" onClick={() => R(true)}>
+              <button
+                className="plain"
+                type="button"
+                disabled={!ready}
+                onClick={() => R(true)}
+              >
                 Forgot password?
               </button>
             )}

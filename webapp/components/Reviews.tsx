@@ -13,6 +13,7 @@ export function Feedback({
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     page = usePathname();
+  const [opened, show] = useState(false);
   const [msg, M] = useState(""),
     [busy, B] = useState(false),
     [done, D] = useState(false);
@@ -24,122 +25,137 @@ export function Feedback({
         onClick={() => {
           M("");
           D(false);
+          show(true);
           ref.current?.showModal();
         }}
       >
         {question ? "Report issue" : "Feedback"}
       </button>
-      <dialog ref={ref} aria-label="Feedback and reports">
-        <form
-          method="post"
-          className="stack"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const f = e.currentTarget,
-              form = new FormData(f);
-            B(true);
-            try {
-              await api(question ? "dispute" : "reviews", {
-                ...Object.fromEntries(form),
-                page,
-                question,
-                attempt,
-                ...(question
-                  ? {}
-                  : {
-                      rating: Number(form.get("rating")),
-                      contact: form.has("contact"),
-                      consent: form.has("consent"),
-                    }),
-              });
-              f.reset();
-              D(true);
-              M("Thank you. Your feedback has been saved for review.");
-            } catch (err) {
-              M(issue(err));
-            } finally {
-              B(false);
-            }
-          }}
-        >
-          <div className="row between">
-            <h2>{question ? "Report an academic issue" : "Share feedback"}</h2>
-            <button
-              type="button"
-              className="plain"
-              onClick={() => ref.current?.close()}
-            >
-              Close
-            </button>
-          </div>
-          {!done && (
-            <>
-              <input name="trap" hidden autoComplete="off" />
-              {!question && (
-                <fieldset>
-                  <legend>Overall experience</legend>
-                  <div className="row">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <label key={n}>
-                        <input type="radio" required name="rating" value={n} />
-                        {n} ★
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-              )}
-              <label>
-                Category
-                <select name="category">
-                  {(question ? problems : categories).map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                {question ? "Explanation (optional)" : "Your feedback"}
-                <textarea
-                  required={!question}
-                  name="text"
-                  minLength={question ? 0 : 5}
-                  maxLength={1500}
-                />
-              </label>
-              {question ? (
-                <small>
-                  The owner can inspect this question, its reference and the
-                  reported attempt. Never include credentials.
-                </small>
-              ) : (
-                <>
-                  <label>
-                    Suggestion (optional)
-                    <input name="suggestion" maxLength={500} />
-                  </label>
-                  <label>
-                    Email (optional)
-                    <input type="email" name="email" />
-                  </label>
-                  <label>
-                    <input type="checkbox" name="contact" /> You may contact me
-                  </label>
-                  <label>
-                    <input type="checkbox" name="consent" /> Publish my feedback
-                    text anonymously if approved
-                  </label>
-                  <small>
-                    Signed-in submissions link to your account. Omit private
-                    information.
-                  </small>
-                </>
-              )}
-              <button className="btn" disabled={busy}>
-                {busy ? "Sending…" : "Submit feedback"}
+      <dialog
+        onClose={() => show(false)}
+        ref={ref}
+        aria-label="Feedback and reports"
+      >
+        {opened && (
+          <form
+            method="post"
+            className="stack"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const f = e.currentTarget,
+                form = new FormData(f);
+              B(true);
+              try {
+                await api(question ? "dispute" : "reviews", {
+                  ...Object.fromEntries(form),
+                  page,
+                  question,
+                  attempt,
+                  ...(question
+                    ? {}
+                    : {
+                        rating: Number(form.get("rating")),
+                        contact: form.has("contact"),
+                        consent: form.has("consent"),
+                      }),
+                });
+                f.reset();
+                D(true);
+                M("Thank you. Your feedback has been saved for review.");
+              } catch (err) {
+                M(issue(err));
+              } finally {
+                B(false);
+              }
+            }}
+          >
+            <div className="row between">
+              <h2>
+                {question ? "Report an academic issue" : "Share feedback"}
+              </h2>
+              <button
+                type="button"
+                className="plain"
+                onClick={() => ref.current?.close()}
+              >
+                Close
               </button>
-            </>
-          )}
-          <p role="status">{msg}</p>
-        </form>
+            </div>
+            {!done && (
+              <>
+                <input name="trap" hidden autoComplete="off" />
+                {!question && (
+                  <fieldset>
+                    <legend>Overall experience</legend>
+                    <div className="row">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <label key={n}>
+                          <input
+                            type="radio"
+                            required
+                            name="rating"
+                            value={n}
+                          />
+                          {n} ★
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+                <label>
+                  Category
+                  <select name="category">
+                    {(question ? problems : categories).map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {question ? "Explanation (optional)" : "Your feedback"}
+                  <textarea
+                    required={!question}
+                    name="text"
+                    minLength={question ? 0 : 5}
+                    maxLength={1500}
+                  />
+                </label>
+                {question ? (
+                  <small>
+                    The owner can inspect this question, its reference and the
+                    reported attempt. Never include credentials.
+                  </small>
+                ) : (
+                  <>
+                    <label>
+                      Suggestion (optional)
+                      <input name="suggestion" maxLength={500} />
+                    </label>
+                    <label>
+                      Email (optional)
+                      <input type="email" name="email" />
+                    </label>
+                    <label>
+                      <input type="checkbox" name="contact" /> You may contact
+                      me
+                    </label>
+                    <label>
+                      <input type="checkbox" name="consent" /> Publish my
+                      feedback text anonymously if approved
+                    </label>
+                    <small>
+                      Signed-in submissions link to your account. Omit private
+                      information.
+                    </small>
+                  </>
+                )}
+                <button className="btn" disabled={busy}>
+                  {busy ? "Sending…" : "Submit feedback"}
+                </button>
+              </>
+            )}
+            <p role="status">{msg}</p>
+          </form>
+        )}
       </dialog>
     </>
   );

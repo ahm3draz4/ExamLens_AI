@@ -181,3 +181,4 @@ webapp/lib/reviews.ts
 webapp/lib/safeguards.ts
 webapp/lib/study.ts
 webapp/tests/identity.test.mjs
+Production 758fc18 login checks passed. MongoDB serializes missing anonymous actor as null. Corrected synthetic receipt comparison and deferred feedback fields until needed. Local tests and build passed. Verify production again.

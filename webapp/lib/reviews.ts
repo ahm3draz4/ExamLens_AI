@@ -121,7 +121,7 @@ export async function submitReview(
   );
   const row: Review = {
     _id: randomUUID(),
-    actor: actor?._id,
+    ...(actor ? { actor: actor._id } : {}),
     data,
     state: "New",
     notes: "",
@@ -136,7 +136,10 @@ export async function submitReview(
   else await (await collection()).insertOne(row);
   if (data.test) {
     const persisted = await find(row._id);
-    if (persisted.data.text !== data.text || persisted.actor !== row.actor)
+    if (
+      persisted.data.text !== data.text ||
+      (persisted.actor ?? undefined) !== row.actor
+    )
       fail(503, "Could not verify receipt.");
     return { id: row._id, persisted: true, signedIn: !!row.actor };
   }
