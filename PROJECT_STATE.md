@@ -88,3 +88,4 @@ The second build separated website controls from slow model health requests. Liv
 
 ## 18 Dec 2026 · Professional upgrade build
 Previous live checkpoint 504c44afac64f21c52527e21494ac914055ba7ae. Weighted topic evidence, StudyLens Professor, optional external adapters and Owner controls passed Next production build. Local synthetic browser checks passed for owner login, admin denial, confirmation, contrast, maintenance, flags, restore and audit. External generation and production owner remain unverified. Next deploy web and check the live roles.
+Live Vercel a3b03b6bccf47f4280008dead49b87a688de1a40 READY. Both evaluator logins returned HTTP 200. Browser results in evaluation/professional_checks.json include denial of Owner reads and writes for both roles, topic evidence, persisted study materials and cited local Professor answers. No production Owner or external requests tested.

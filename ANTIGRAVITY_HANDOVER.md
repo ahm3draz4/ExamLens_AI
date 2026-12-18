@@ -74,3 +74,5 @@ webapp/lib/storage.ts
 webapp/lib/store.ts
 webapp/lib/study.ts
 webapp/lib/tracking.ts
+Live Vercel a3b03b6bccf47f4280008dead49b87a688de1a40 READY. Both evaluator logins returned HTTP 200. Browser results in evaluation/professional_checks.json include denial of Owner reads and writes for both roles, topic evidence, persisted study materials and cited local Professor answers. No production Owner or external requests tested.
+New files webapp/tests/professional_live.py and evaluation/professional_checks.json. Use the same opt-in credentials as study_live.py with its synthetic material retained.
