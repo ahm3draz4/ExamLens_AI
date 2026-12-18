@@ -141,7 +141,12 @@ export async function analyze(user: Account, questions: Question[]) {
   return "semantic";
 }
 
-export function chooseQuestion(user: Account, input: unknown, catalog = bank) {
+export function chooseQuestion(
+  user: Account,
+  input: unknown,
+  catalog = bank,
+  weights?: import("./policy").Policy["weights"],
+) {
   const { subjectId, topic, exclude } = z
     .object({
       subjectId: title.optional(),
@@ -150,7 +155,7 @@ export function chooseQuestion(user: Account, input: unknown, catalog = bank) {
     })
     .parse(input);
   if (subjectId && subjectId !== "bank") byId(user.subjects, subjectId);
-  const focus = rankTopics(user, subjectId);
+  const focus = rankTopics(user, subjectId, weights);
   const available = (q: Question) =>
     !user.materials?.some((m) => m.id === q.paperId && m.blocked) &&
     q.reference &&

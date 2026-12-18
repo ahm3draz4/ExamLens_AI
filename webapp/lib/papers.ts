@@ -76,6 +76,8 @@ export async function editQuestion(user: Account, id: string, input: unknown) {
     })
     .parse(input);
   if (text && text !== question.text) {
+    const { settings, available } = await import("./control");
+    available(await settings(), "analysis");
     await reserve(user._id);
     question.text = text;
     question.reference = "";

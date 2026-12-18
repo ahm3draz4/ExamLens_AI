@@ -99,3 +99,13 @@ evaluation/screenshots/production/speech.png
 evaluation/screenshots/production/upload.png
 evaluation/screenshots/production/written.png
 evaluation/test_results.json
+Follow-up build and targeted lint passed. Added visible local teaching guidance, source-checked Prepare and Improve prompts, suggested marks and Bloom levels, difficulty hints, configured weights in viva selection, server-side limits and privacy text. Next verify on Vercel.
+webapp/app/api/[...route]/route.ts
+webapp/app/privacy/page.tsx
+webapp/components/Professor.tsx
+webapp/components/Study.tsx
+webapp/lib/papers.ts
+webapp/lib/practice.ts
+webapp/lib/professor.ts
+webapp/lib/study.ts
+webapp/tests/professional_live.py

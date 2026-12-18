@@ -26,6 +26,14 @@ export default function Privacy() {
           transcription. Review the transcript before grading. Device speech
           synthesis may use your browser’s voice provider.
         </p>
+        <h2>Optional external teaching</h2>
+        <p>
+          StudyLens searches your subject materials within ExamLens. With
+          per-request consent, it may send your question and up to five excerpts
+          to Gemini or Groq. Free services may keep inputs for training. Leave
+          consent unchecked for private material. Usage logs retain identifiers,
+          timing and counts for up to 90 days. They exclude passage text.
+        </p>
         <h2>Study materials and administration</h2>
         <p>
           My Materials stores private PDFs, page text, generated questions and

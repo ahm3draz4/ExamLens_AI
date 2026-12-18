@@ -11,8 +11,22 @@ const words = (text: string) =>
   new Set(
     (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(
       (x) =>
-        x.length > 2 &&
+        x.length >= 2 &&
         ![
+          "is",
+          "in",
+          "an",
+          "to",
+          "of",
+          "on",
+          "at",
+          "it",
+          "as",
+          "by",
+          "do",
+          "me",
+          "or",
+          "be",
           "what",
           "the",
           "and",
@@ -57,7 +71,7 @@ export function retrieve(a: Account, material: string, query: string) {
         ),
       };
     })
-    .filter((x) => x.score > 0 || (!keys.size && x.n.active))
+    .filter((x) => x.score > 0)
     .sort(
       (a, b) => b.score - a.score || Number(b.n.active) - Number(a.n.active),
     );
@@ -109,21 +123,37 @@ export async function teach(a: Account, p: Policy, raw: unknown) {
       provider: "Local retrieval",
     };
   const localResult = {
+    questions:
+      action === "Prepare" || action === "Improve"
+        ? passages.slice(0, action === "Prepare" ? 3 : 1).map((v) => ({
+            question:
+              "What does " +
+              v.chapter +
+              " (p. " +
+              v.page +
+              ") state about " +
+              [...words(query)]
+                .filter((k) => words(v.quote).has(k))
+                .join(" / ")
+                .slice(0, 100)
+                .replace(/^$/, "the highlighted concept") +
+              "? Include any conditions in your answer.",
+            answer: v.quote,
+          }))
+        : [],
     passages,
     text:
-      passages[0].quote +
-      (action === "Ask"
+      action === "Ask"
         ? ""
-        : " · " +
-          (action === "Improve"
-            ? "Compare your answer with this passage. Identify any missing condition or reversed relationship, then retry without looking."
-            : action === "Prepare"
-              ? "Cover the extract and reproduce its main claim, including any conditions or units."
-              : level === "Beginner"
-                ? "First, restate the main idea in your own words. Which words identify the concept?"
-                : level === "Advanced"
-                  ? "Identify the assumptions. Which conclusion would change if a condition were removed? Check your reasoning against the cited text."
-                  : "Separate the rule from its conditions. Explain how each condition affects the result.")),
+        : action === "Improve"
+          ? "Compare your answer with this passage. Identify any missing condition or reversed relationship, then retry without looking."
+          : action === "Prepare"
+            ? "Cover the extract and reproduce its main claim, including any conditions or units."
+            : level === "Beginner"
+              ? "First, restate the main idea in your own words. Which words identify the concept?"
+              : level === "Advanced"
+                ? "Identify the assumptions. Which conclusion would change if a condition were removed? Check your reasoning against the cited text."
+                : "Separate the rule from its conditions. Explain how each condition affects the result.",
     provider: "Local retrieval",
   };
   if (!consent || !p.external) return localResult;
@@ -273,7 +303,7 @@ export async function teach(a: Account, p: Policy, raw: unknown) {
       });
       if (err instanceof Fault && !release) break;
     } finally {
-      if (release) await release();
+      if (release) await release().catch(() => {});
     }
   }
   return {

@@ -36,6 +36,11 @@ if __name__ == '__main__':
         payload = dict(material=materials[0]['id'],query='deadlock',action='Teach',level='Beginner',consent=False)
         result = live.req(p,'teach',payload).json()
         check('source quote and page without external consent', result['provider']=='Local retrieval' and any('deadlock' in x['quote'].lower() and x['page']>0 for x in result['passages']))
+        for action in ('Prepare', 'Improve'):
+            result = live.req(p,'teach',dict(payload,action=action)).json()
+            check(action+' follow-up answer matches source', result['questions'] and result['questions'][0]['answer']==result['passages'][0]['quote'])
+        live.see(p,'Bloom')
+        check('suggested marks and depth visible',p.get_by_text('suggested',exact=False).count()>0)
         check('unsupported query abstains', not live.req(p,'teach',dict(payload,query='zqxvfoobar')).json()['passages'])
         check('student denied provider probe',live.req(p,'teach',dict(payload,probe=True)).status==403)
         b.close()

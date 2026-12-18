@@ -339,7 +339,7 @@ export async function study(
             }),
           )
           .min(1)
-          .max(25),
+          .max(cfg.questions),
       })
       .parse(raw);
     if (new Set(items.map((x) => x.id)).size !== items.length)

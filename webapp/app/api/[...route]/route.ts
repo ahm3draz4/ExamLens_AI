@@ -229,6 +229,7 @@ async function dispatch(req: NextRequest, context: Context) {
     case "GET papers":
       return json(paged(user.papers));
     case "POST papers":
+      available(cfg, "analysis");
       return json(await addPaper(user, await body(true)), 201);
     case "GET questions":
       return json(paged(questions));
@@ -251,7 +252,9 @@ async function dispatch(req: NextRequest, context: Context) {
     }
     case "POST viva/start":
     case "POST viva/next":
-      return json({ question: chooseQuestion(user, await body(), catalog) });
+      return json({
+        question: chooseQuestion(user, await body(), catalog, cfg.weights),
+      });
     case "POST grade": {
       const data = await body();
       available(

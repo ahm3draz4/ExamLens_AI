@@ -30,9 +30,11 @@ export function Professor({ m, stats }: { m: Material; stats: Stats }) {
         {["Teach Me", "Prepare Me", "Test Me", "Improve Me"].map((t) => (
           <button
             key={t}
+            disabled={busy}
             className={tab === t ? "btn" : "plain"}
             onClick={() => {
               T(t);
+              E("");
               A(undefined);
             }}
           >
@@ -163,7 +165,7 @@ export function Professor({ m, stats }: { m: Material; stats: Stats }) {
                   <p>{answer.text}</p>
                 </>
               )}
-              {!answer.passages.length && <p>{answer.text}</p>}
+              {!answer.model && answer.text && <p>{answer.text}</p>}
               {answer.passages.map((v, i) => (
                 <div className="line" key={i}>
                   <b>

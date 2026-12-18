@@ -287,6 +287,24 @@ function Reader({
     [types, T] = useState([...kinds]),
     [count, N] = useState(Math.min(8, stats.maxQuestions)),
     [mode, V] = useState(section === "mock" ? "Mock exam" : "Questions");
+  const recent = stats.attempts
+    .filter(
+      (x) =>
+        !x.review &&
+        stats.questions.some(
+          (q) => q.id === x.questionId && q.paperId === m.id,
+        ),
+    )
+    .slice(0, 5);
+  const correct = recent.filter((x) => x.label === "correct").length;
+  const suggested =
+    recent.length < 3
+      ? stats.defaultLevel
+      : correct === recent.length
+        ? "Hard"
+        : correct * 2 < recent.length
+          ? "Easy"
+          : "Medium";
   const facts = notes(m.pages);
   const chapters = Array.from(new Set(facts.map((f) => f.chapter)));
   const current = chapter && chapters.includes(chapter) ? chapter : "";
@@ -477,7 +495,13 @@ function Reader({
               <div className="lensGrid">
                 <label>
                   Difficulty for new questions
-                  <select name="level" defaultValue={stats.defaultLevel}>
+                  {recent.length >= 3 && (
+                    <small>
+                      Suggested {suggested} from {correct}/{recent.length}{" "}
+                      recent correct responses on this material
+                    </small>
+                  )}
+                  <select name="level" defaultValue={suggested}>
                     <option>Easy</option>
                     <option>Medium</option>
                     <option>Hard</option>
@@ -594,6 +618,7 @@ function Reader({
                   {q.study!.kind} · {q.study!.level} · {q.topic} · {q.source}
                 </small>
                 <strong>{q.text}</strong>
+                <Guidance q={q} />
                 <small>
                   {items} matching past questions across {papers} papers ·{" "}
                   {weak} unflagged partial or incorrect attempts in topic
@@ -619,6 +644,59 @@ function Reader({
         </section>
       )}
     </>
+  );
+}
+
+function Guidance({ q }: { q: Question }) {
+  const s = q.study!;
+  const [level, marks, guide] = (
+    {
+      "Multiple choice": [
+        "Remember",
+        1,
+        "Choose one term that fits the whole definition.",
+      ],
+      Definition: [
+        "Remember",
+        1,
+        "Supply the term or its defining property as requested.",
+      ],
+      Derivation: [
+        "Analyze",
+        5,
+        "State the assumptions, justify each transition and give the resulting relation.",
+      ],
+      Numerical: [
+        "Apply",
+        1,
+        "Calculate the displayed operation. Enter only the number.",
+      ],
+      "Long answer": [
+        "Analyze",
+        4,
+        "Explain each requested point and support it with the chapter evidence.",
+      ],
+      Conceptual: [
+        "Understand",
+        3,
+        "Explain the concept in context and include its defining conditions.",
+      ],
+      Viva: [
+        "Understand",
+        2,
+        "State the central idea aloud and explain one supporting point.",
+      ],
+    } as Record<string, [string, number, string]>
+  )[s.kind] ?? [
+    "Understand",
+    2,
+    "Give the main statement and a supporting detail or relation.",
+  ];
+  return (
+    <small>
+      Bloom · {level} · {marks} suggested {marks === 1 ? "mark" : "marks"} ·{" "}
+      {guide} Practice scores count items equally.
+    </small>
   );
 }
 
@@ -673,6 +751,7 @@ function Test({
           <legend>
             {i + 1}. {q.text}
           </legend>
+          <Guidance q={q} />
           {q.study!.choices.length ? (
             q.study!.choices.map((c) => (
               <label key={c}>
