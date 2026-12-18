@@ -46,17 +46,21 @@ export function Auth({
     setError("");
     try {
       const values = Object.fromEntries(new FormData(event.currentTarget));
-      const res = await api<{ verification?: boolean }>(
-        register ? "auth/register" : "auth/login",
-        values,
-      );
+      const res = await api<{
+        verification?: boolean;
+        user?: { role: string };
+      }>(register ? "auth/register" : "auth/login", values);
       if (res.verification) {
         V(true);
         setBusy(false);
         return;
       }
       const from = new URLSearchParams(location.search).get("from");
-      location.replace("/" + (from && nav.includes(from) ? from : "dashboard"));
+      location.replace(
+        res.user?.role === "owner"
+          ? "/owner"
+          : "/" + (from && nav.includes(from) ? from : "dashboard"),
+      );
     } catch (e) {
       if (issue(e).includes("authenticator")) F(true);
       setError(issue(e));

@@ -1,0 +1,18 @@
+export const portal = {
+  overview: "Overview",
+  analytics: "Analytics",
+  models: "AI Models",
+  tokens: "Token Usage",
+  users: "Users and Administrators",
+  feedback: "Visitor Feedback",
+  issues: "Academic Issues",
+  content: "Academic Content",
+  editor: "Website Editor",
+  appearance: "Appearance",
+  email: "Email Services",
+  features: "Feature Controls",
+  security: "Security",
+  health: "System Health",
+  audit: "Audit Logs",
+  settings: "Settings",
+};

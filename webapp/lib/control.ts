@@ -1,12 +1,16 @@
-import { keyFor, freeModels } from "./providers";
+import { summarize } from "./insights";
+import { keyFor, freeModels, routes } from "./providers";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { type Account, fail, local } from "./core";
-import { readUser, save, remote, sqlite, usageSummary } from "./store";
+import { readUser, save, remote, sqlite } from "./store";
 import { initial, schema, type Policy, colorsOk } from "./policy";
 import { isOwner } from "./auth";
-type Entry = {
+export type Entry = {
   time: number;
+  count?: number;
+  browser?: string;
+  blocked?: boolean;
   actor: string;
   action: string;
   target: string;
@@ -39,6 +43,15 @@ function bootstrap(): State {
 }
 function upgrade(config: Policy) {
   const v = { ...config } as Record<string, unknown>;
+  const fallback = process.env.OPENROUTER_VERIFIED_MODEL;
+  if (
+    fallback &&
+    !v.routerModel &&
+    v.router &&
+    !("routerChosen" in v) &&
+    schema.shape.routerModel.safeParse(fallback).success
+  )
+    v.routerModel = fallback;
   if ("gemini" in v) {
     delete v.gemini;
     delete v.geminiModel;
@@ -82,6 +95,7 @@ async function storedState(): Promise<State> {
 export async function settings() {
   return (await state()).config;
 }
+let eventIndexes: Promise<unknown> | undefined;
 export async function record(e: Omit<Entry, "time">) {
   const entry = { ...e, time: Date.now() };
   if (local) {
@@ -94,7 +108,14 @@ export async function record(e: Omit<Entry, "time">) {
     return;
   }
   const events = (await remote()).db.collection("events");
-  await events.createIndex({ expires: 1 }, { expireAfterSeconds: 0 });
+  eventIndexes ??= Promise.all([
+    events.createIndex({ time: -1 }),
+    events.createIndex({ expires: 1 }, { expireAfterSeconds: 0 }),
+  ]).catch((error) => {
+    eventIndexes = undefined;
+    throw error;
+  });
+  await eventIndexes;
   await events.insertOne({
     ...entry,
     expires: new Date(Date.now() + 90 * 86400000),
@@ -136,6 +157,7 @@ export async function updateControl(a: Account, raw: unknown) {
         new Set(config.sections).size !== config.sections.length
       )
         fail(400, "Check text contrast and section order.");
+      config.routerChosen = true;
       const next = {
         config,
         revision: prev.revision + 1,
@@ -194,57 +216,81 @@ export async function snapshot(a: Account, url: URL) {
   if (
     !Number.isFinite(end - start) ||
     end <= start ||
-    end - start > 91 * 86400000
+    end - start > 90 * 86400000
   )
     fail(400, "Select up to 90 days.");
-  const entries: Entry[] = local
-    ? sql()
-        .prepare(
-          "SELECT value FROM events WHERE time>=? AND time<? ORDER BY time DESC LIMIT 2000",
-        )
-        .all(start, end)
-        .map((x) => JSON.parse(String(x.value)))
-    : await (
-        await remote()
-      ).db
-        .collection<Entry>("events")
-        .find(
-          { time: { $gte: start, $lt: end } },
-          { projection: { _id: 0, expires: 0 } },
-        )
-        .sort({ time: -1 })
-        .limit(2000)
-        .toArray();
-  const users = local
-    ? sql()
-        .prepare("SELECT value FROM users")
-        .all()
-        .map((x) => JSON.parse(String(x.value)) as Account)
-    : await (
-        await remote()
-      ).users
-        .find(
-          {},
-          {
-            projection: {
-              name: 1,
-              created: 1,
-              lastLogin: 1,
-              operator: 1,
-              verified: 1,
-              googleId: 1,
-              logins: 1,
-              disabled: 1,
-              dailyCap: 1,
-              "materials.id": 1,
-              "questions.study.kind": 1,
-              "attempts.mode": 1,
-              "exams.date": 1,
+  const view = url.searchParams.get("view");
+  const withEvents =
+    !view ||
+    [
+      "Overview",
+      "Analytics",
+      "AI Models",
+      "Token Usage",
+      "Audit Logs",
+      "Email Services",
+    ].includes(view);
+  const withUsers =
+    !view ||
+    [
+      "Overview",
+      "Analytics",
+      "Users and Administrators",
+      "Token Usage",
+    ].includes(view);
+  const rows: Entry[] = !withEvents
+    ? []
+    : local
+      ? sql()
+          .prepare(
+            "SELECT value FROM events WHERE time>=? AND time<? ORDER BY time DESC LIMIT 20001",
+          )
+          .all(start, end)
+          .map((x) => JSON.parse(String(x.value)))
+      : await (
+          await remote()
+        ).db
+          .collection<Entry>("events")
+          .find(
+            { time: { $gte: start, $lt: end } },
+            { projection: { _id: 0, expires: 0 } },
+          )
+          .sort({ time: -1 })
+          .limit(20001)
+          .toArray();
+  const users: Account[] = !withUsers
+    ? []
+    : local
+      ? sql()
+          .prepare("SELECT value FROM users")
+          .all()
+          .map((x) => JSON.parse(String(x.value)) as Account)
+      : await (
+          await remote()
+        ).users
+          .find(
+            {},
+            {
+              projection: {
+                name: 1,
+                created: 1,
+                lastLogin: 1,
+                operator: 1,
+                verified: 1,
+                googleId: 1,
+                logins: 1,
+                disabled: 1,
+                dailyCap: 1,
+                "materials.id": 1,
+                "papers.file": 1,
+                "questions.study.kind": 1,
+                "attempts.mode": 1,
+                "exams.date": 1,
+              },
             },
-          },
-        )
-        .limit(1000)
-        .toArray();
+          )
+          .limit(1000)
+          .toArray();
   const accounts = users.map((u: Account) => ({
     id: u._id,
     name: u.name,
@@ -260,7 +306,9 @@ export async function snapshot(a: Account, url: URL) {
     verified: !!u.verified,
     google: !!u.googleId,
     returning: (u.logins?.length || 0) > 1,
-    docs: u.materials?.length ?? 0,
+    docs:
+      (u.materials?.length ?? 0) +
+      (u.papers || []).filter((p) => p.file).length,
     generated: (u.questions || []).filter((q) => q.study).length,
     written: (u.attempts || []).filter((t) => t.mode === "written").length,
     viva: (u.attempts || []).filter((t) => t.mode === "viva").length,
@@ -284,19 +332,39 @@ export async function snapshot(a: Account, url: URL) {
         )
         .findOne({ _id: Math.floor(Date.now() / 86400000) + ":all" });
   return {
+    insights: summarize(
+      rows,
+      start,
+      end,
+      accounts.filter((x) => x.role === "Student").map((x) => x.id),
+    ),
+    truncated: rows.length > 20000,
+    accountsLimited: accounts.length === 1000,
+    entries: rows
+      .filter(
+        (e) =>
+          e.provider || !["visit", "conversion", "duration"].includes(e.target),
+      )
+      .slice(0, 20000),
+    self: { name: a.name, factor: !!a.factor, muted: !!a.muted },
+    routing: Object.fromEntries(
+      ["Teach", "Prepare"].map((k) => [
+        k,
+        cfg.config.external ? routes(cfg.config, k, "") : [],
+      ]),
+    ),
     budget: { tokens: today?.tokens ?? 0, calls: today?.calls ?? 0 },
     accounts,
     mailRemaining: Math.max(0, cfg.config.emailLimit - used),
-    entries,
-    usage: await usageSummary(),
     config: cfg.config,
     history: cfg.history,
     revision: cfg.revision,
     version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? "Unavailable",
     emailProvider: (await import("./identity")).provider() || "Unavailable",
-    routerModels: keyFor("OpenRouter")
-      ? await freeModels().catch(() => [])
-      : [],
+    routerModels:
+      url.searchParams.get("models") === "1" && keyFor("OpenRouter")
+        ? await freeModels().catch(() => [])
+        : [],
     bindings: { Groq: !!keyFor("Groq"), OpenRouter: !!keyFor("OpenRouter") },
   };
 }

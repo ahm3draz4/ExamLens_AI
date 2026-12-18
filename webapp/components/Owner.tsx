@@ -5,27 +5,53 @@ import { type Policy, initial, features, groqModels } from "../lib/policy";
 import { api, issue } from "./client";
 import { Editor } from "./Editor";
 import { ReviewDesk } from "./Reviews";
-import { Admin } from "./Admin";
+import { Security } from "./Access";
+import { Insights } from "./Insights";
+import { portal } from "../lib/portal";
+import {
+  Menu,
+  Sun,
+  Moon,
+  ExternalLink,
+  LayoutDashboard,
+  ChartLine,
+  Brain,
+  Cpu,
+  Users,
+  Star,
+  Flag,
+  BookOpen,
+  PenLine,
+  Palette,
+  Mail,
+  Sliders,
+  ShieldCheck,
+  Activity,
+  History,
+  Settings,
+} from "lucide-react";
+import { AdminSummary } from "./Admin";
 import { Landing } from "./Landing";
 import { Theme } from "./Theme";
 import type { snapshot } from "../lib/control";
 type Data = Awaited<ReturnType<typeof snapshot>>;
-const tabs = [
-  "Feedback and Reviews",
-  "Email and Authentication",
-  "Overview",
-  "Website Editor",
-  "Appearance",
-  "AI Control Center",
-  "Token Usage",
-  "Teaching Configuration",
-  "Users and Admins",
-  "Academic Content",
-  "Feature Controls",
-  "Analytics",
-  "System Health",
-  "Audit Logs",
-  "Settings",
+const icons = [
+  LayoutDashboard,
+  ChartLine,
+  Brain,
+  Cpu,
+  Users,
+  Star,
+  Flag,
+  BookOpen,
+  PenLine,
+  Palette,
+  Mail,
+  Sliders,
+  ShieldCheck,
+  Activity,
+  History,
+  Settings,
 ];
 const sections: Record<string, (keyof Policy)[]> = {
   Appearance: [
@@ -39,7 +65,7 @@ const sections: Record<string, (keyof Policy)[]> = {
     "outline",
     "layout",
   ],
-  "AI Control Center": [
+  "AI Models": [
     "external",
     "router",
     "groq",
@@ -60,7 +86,9 @@ const sections: Record<string, (keyof Policy)[]> = {
     "warning",
     "concurrent",
   ],
-  "Teaching Configuration": [
+  "Email Services": ["sender", "support", "emailLimit", "recovery"],
+  "Feature Controls": [],
+  Settings: [
     "style",
     "academic",
     "depth",
@@ -70,9 +98,6 @@ const sections: Record<string, (keyof Policy)[]> = {
     "topicPrompt",
     "rubric",
     "questions",
-  ],
-  "Email and Authentication": ["sender", "support", "emailLimit", "recovery"],
-  "Feature Controls": [
     "fileMB",
     "pages",
     "documents",
@@ -117,51 +142,74 @@ const labels: Record<string, string> = {
 };
 const day = 86400000;
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
-function Bars({ values }: { values: Record<string, number> }) {
-  const top = Math.max(1, ...Object.values(values));
-  return (
-    <div className="stack">
-      {Object.entries(values).map(([k, v]) => (
-        <div key={k}>
-          <div className="row between">
-            <span>{k}</span>
-            <b>{v}</b>
-          </div>
-          <div className="bar">
-            <div style={{ width: (100 * v) / top + "%" }} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-export function Owner() {
+export function Owner({ tab }: { tab: string }) {
+  const [collapsed, collapse] = useState(false),
+    [dark, theme] = useState(false),
+    [loading, loadingSet] = useState(true);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      collapse(
+        window.innerWidth < 900 || localStorage.getItem("oc-nav") === "1",
+      );
+      theme(localStorage.getItem("oc-theme") === "dark");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const [data, D] = useState<Data>(),
     [p, S] = useState(initial),
-    [tab, T] = useState("Overview"),
     [msg, M] = useState(""),
     [busy, B] = useState(false),
     [search, Q] = useState(""),
     [filter, F] = useState("All"),
     [start, A] = useState(() => iso(Date.now() - 6 * day)),
     [end, E] = useState(() => iso(Date.now())),
-    [by, Y] = useState("provider");
+    [refresh, reload] = useState(0);
   const url =
-    "owner?start=" + Date.parse(start) + "&end=" + (Date.parse(end) + day);
+    "owner?start=" +
+    Date.parse(start) +
+    "&end=" +
+    (Date.parse(end) + day) +
+    (tab === "AI Models" ? "&models=1" : "") +
+    "&view=" +
+    encodeURIComponent(tab);
   useEffect(() => {
     let active = true;
-    api<Data>(url)
-      .then((x) => {
-        if (active) {
-          D(x);
-          S(x.config);
-        }
-      })
-      .catch((e) => M(issue(e)));
+    const timer = setTimeout(() => {
+      if (
+        !start ||
+        !end ||
+        end < start ||
+        Date.parse(end) - Date.parse(start) >= 90 * day
+      ) {
+        M(
+          "Choose a valid range of one to 90 days. Displaying the last loaded results.",
+        );
+        loadingSet(false);
+        return;
+      }
+      loadingSet(true);
+      M("");
+      api<Data>(url)
+        .then((x) => {
+          if (active) {
+            D(x);
+            S(x.config);
+          }
+        })
+        .catch((e) => {
+          if (active) {
+            M(issue(e));
+          }
+        })
+        .finally(() => {
+          if (active) loadingSet(false);
+        });
+    }, 125);
     return () => {
+      clearTimeout(timer);
       active = false;
     };
-  }, [url]);
+  }, [url, refresh, start, end]);
   async function commit(body: object) {
     if (
       !confirm(
@@ -188,41 +236,30 @@ export function Owner() {
   }
   const users = data?.accounts ?? [],
     events = data?.entries ?? [],
-    ai = events.filter((e) => e.provider),
-    ops = events.filter((e) => !e.provider && e.target !== "visit"),
-    visits = events.filter((e) => e.target === "visit");
-  const students = users.filter((u) => u.role === "Student");
-  const total = (k: "docs" | "generated" | "written" | "viva" | "exams") =>
-    users.reduce((s, u) => s + u[k], 0);
-  const within = (n?: number) =>
-    !!n && n >= Date.parse(start) && n < Date.parse(end) + day;
+    ops = events.filter((e) => !e.provider);
   const time = (ms?: number) =>
     ms ? new Date(ms).toLocaleString() : "Unavailable";
-  const input = ai.reduce((n, e) => n + (e.input ?? 0), 0),
-    output = ai.reduce((n, e) => n + (e.output ?? 0), 0);
-  const groups: Record<string, number> = {};
-  for (const e of ai) {
-    const k =
-      by === "day"
-        ? iso(e.time)
-        : e[by as "provider" | "action" | "actor" | "model"] || "Unknown";
-    groups[k] =
-      (groups[k] ?? 0) +
-      (tab === "Token Usage" ? (e.input ?? 0) + (e.output ?? 0) : 1);
-  }
-  async function test(endpoint: string) {
+  async function test(endpoint: string, provider?: string) {
     B(true);
     try {
       const result = await api<{ provider?: string; reason?: string }>(
         "owner/" + endpoint,
-        endpoint === "probe" ? {} : undefined,
+        endpoint === "probe" ? { provider } : undefined,
       );
+      if (endpoint === "probe") D(await api<Data>(url));
       M(
         endpoint === "probe"
           ? result.provider +
               " · " +
               (result.reason || "Synthetic request completed")
-          : JSON.stringify(result),
+          : Object.entries(result)
+              .map(
+                ([k, v]) =>
+                  k +
+                  " · " +
+                  (typeof v === "boolean" ? (v ? "online" : "unreachable") : v),
+              )
+              .join(" / "),
       );
     } catch (e) {
       M(issue(e));
@@ -231,40 +268,102 @@ export function Owner() {
     }
   }
   return (
-    <main className="ownerShell lens">
-      <aside className="stack">
-        <Link href="/dashboard">← My workspace</Link>
-        <h2>Owner Control Center</h2>
+    <main
+      className={
+        "ownerShell lens oc" +
+        (collapsed ? " folded" : "") +
+        (dark ? " nightPortal" : "")
+      }
+    >
+      <aside>
+        <div className="ocBrand">
+          <span>EL</span>
+          {!collapsed && "ExamLens AI"}
+        </div>
         <nav aria-label="Owner controls">
-          {tabs.map((t) => (
-            <button
-              className={t === tab ? "btn" : "plain"}
-              key={t}
-              onClick={() => {
-                T(t);
-                M("");
-              }}
-            >
-              {t}
-            </button>
-          ))}
+          {Object.entries(portal).map(([slug, t], i) => {
+            const Icon = icons[i];
+            return (
+              <Link
+                prefetch={false}
+                href={slug === "overview" ? "/owner" : "/owner/" + slug}
+                key={slug}
+                title={t}
+                aria-label={t}
+                aria-current={tab === t ? "page" : undefined}
+              >
+                <Icon size={17} />
+                {!collapsed && t}
+              </Link>
+            );
+          })}
         </nav>
       </aside>
       <section className="stack">
+        <header className="ocTop">
+          <button
+            aria-label="Toggle navigation"
+            aria-expanded={!collapsed}
+            onClick={() => {
+              localStorage.setItem("oc-nav", collapsed ? "0" : "1");
+              collapse(!collapsed);
+            }}
+          >
+            <Menu size={22} />
+          </button>
+          <strong>Owner Control Center</strong>
+          <Link href="/" target="_blank" rel="noopener">
+            View Website <ExternalLink size={15} />
+          </Link>
+          <button
+            aria-label="Toggle color theme"
+            onClick={() => {
+              localStorage.setItem("oc-theme", dark ? "light" : "dark");
+              theme(!dark);
+            }}
+          >
+            {dark ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+          <details>
+            <summary>{data?.self.name || "Owner"}</summary>
+            <div className="panel stack">
+              <Link href="/owner/security">Security</Link>
+              <Link href="/owner/settings">Settings</Link>
+              <button
+                onClick={async () => {
+                  try {
+                    await api("auth/logout", {});
+                    location.replace("/login");
+                  } catch (e) {
+                    M(issue(e));
+                  }
+                }}
+              >
+                Log out
+              </button>
+            </div>
+          </details>
+        </header>
         <h1>{tab}</h1>
         <div role="status">
-          {msg || (!data ? "Loading controls…" : busy ? "Applying…" : "")}
+          {msg || (loading ? "Loading controls…" : busy ? "Applying…" : "")}
         </div>
+        {!data && !loading && (
+          <button className="plain" onClick={() => reload(refresh + 1)}>
+            Retry
+          </button>
+        )}
         {data && (
           <>
             {[
-              "Feedback and Reviews",
-              "Email and Authentication",
               "Overview",
               "Analytics",
+              "AI Models",
               "Token Usage",
               "Audit Logs",
-              "System Health",
+              "Visitor Feedback",
+              "Academic Issues",
+              "Email Services",
             ].includes(tab) && (
               <div className="row">
                 {[1, 7, 30].map((n) => (
@@ -295,197 +394,29 @@ export function Owner() {
                     onChange={(e) => E(e.target.value)}
                   />
                 </label>
+                <button className="plain" onClick={() => reload(refresh + 1)}>
+                  Refresh
+                </button>
               </div>
             )}
-            {tab === "Overview" && (
-              <>
-                <p>
-                  Current records · up to 1,000 accounts. Activity uses last
-                  recorded login. Dates before tracking began are unavailable.
-                </p>
-                <div className="metrics">
-                  {Object.entries({
-                    Students: students.length,
-                    Admins: users.filter((u) => u.role === "Admin").length,
-                    "Recent sign-ins": students.filter((u) => within(u.last))
-                      .length,
-                    "New accounts": users.filter((u) => within(u.created))
-                      .length,
-                  }).map(([k, v]) => (
-                    <div className="panel" key={k}>
-                      {k}
-                      <strong>{v}</strong>
-                    </div>
-                  ))}
-                </div>
-                <section className="panel stack">
-                  <h2>Saved learning activity</h2>
-                  <Bars
-                    values={{
-                      "Study documents": total("docs"),
-                      "Past papers": data.usage.papers,
-                      "Generated questions": total("generated"),
-                      "Written answers": total("written"),
-                      "Viva answers": total("viva"),
-                      "Mock and quiz results": total("exams"),
-                    }}
-                  />
-                </section>
-              </>
+            {(data.truncated || data.accountsLimited) && (
+              <strong role="alert">
+                Partial data. Up to 20,000 events and 1,000 accounts. Narrow the
+                date range.
+              </strong>
             )}
-            {[
-              "Feedback and Reviews",
-              "Email and Authentication",
-              "Overview",
-              "Analytics",
-              "AI Control Center",
-              "Token Usage",
-              "System Health",
-            ].includes(tab) && (
-              <section className="panel stack">
-                <h2>Application telemetry</h2>
+            {!loading && (
+              <Insights data={data} tab={tab} start={start} end={end} />
+            )}
+            {tab === "Security" && (
+              <>
+                <Security active={data.self.factor} />
                 <p>
-                  {visits.length} recorded page views ·{" "}
-                  {new Set(visits.map((e) => e.actor)).size} browser tab
-                  sessions ·{" "}
-                  {visits.filter((e) => e.result.startsWith("small")).length}{" "}
-                  small screen ·{" "}
-                  {visits.filter((e) => e.result.startsWith("large")).length}{" "}
-                  large screen ·{" "}
-                  {visits.filter((e) => e.result.endsWith("external")).length}{" "}
-                  external referrals
+                  Only your account can manage this portal. After enrollment,
+                  confirm sensitive changes every ten minutes. A new login ends
+                  your previous session.
                 </p>
-                <p>
-                  Unique people, conversion and duration unavailable.
-                  First-party counts can include automation.
-                </p>
-                {Array.from(new Set(visits.map((e) => e.action))).map((k) => (
-                  <div key={k}>
-                    {k}{" "}
-                    <meter
-                      value={visits.filter((e) => e.action === k).length}
-                      max={visits.length}
-                    />{" "}
-                    {visits.filter((e) => e.action === k).length}
-                  </div>
-                ))}
-                <p>
-                  Student snapshot · {students.filter((u) => u.verified).length}
-                  /{students.length} verified ·{" "}
-                  {students.filter((u) => u.google).length} Google ·{" "}
-                  {students.filter((u) => !u.google).length} password ·{" "}
-                  {students.filter((u) => u.returning).length} with multiple
-                  recorded sign-ins
-                </p>
-                <p>
-                  {ai.filter((e) => e.result === "HTTP 429").length} recorded AI
-                  rate limits · {data.mailRemaining} daily email reservations
-                  remaining
-                </p>
-                <p>
-                  Today (UTC) · {data.budget.calls}/{data.config.requests}{" "}
-                  requests and {data.budget.tokens}/{data.config.tokens} tokens
-                  reserved. Reservations include failed attempts and can exceed
-                  reported consumption.
-                </p>
-                {100 *
-                  Math.max(
-                    data.budget.calls / data.config.requests,
-                    data.budget.tokens / data.config.tokens,
-                  ) >=
-                  data.config.warning && (
-                  <strong role="alert">
-                    Daily AI budget warning threshold reached.
-                  </strong>
-                )}
-                <small>
-                  Up to 2,000 recent events · 90-day retention. External tokens
-                  come from API responses. Provider-wide quotas, storage bytes
-                  and complete historical sessions are unavailable.
-                </small>
-                <p>
-                  {ai.length} recorded calls ·{" "}
-                  {ai.length
-                    ? Math.round(
-                        (ai.filter((e) => e.result === "success").length /
-                          ai.length) *
-                          100,
-                      ) +
-                      "% success · " +
-                      Math.round(
-                        ai.reduce((s, e) => s + (e.ms ?? 0), 0) / ai.length,
-                      ) +
-                      " ms mean"
-                    : "No recent calls"}{" "}
-                  · {ai.filter((e) => e.cache).length} cache hits
-                </p>
-                <p>
-                  {ai.some((e) => e.input !== undefined)
-                    ? input + " input / " + output + " output tokens"
-                    : "No provider token counts available"}
-                </p>
-                <p>
-                  {ai.filter((e) => e.fallback && !e.cache).length} fallback
-                  requests. Gemini disabled. OpenRouter requires a zero-price
-                  catalog match and disallows paid routing.
-                </p>
-                {["ExamLens", "OpenRouter", "Groq"].map((provider) => (
-                  <div key={provider} className="line">
-                    {provider} ·{" "}
-                    {provider === "ExamLens"
-                      ? "Core service"
-                      : data.bindings[provider as "OpenRouter" | "Groq"]
-                        ? "Binding detected"
-                        : "No confirmed free binding"}{" "}
-                    ·{" "}
-                    {
-                      ai.filter((e) => e.provider === provider && !e.cache)
-                        .length
-                    }{" "}
-                    requests ·{" "}
-                    {
-                      ai.filter(
-                        (e) =>
-                          e.provider === provider && e.result !== "success",
-                      ).length
-                    }{" "}
-                    errors ·{" "}
-                    {ai
-                      .filter((e) => e.provider === provider)
-                      .reduce(
-                        (n, e) => n + (e.input || 0) + (e.output || 0),
-                        0,
-                      )}{" "}
-                    reported tokens · Last success{" "}
-                    {time(
-                      ai.find(
-                        (e) =>
-                          e.provider === provider && e.result === "success",
-                      )?.time,
-                    )}
-                  </div>
-                ))}
-                <label>
-                  Group {tab === "Token Usage" ? "reported tokens" : "requests"}{" "}
-                  by
-                  <select value={by} onChange={(e) => Y(e.target.value)}>
-                    {["provider", "model", "action", "actor", "day"].map(
-                      (x) => (
-                        <option key={x}>{x}</option>
-                      ),
-                    )}
-                  </select>
-                </label>
-                <Bars values={groups} />
-                {ai
-                  .filter((e) => e.result !== "success")
-                  .slice(0, 8)
-                  .map((e, i) => (
-                    <small key={i}>
-                      {time(e.time)} · {e.action} · {e.result}
-                    </small>
-                  ))}
-              </section>
+              </>
             )}
             {tab === "System Health" && (
               <section className="panel stack">
@@ -499,16 +430,28 @@ export function Owner() {
                 </button>
               </section>
             )}
-            {tab === "AI Control Center" && (
-              <button
-                className="plain"
-                disabled={busy}
-                onClick={() => test("probe")}
-              >
-                Run synthetic provider check
-              </button>
+            {tab === "AI Models" && (
+              <div className="row">
+                {(["Groq", "OpenRouter"] as const).map((k) => (
+                  <button
+                    className="btn"
+                    key={k}
+                    disabled={
+                      busy ||
+                      !data.bindings[k] ||
+                      !data.config.external ||
+                      !(k === "Groq"
+                        ? data.config.groq
+                        : data.config.router && data.config.routerModel)
+                    }
+                    onClick={() => test("probe", k)}
+                  >
+                    Test {k}
+                  </button>
+                ))}
+              </div>
             )}
-            {tab === "Users and Admins" && (
+            {tab === "Users and Administrators" && (
               <>
                 <div className="row">
                   <input
@@ -607,16 +550,22 @@ export function Owner() {
                   ))}
               </>
             )}
-            {(tab === "Overview" || tab === "Feedback and Reviews") && (
+            {[
+              "Overview",
+              "Analytics",
+              "Visitor Feedback",
+              "Academic Issues",
+            ].includes(tab) && (
               <ReviewDesk
                 start={start}
                 end={end}
-                summary={tab === "Overview"}
+                summary={["Overview", "Analytics"].includes(tab)}
+                academic={tab === "Academic Issues"}
               />
             )}
             {tab === "Website Editor" && <Editor owner />}
-            {tab === "Academic Content" && <Admin />}
-            {tab === "Email and Authentication" && (
+            {tab === "Academic Content" && <AdminSummary />}
+            {tab === "Email Services" && (
               <section className="panel stack">
                 <h2>{data.emailProvider}</h2>
                 <p>
@@ -651,6 +600,38 @@ export function Owner() {
                 </button>
               </section>
             )}
+            {tab === "Settings" && (
+              <section className="panel stack">
+                <h2>ExamLens AI</h2>
+                <p>
+                  Production settings ·{" "}
+                  {typeof location !== "undefined" ? location.hostname : ""} ·
+                  Revision {data.revision}
+                </p>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={!data.self.muted}
+                    onChange={async (e) => {
+                      try {
+                        await api("organize", {
+                          op: "mute",
+                          value: !e.target.checked,
+                        });
+                        D({
+                          ...data,
+                          self: { ...data.self, muted: !data.self.muted },
+                        });
+                        M("Notification preference saved.");
+                      } catch (e) {
+                        M(issue(e));
+                      }
+                    }}
+                  />{" "}
+                  Receive account notifications
+                </label>
+              </section>
+            )}
             {sections[tab] && (
               <fieldset className="stack panel" disabled={busy}>
                 <legend>Live settings</legend>
@@ -665,13 +646,19 @@ export function Owner() {
                         {k === "routerModel" ? (
                           <select
                             value={p.routerModel}
-                            disabled={!data.routerModels.length}
+                            disabled={
+                              !data.routerModels.length && !p.routerModel
+                            }
                             onChange={(e) => set(e.target.value)}
                           >
                             <option value="">No free model selected</option>
-                            {data.routerModels.map((model) => (
-                              <option key={model}>{model}</option>
-                            ))}
+                            {Array.from(
+                              new Set([...data.routerModels, p.routerModel]),
+                            )
+                              .filter(Boolean)
+                              .map((model) => (
+                                <option key={model}>{model}</option>
+                              ))}
                           </select>
                         ) : typeof v === "boolean" ? (
                           <input
@@ -711,7 +698,7 @@ export function Owner() {
                     );
                   })}
                 </div>
-                {tab === "Teaching Configuration" && (
+                {tab === "Settings" && (
                   <>
                     <h3>Relative evidence weights</h3>
                     {(
@@ -735,25 +722,29 @@ export function Owner() {
                     ))}
                   </>
                 )}
-                {tab === "Feature Controls" && (
+                {["Feature Controls", "Settings"].includes(tab) && (
                   <div className="lensGrid">
-                    {features.map((f) => (
-                      <label key={f}>
-                        <input
-                          type="checkbox"
-                          checked={!p.disabled.includes(f)}
-                          onChange={(e) =>
-                            S({
-                              ...p,
-                              disabled: e.target.checked
-                                ? p.disabled.filter((v) => v !== f)
-                                : [...p.disabled, f],
-                            })
-                          }
-                        />{" "}
-                        Enable {f}
-                      </label>
-                    ))}
+                    {features
+                      .filter(
+                        (f) => (f === "registration") === (tab === "Settings"),
+                      )
+                      .map((f) => (
+                        <label key={f}>
+                          <input
+                            type="checkbox"
+                            checked={!p.disabled.includes(f)}
+                            onChange={(e) =>
+                              S({
+                                ...p,
+                                disabled: e.target.checked
+                                  ? p.disabled.filter((v) => v !== f)
+                                  : [...p.disabled, f],
+                              })
+                            }
+                          />{" "}
+                          Enable {f}
+                        </label>
+                      ))}
                   </div>
                 )}
                 {tab === "Appearance" && (
@@ -811,16 +802,27 @@ export function Owner() {
                   <button className="plain" onClick={() => S(data.config)}>
                     Discard edits
                   </button>
-                  <button className="plain" onClick={() => S(initial)}>
-                    Load defaults
+                  <button
+                    className="plain"
+                    onClick={() =>
+                      S({
+                        ...p,
+                        ...Object.fromEntries(
+                          sections[tab].map((k) => [k, initial[k]]),
+                        ),
+                      })
+                    }
+                  >
+                    Reset fields
                   </button>
                 </div>
               </fieldset>
             )}
-            {["Audit Logs", "Overview"].includes(tab) && (
+            {tab === "Overview" && (
               <section className="panel stack">
-                <h2>Administrative activity</h2>
-                {ops.slice(0, tab === "Overview" ? 5 : 2000).map((e, i) => (
+                <h2>Recent activity</h2>
+                {!ops.length && <p>No activity in this range.</p>}
+                {ops.slice(0, 5).map((e, i) => (
                   <div key={i} className="line">
                     {time(e.time)} · {e.action} · {e.target} · {e.result}
                     <br />
@@ -839,10 +841,6 @@ export function Owner() {
                       JSON.stringify(
                         {
                           config: data.config,
-                          totals: data.usage,
-                          requests: ai.length,
-                          input,
-                          output,
                         },
                         null,
                         2,
@@ -850,7 +848,7 @@ export function Owner() {
                     )
                   }
                 >
-                  Export configuration and totals
+                  Export configuration
                 </a>
                 <h2>Configuration history</h2>
                 <p>Current version {data.revision}</p>

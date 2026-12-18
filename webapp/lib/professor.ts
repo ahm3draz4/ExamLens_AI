@@ -152,15 +152,12 @@ export async function teach(a: Account, p: Policy, raw: unknown) {
         },
       ]
     : action === "Topic"
-      ? topicRows
-          .slice(0, 4)
-          .map((q) => ({
-            name:
-              a.papers.find((x) => x.id === q.paperId)?.title || "Past paper",
-            chapter: q.topic,
-            page: q.page || 0,
-            quote: q.text.slice(0, 800),
-          }))
+      ? topicRows.slice(0, 4).map((q) => ({
+          name: a.papers.find((x) => x.id === q.paperId)?.title || "Past paper",
+          chapter: q.topic,
+          page: q.page || 0,
+          quote: q.text.slice(0, 800),
+        }))
       : probe
         ? [
             {
@@ -272,12 +269,12 @@ export async function teach(a: Account, p: Policy, raw: unknown) {
       actor: a._id,
       provider,
       model,
-      action: action,
+      action: probe ? "Connection test" : action,
       target: "generation",
       fallback: index > 0,
     };
     const hit = memo.get(hash);
-    if (hit && hit.until > Date.now()) {
+    if (!probe && hit && hit.until > Date.now()) {
       await record({
         ...event,
         cache: true,
@@ -326,6 +323,7 @@ export async function teach(a: Account, p: Policy, raw: unknown) {
     } catch (err) {
       await record({
         ...event,
+        blocked: !release,
         input,
         output,
         cache: false,

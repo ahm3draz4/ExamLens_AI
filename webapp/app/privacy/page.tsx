@@ -51,6 +51,14 @@ export default function Privacy() {
           material identifiers, question counts and reports you submit. Keep
           sensitive information out of issue reports.
         </p>
+        <h2>Traffic and usage</h2>
+        <p>
+          We measure page visits, visible time and registration conversion using
+          a random first-party browser identifier that expires after 90 days and
+          a short-lived registration cookie. Do Not Track disables this traffic
+          measurement. We keep feature counts and service activity for up to 90
+          days.
+        </p>
         <h2>Feedback and privacy</h2>
         <p>
           Feedback can be anonymous. Signed-in reports link to your account. The
@@ -61,11 +69,10 @@ export default function Privacy() {
           identity checks. Never send a password or code.
         </p>
         <p>
-          First-party page counts use a random tab identifier, page path, broad
-          referral source and screen size. No fingerprinting. Usage events
-          expire after 90 days. Do Not Track disables page counts. Where
-          configured, Google supplies verified identity and the email provider
-          processes transactional messages.
+          We store a random tab identifier, page path, broad referral source and
+          screen size without fingerprinting. Where configured, Google supplies
+          verified identity and the email provider processes transactional
+          messages.
         </p>
         <h2>Terms of use</h2>
         <p>

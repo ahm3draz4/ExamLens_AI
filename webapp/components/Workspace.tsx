@@ -179,9 +179,6 @@ export function Workspace({ section }: { section: string }) {
           </button>
         </div>
         <nav aria-label="Student workspace">
-          {user.role === "owner" && (
-            <Link href="/owner">Owner Control Center</Link>
-          )}
           {[0, 14, 1, 2, 3, 10, 11, 4, 5, 6, 12, 13, 7, 8, 9].map((i) => {
             const route = nav[i];
             if (route === "admin" && user.role === "student") return null;

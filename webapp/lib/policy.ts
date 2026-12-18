@@ -52,6 +52,7 @@ export const schema = z
     primary: z.enum(["Groq", "OpenRouter"]),
     groq: z.boolean(),
     router: z.boolean(),
+    routerChosen: z.boolean().optional(),
     fallback: z.boolean(),
     routerModel: z
       .string()

@@ -82,5 +82,49 @@
       "feedback": "Queues use FIFO, removing the oldest item first. Example: Enqueue A then B; dequeue returns A.",
       "quote": "A queue removes the first item added."
     }
+  },
+  {
+    "provider": "OpenRouter",
+    "model": "google/gemma-4-31b-it:free",
+    "status": 429,
+    "ms": 138,
+    "utc": "2026-12-18T13:25:59.751158+00:00",
+    "error": 429
+  },
+  {
+    "provider": "OpenRouter",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "status": 404,
+    "ms": 77,
+    "utc": "2026-12-18T13:26:00.003615+00:00",
+    "error": 404
+  },
+  {
+    "provider": "OpenRouter",
+    "model": "z-ai/glm-5.3:free",
+    "status": 200,
+    "ms": 12010,
+    "utc": "2026-12-18T13:26:42.513572+00:00",
+    "tokens": 1000,
+    "checks": {
+      "reasoning": true,
+      "math": true,
+      "generation": true,
+      "feedback": true
+    },
+    "synthetic": {
+      "reason": "Queue is FIFO: A was added first, so A is removed first. Stack is LIFO: B was pushed last, so B is popped first.",
+      "removed": [
+        "A",
+        "B"
+      ],
+      "speed": 12.5,
+      "work": "150 m \u00f7 12 s = 12.5 m/s",
+      "question": "Which data structure uses LIFO: a queue or a stack?",
+      "answer": "Stack",
+      "verdict": "incorrect",
+      "feedback": "A queue removes the oldest item first (FIFO), not the newest. Example: enqueue A then B; dequeue returns A, not B. Only a stack removes the newest item first (LIFO).",
+      "quote": "A queue removes the first item added."
+    }
   }
 ]

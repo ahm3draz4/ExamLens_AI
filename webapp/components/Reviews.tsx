@@ -17,6 +17,7 @@ export function Feedback({
   const [msg, M] = useState(""),
     [busy, B] = useState(false),
     [done, D] = useState(false);
+  if (page === "/owner" || page.startsWith("/owner/")) return null;
   return (
     <>
       <button
@@ -161,10 +162,12 @@ export function Feedback({
   );
 }
 export function ReviewDesk({
+  academic = false,
   summary,
   start,
   end,
 }: {
+  academic?: boolean;
   summary: boolean;
   start: string;
   end: string;
@@ -192,6 +195,7 @@ export function ReviewDesk({
   }, []);
   const list = rows.filter(
     (r) =>
+      (summary || academic === "question" in r.data) &&
       !r.data.test &&
       r.time >= Date.parse(start) &&
       r.time < Date.parse(end) + 86400000,
@@ -257,30 +261,52 @@ export function ReviewDesk({
   }
   return (
     <section className="stack panel">
-      <h2>Feedback and reviews</h2>
-      <p>
-        Latest 1,000 submissions · excludes test records. {rated.length} ratings
-        · average{" "}
-        {rated.length
-          ? (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(2)
-          : "—"}{" "}
-        · {rated.filter((x) => x >= 4).length} positive ·{" "}
-        {rated.filter((x) => x <= 2).length} negative ·{" "}
-        {active.length - rated.length} academic reports ·{" "}
-        {active.filter((r) => r.state !== "Resolved").length} open
-      </p>
-      <div className="row">
-        {[1, 2, 3, 4, 5].map((n) => (
-          <span key={n}>
-            {n} ★{" "}
-            <meter
-              max={rated.length || 1}
-              value={rated.filter((x) => x === n).length}
-            />{" "}
-            {rated.filter((x) => x === n).length}
-          </span>
-        ))}
-      </div>
+      <h2>
+        {summary
+          ? "Satisfaction and open reports"
+          : academic
+            ? "Academic reports"
+            : "Visitor ratings"}
+      </h2>
+      {academic ? (
+        <p>
+          {active.filter((r) => r.state !== "Resolved").length} unresolved
+          academic issues
+        </p>
+      ) : (
+        <>
+          {" "}
+          <p>
+            Latest 1,000 submissions · excludes test records. {rated.length}{" "}
+            ratings · average{" "}
+            {rated.length
+              ? (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(2)
+              : "Unavailable"}{" "}
+            · {rated.filter((x) => x >= 4).length} positive ·{" "}
+            {rated.filter((x) => x <= 2).length} negative ·{" "}
+            {active.length - rated.length} academic reports ·{" "}
+            {
+              active.filter(
+                (r) =>
+                  r.state !== "Resolved" && (!summary || "question" in r.data),
+              ).length
+            }{" "}
+            open
+          </p>
+          <div className="row">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <span key={n}>
+                {n} ★{" "}
+                <meter
+                  max={rated.length || 1}
+                  value={rated.filter((x) => x === n).length}
+                />{" "}
+                {rated.filter((x) => x === n).length}
+              </span>
+            ))}
+          </div>
+        </>
+      )}
       <div className="row">{tally((r) => r.data.category)}</div>
       <p role="status">{msg}</p>
       {!summary && (
@@ -302,7 +328,7 @@ export function ReviewDesk({
             </select>
             <select aria-label="Category" onChange={(e) => C(e.target.value)}>
               <option value="">All categories</option>
-              {[...categories, ...problems].map((x) => (
+              {(academic ? problems : categories).map((x) => (
                 <option key={x}>{x}</option>
               ))}
             </select>

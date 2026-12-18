@@ -100,7 +100,7 @@ function setup() {
     {
       "./auth": { isOwner: () => true },
       "./core": core,
-      "./notes": {},
+      "./notes": moduleUnderTest("notes", {}),
       "./providers": providers,
       "./control": {
         available: () => {},
@@ -114,14 +114,27 @@ function setup() {
     globals,
   );
   const ask = (consent, query = "Find speed") =>
-    teach({ _id: "private-student-id" }, policy, {
-      material: "",
-      probe: true,
-      action: "Ask",
-      query,
-      level: "Beginner",
-      consent,
-    });
+    teach(
+      {
+        _id: "private-student-id",
+        materials: [
+          {
+            id: "a",
+            name: "Synthetic",
+            subjectId: "b",
+            pages: ["Speed equals distance divided by time."],
+          },
+        ],
+      },
+      policy,
+      {
+        material: "a",
+        action: "Ask",
+        query,
+        level: "Beginner",
+        consent,
+      },
+    );
   return {
     ask,
     env,
@@ -152,7 +165,10 @@ test("consent, citation rejection, fallback, token counts, cache and rate limits
   await ask(true);
   assert.ok(events.at(-1).cache);
   deny();
-  assert.equal((await ask(true, "Other request")).provider, "Local retrieval");
+  assert.equal(
+    (await ask(true, "Other speed request")).provider,
+    "Local retrieval",
+  );
   assert.equal(events.at(-1).result, "HTTP 429");
   assert.equal(calls.length, 2);
 });
@@ -191,6 +207,7 @@ test("free Groq only, task selection and saved shutdown", async () => {
       "./auth": {},
       "./core": { local: false },
       "./providers": providers,
+      "./insights": moduleUnderTest("insights", {}),
       "./policy": moduleUnderTest("policy", {}),
       "./store": {
         remote: async () => ({
@@ -216,21 +233,68 @@ test("StudyLens selects new questions and excludes previously saved text", async
     "./store": { reserve() {}, save() {} },
     "./identity": { notify() {} },
     "./control": { settings: () => ({ questions: 10 }), available() {} },
-    "./ai": { classify: rows => ({ items: rows.map(() => ({ unsupported: true })) }) },
-    "./storage": {}, "./site": {}, "./request": {},
+    "./ai": {
+      classify: (rows) => ({ items: rows.map(() => ({ unsupported: true })) }),
+    },
+    "./storage": {},
+    "./site": {},
+    "./request": {},
   });
   const learner = {
     questions: [],
-    materials: [{
-      id: "guide", name: "Structures.pdf", subjectId: "cs",
-      pages: ["A stack is a last-in first-out structure. A queue is a first-in first-out structure."],
-    }],
+    materials: [
+      {
+        id: "guide",
+        name: "Structures.pdf",
+        subjectId: "cs",
+        pages: [
+          "A stack is a last-in first-out structure. A queue is a first-in first-out structure.",
+        ],
+      },
+    ],
   };
-  const generate = () => study(learner, "POST", "guide", () => ({
-    op: "generate", types: ["Definition"], level: "Easy", chapter: "", count: 1,
-  }));
+  const generate = () =>
+    study(learner, "POST", "guide", () => ({
+      op: "generate",
+      types: ["Definition"],
+      level: "Easy",
+      chapter: "",
+      count: 1,
+    }));
   assert.equal((await generate()).count, 1);
   assert.equal((await generate()).count, 1);
-  assert.equal(new Set(learner.questions.map(q => q.text)).size, 2);
+  assert.equal(new Set(learner.questions.map((q) => q.text)).size, 2);
   await assert.rejects(generate, { status: 422 });
+});
+test("analytics separates sessions, browsers, conversion, activity and unavailable measurements", () => {
+  const { summarize } = moduleUnderTest("insights", {});
+  const hit = {
+    time: 20,
+    actor: "a",
+    browser: "b",
+    target: "visit",
+    action: "/",
+    result: "small direct",
+  };
+  const rows = [
+    hit,
+    { ...hit, actor: "c" },
+    { ...hit, time: 50, browser: "ignored" },
+    { ...hit, target: "conversion", actor: "b" },
+    { ...hit, target: "duration", ms: 1500 },
+    { ...hit, target: "learning", action: "Generated questions", count: 6 },
+  ];
+  const v = summarize(rows, 10, 50, ["a"]);
+  assert.equal(v.views, 2);
+  assert.equal(v.visitors, 1);
+  assert.equal(v.returning, 1);
+  assert.equal(v.seconds, 1.5);
+  assert.equal(v.active, 1);
+  assert.equal(v.generated, 6);
+  assert.equal(v.conversion, 100);
+  assert.equal(summarize([], 10, 50, []).conversion, null);
+  assert.equal(
+    summarize([{ ...hit, browser: undefined }], 10, 50, []).visitors,
+    null,
+  );
 });

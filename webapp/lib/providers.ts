@@ -10,7 +10,11 @@ export function keyFor(service: Service) {
       ? key
       : undefined;
   }
-  return process.env.OPENROUTER_API_KEY || undefined;
+  return (
+    process.env.OPENROUTER_API_KEY ||
+    process.env.Openrouter_API_Key ||
+    undefined
+  );
 }
 export function routes(p: Policy, action: string, query: string) {
   const quick =
@@ -52,7 +56,7 @@ export async function freeModels() {
     .filter(
       (r: { id: string; pricing?: Record<string, string> }) =>
         typeof r.id === "string" &&
-        r.id.endsWith(":free") &&
+        /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+:free$/.test(r.id) &&
         r.pricing &&
         ["prompt", "completion"].every((k) =>
           /^0(?:\.0+)?$/.test(String(r.pricing?.[k])),

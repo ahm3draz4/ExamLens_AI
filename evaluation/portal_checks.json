@@ -1,0 +1,34 @@
+{
+  "Anonymous Owner API denied": true,
+  "Anonymous Owner route redirects to login": true,
+  "Page view stored": true,
+  "First party conversion cookie": true,
+  "Visible time stored": true,
+  "Student role": true,
+  "Student has no Owner navigation": true,
+  "owner denies student": true,
+  "owner/analytics denies student": true,
+  "owner/tokens denies student": true,
+  "owner/settings denies student": true,
+  "owner API denied": true,
+  "owner/health API denied": true,
+  "owner/reviews API denied": true,
+  "Student configuration write denied": true,
+  "Registration still closed": true,
+  "utc": "2026-12-18T13:35:06.320080+00:00",
+  "Student stats returned external policy enabled": true,
+  "local_only": {
+    "role": "synthetic Owner with isolated SQLite",
+    "routes_opened": 16,
+    "mobile_width": 390,
+    "save_restore_and_audit": true,
+    "analytics_readback": true,
+    "logout_revocation": true,
+    "unit_tests_passed": 8
+  },
+  "unverified": [
+    "Personal production Owner session",
+    "Live Owner configuration writes",
+    "Automatic provider failover in production"
+  ]
+}

@@ -1,0 +1,272 @@
+.ownerShell.oc {
+  --ink: #142a32;
+  --paper: #f4f7fa;
+  --line: #dce4ea;
+  --surface: white;
+  --signal: #067261;
+  --muted: #526673;
+  --radius: 10px;
+  --serif: "DM Sans Variable", sans-serif;
+  font:
+    14px/1.55 "DM Sans Variable",
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  max-width: none;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+}
+.oc.nightPortal {
+  --paper: #0d1822;
+  --ink: #eaf4fc;
+  --surface: #162733;
+  --line: #364a58;
+  --muted: #b4c7d5;
+  --signal: #60dec0;
+  color-scheme: dark;
+}
+.themed.night:has(.oc) {
+  filter: none;
+}
+.oc.folded {
+  grid-template-columns: 74px minmax(0, 1fr);
+}
+.oc > aside {
+  background: #102a32;
+  padding: 16px 12px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+  border: 0;
+  color: #e4f1f5;
+}
+.ocBrand,
+.oc > aside nav a,
+.ocTop,
+.ocTop a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.ocBrand {
+  padding: 2px 8px 22px;
+  font-size: 18px;
+  font-weight: 750;
+  color: white;
+}
+.ocBrand span {
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #8eefd1;
+  color: #132f37;
+  height: 34px;
+  width: 34px;
+  font-size: 14px;
+}
+.oc > aside nav {
+  display: grid;
+  gap: 4px;
+}
+.oc > aside nav a {
+  padding: 10px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 550;
+  font-size: 13px;
+}
+.oc > aside nav a:hover,
+.oc > aside nav a[aria-current] {
+  background: #23514f;
+  color: #aaf6dd;
+}
+.oc > aside nav a:nth-child(5),
+.oc > aside nav a:nth-child(9),
+.oc > aside nav a:nth-child(13) {
+  margin-top: 10px;
+}
+.oc.folded > aside nav a {
+  justify-content: center;
+}
+.oc > section {
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 50px) 60px;
+  gap: 18px;
+}
+.ocTop {
+  min-height: 68px;
+  border-bottom: 1px solid var(--line);
+  gap: 18px;
+}
+.ocTop > a {
+  margin-left: auto;
+  color: var(--signal);
+  text-decoration: none;
+  font-weight: 650;
+  gap: 5px;
+}
+.ocTop details {
+  position: relative;
+}
+.ocTop details .panel {
+  position: absolute;
+  right: 0;
+  z-index: 3;
+  width: 160px;
+  top: 100%;
+  box-shadow: 0 10px 26px #0002;
+}
+.ocTop button {
+  display: flex;
+}
+.oc h1,
+.oc h2,
+.oc h3 {
+  margin: 0;
+  color: inherit;
+  letter-spacing: -0.03em;
+}
+.oc h1 {
+  font-size: clamp(26px, 3vw, 36px);
+}
+.oc h2 {
+  font-size: 18px;
+}
+.oc p,
+.oc small,
+.ocCards span {
+  color: var(--muted);
+}
+.oc small {
+  font-size: 13px;
+}
+.oc .panel,
+.ocCards > div {
+  padding: 19px;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 3px #13394e04;
+}
+.oc input,
+.oc select,
+.oc textarea {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  max-width: 100%;
+  accent-color: var(--signal);
+}
+.oc .btn {
+  background: #096759;
+  color: white;
+}
+.oc .plain {
+  color: var(--signal);
+}
+.ocCards,
+.ocPair {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.ocPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ocCards strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+.ocCards span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ocBar {
+  background: var(--line);
+  height: 8px;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+.ocBar i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--signal);
+}
+.oc table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+.oc th,
+.oc td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.oc th {
+  color: var(--muted);
+  font-size: 13px;
+}
+.oc progress {
+  accent-color: var(--signal);
+}
+.oc [role="status"]:empty {
+  display: none;
+}
+.oc :focus-visible {
+  outline: 3px solid #4ca5ff;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .ownerShell.oc {
+    display: block;
+  }
+  .oc.folded > aside {
+    display: none;
+  }
+  .oc > aside {
+    position: relative;
+    height: auto;
+  }
+  .oc > aside nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .oc > aside nav a:nth-child(n) {
+    margin: 0;
+    padding: 8px 4px;
+  }
+  .oc > aside nav a svg {
+    flex: none;
+  }
+  .ocPair {
+    grid-template-columns: 1fr;
+  }
+  .ocTop > strong {
+    display: none;
+  }
+  .ocCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ocCards > div {
+    padding: 12px;
+  }
+  .ocCards strong {
+    font-size: 21px;
+  }
+  .ocTop {
+    gap: 10px;
+  }
+  .ocTop summary {
+    max-width: 100px;
+  }
+}

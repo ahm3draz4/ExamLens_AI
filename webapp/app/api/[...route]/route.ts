@@ -71,14 +71,25 @@ async function dispatch(req: NextRequest, context: Context) {
     const cfg = await settings();
     if (cfg.maintenance) fail(503, "Registration paused.");
     available(cfg, "registration");
-    return registration(req, await body());
+    const response = await registration(req, await body());
+    const visitor = req.cookies.get("el-browser")?.value;
+    if (response.status === 201 && visitor && /^[a-f0-9]{20}$/.test(visitor))
+      await record({
+        target: "conversion",
+        actor: visitor,
+        action: "Registration",
+        result: "success",
+      }).catch(() => {});
+    return response;
   }
   if (key === "POST auth/login" || key === "POST auth/register")
     return authenticate(id, await body());
   if (key === "POST visit") {
-    const { session, page, device, source } = z
+    const { session, page, device, source, visitor, duration } = z
       .object({
         session: z.uuid(),
+        visitor: z.uuid().optional(),
+        duration: z.number().int().min(1000).max(1800000).optional(),
         page: z.string().regex(/^\/[a-z-]{0,30}$/),
         device: z.enum(["small", "large"]),
         source: z.enum(["direct", "internal", "external"]),
@@ -87,19 +98,43 @@ async function dispatch(req: NextRequest, context: Context) {
     const { ip } = await import("@/lib/identity");
     const { digest } = await import("@/lib/auth");
     await reserve("visits:" + ip(req), 300, 900000);
+    const browser = visitor
+      ? digest("browser:" + visitor).slice(0, 20)
+      : undefined;
     await record({
+      browser,
+      ms: duration,
       actor: digest("visit:" + session).slice(0, 20),
-      target: "visit",
+      target: duration ? "duration" : "visit",
       action: page,
       result: device + " " + source,
     });
-    return ok();
+    const response = ok();
+    if (browser && !duration)
+      response.cookies.set("el-browser", browser, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/api/auth",
+        maxAge: 1800,
+      });
+    return response;
   }
   if (key === "POST reviews")
     return json(await submitReview(req, await body()), 201);
   const user = await current(req);
   if (key === "POST dispute")
     return json(await submitReview(req, await body(), user), 201);
+  const feature = async (action: string, count = 1) => {
+    if (!isAdmin(user))
+      await record({
+        actor: user._id,
+        action,
+        target: "learning",
+        result: "success",
+        count,
+      }).catch(() => {});
+  };
   const ctx = tracking.getStore();
   if (ctx) ctx.id = user._id;
   const cfg = await settings();
@@ -123,17 +158,33 @@ async function dispatch(req: NextRequest, context: Context) {
     if (key === "GET owner") return json(await snapshot(user, req.nextUrl));
     if (key === "POST owner")
       return json(await updateControl(user, await body()));
-    if (key === "POST owner/probe")
+    if (key === "POST owner/probe") {
+      const { provider } = z
+        .object({ provider: z.enum(["Groq", "OpenRouter"]).optional() })
+        .parse(await body());
       return json(
-        await teach(user, cfg, {
-          action: "Ask",
-          material: "",
-          level: "Beginner",
-          query: "What is the speed and why?",
-          consent: true,
-          probe: true,
-        }),
+        await teach(
+          user,
+          provider
+            ? {
+                ...cfg,
+                primary: provider,
+                groq: provider === "Groq" && cfg.groq,
+                router: provider === "OpenRouter" && cfg.router,
+                fallback: false,
+              }
+            : cfg,
+          {
+            action: "Ask",
+            material: "",
+            level: "Beginner",
+            query: "What is the speed and why?",
+            consent: true,
+            probe: true,
+          },
+        ),
       );
+    }
     if (key === "GET owner/health")
       return json(await (await import("@/lib/storage")).health());
     fail(404, "Unknown operation.");
@@ -201,14 +252,23 @@ async function dispatch(req: NextRequest, context: Context) {
   if (key === "POST teach") {
     available(cfg, "studylens");
     await reserve(user._id);
-    return json(await teach(user, cfg, await body()));
+    const taught = await teach(user, cfg, await body());
+    await feature("StudyLens");
+    return json(taught);
   }
   if (resource === "study" && route.length <= 2) {
     if (id !== "report") available(cfg, "studylens");
-    return json(
-      await study(user, req.method, id, body),
-      key === "POST study" ? 201 : 200,
-    );
+    let op = "";
+    const result = await study(user, req.method, id, async (upload) => {
+      const raw = await body(upload);
+      op = String((raw as { op?: string })?.op || "");
+      return raw;
+    });
+    if (key === "POST study") await feature("PDF upload");
+    if (op === "generate" && "count" in result)
+      await feature("Generated questions", Number(result.count));
+    if (op === "exam") await feature("Mock exam");
+    return json(result, key === "POST study" ? 201 : 200);
   }
   if (key === "POST organize")
     return json(
@@ -253,6 +313,7 @@ async function dispatch(req: NextRequest, context: Context) {
       return json({ user: publicUser(user) });
     }
     case "GET stats":
+      await feature("Workspace opened");
       const site = await publicSite();
       return json({
         subjects: user.subjects,
@@ -296,7 +357,12 @@ async function dispatch(req: NextRequest, context: Context) {
       return json(paged(user.papers));
     case "POST papers":
       available(cfg, "analysis");
-      return json(await addPaper(user, await body(true)), 201);
+      const paperInput = await body(true);
+      const added = await addPaper(user, paperInput);
+      await feature(
+        (paperInput as { file?: unknown }).file ? "PDF upload" : "Pasted paper",
+      );
+      return json(added, 201);
     case "GET questions":
       return json(paged(questions));
     case "POST analyze": {
@@ -311,6 +377,7 @@ async function dispatch(req: NextRequest, context: Context) {
         "analysis",
       );
       await save(user);
+      await feature("Topic analysis");
       return json({ questions: batch, similarity });
     }
     case "POST transcribe": {
@@ -332,7 +399,11 @@ async function dispatch(req: NextRequest, context: Context) {
         cfg,
         z.object({ mode: z.enum(["written", "viva"]) }).parse(data).mode,
       );
-      return json(await scoreAnswer(user, data, catalog), 201);
+      const answer = await scoreAnswer(user, data, catalog);
+      await feature(
+        (data as { mode: string }).mode === "written" ? "Written" : "Viva",
+      );
+      return json(answer, 201);
     }
     case "POST feedback": {
       const { attemptId, ...rating } = z

@@ -8,6 +8,6 @@
 - **Google** The official form opened and all fields were inspected. Drive redirects to Google sign-in. With an authorized account, upload the report and demo, grant anyone with the link Viewer access and verify both files signed out. The restricted environment draft was saved for review. The student submits the form personally.
 - **Academic evidence** Instructor sign-off, original interviews, five observed student sessions and physical device/network tests remain unverified. The student must review the AI assistance declaration and be able to explain and change the implementation.
 
-- **Owner** Production OWNER_ACCOUNT_ID bound privately to the holder-supplied profile, distinct from both evaluators. Vercel READY, /owner HTTP 200. Both evaluators signed in and received 403 from GET /api/owner. Holder must confirm dashboard access in their own session and should enable an authenticator. Email ownership unverified.
-- **Generation** Groq Free verified on production. Gemini disabled after HTTP 403. OpenRouter requires the private OPENROUTER_API_KEY binding and access to openrouter.ai (proxy CONNECT 403). No paid fallback.
+- **Owner** Owner controls and settings persistence verified locally. Anonymous and student access denied live. Personal production sign-in and Owner-only settings readback still need the holder’s authenticated session.
+- **Generation** Groq primary and free-only OpenRouter fallback configured. Live API probes passed separately. Automatic fallback exercised with mocks. Gemini disabled.
 - **Authentication** Google OAuth, verified transactional sender and real registration and recovery delivery tests remain pending. See docs/operations.md.

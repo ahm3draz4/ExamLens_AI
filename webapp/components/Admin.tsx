@@ -22,7 +22,7 @@ export function Admin() {
     </>
   );
 }
-function AdminSummary() {
+export function AdminSummary() {
   const [info, setInfo] = useState<Overview>();
   const [edit, setEdit] = useState<Question>();
   const [message, setMessage] = useState("");
