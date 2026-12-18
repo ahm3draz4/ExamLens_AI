@@ -182,3 +182,29 @@ webapp/lib/safeguards.ts
 webapp/lib/study.ts
 webapp/tests/identity.test.mjs
 Production 758fc18 login checks passed. MongoDB serializes missing anonymous actor as null. Corrected synthetic receipt comparison and deferred feedback fields until needed. Local tests and build passed. Verify production again.
+
+## Final rollout · 18 December 2026
+Production web revision ec4ac5b83216861e0ad17da7f5734a736fb0c0ca READY. GitHub main observed public before this work, with no visibility change made here. This supersedes the older private status. Latest documentation hash via git rev-parse HEAD. Last known prior web release saved privately in ../scratch/final/pre-auth-deployment.
+Live checks passed 30/30 in evaluation/production_journey.json and 15/15 in evaluation/activation_checks.json. Browser checks used synthetic evaluator data. Anonymous and registered test feedback was inserted and read back, excluded from analytics and publication. The temporary bookmark was restored. Regression coverage includes actual Atlas persistence, Cloudinary PDF byte comparison, cross-user denials, semantic links, written grading, microphone simulation with real transcription, viva and admin bank changes. A4 mock export verified through Chromium. No genuine student reviews or usability observations claimed.
+The local Chromium test exercised Owner login, moderation, restricted admin access, maintenance, configuration restore and audit. Four isolated tests passed for simulated transactional delivery and recovery, TOTP, grading checks, feedback and provider adapters. Build passed. Lint reported no errors and three warnings. Google, production Owner, mail and external AI remain unconfigured. Email verification is conditional, original registration stays open. No live external benchmark, sender verification, receipt tracking, complete subject analytics or unique visitor measurement. Browser print is used for export. Review changes do not retrain models. Some actions such as saving notes require an explicit save. Study session resume reopens the latest practiced question. No full unfinished-exam autosave.
+Working models unchanged. See docs/operations.md for deployment bindings and ANTIGRAVITY_PROMPT.txt for the next exact actions. First confirm private owner identity. Then activate and verify each credentialed service independently. Existing paper, slides and video retained. Worksheet and archives are outside Git in ../artifacts/submission. Student must check university details and remaining human evidence and upload and submit personally.
+BLOCKERS.md
+README.md
+docs/REQUIREMENTS_TRACEABILITY.md
+docs/operations.md
+evaluation/activation_checks.json
+evaluation/deployment_status.json
+evaluation/production_journey.json
+evaluation/screenshots/production/admin.png
+evaluation/screenshots/production/analysis.png
+evaluation/screenshots/production/dashboard.png
+evaluation/screenshots/production/history-mobile.png
+evaluation/screenshots/production/history.png
+evaluation/screenshots/production/home.png
+evaluation/screenshots/production/mobile.png
+evaluation/screenshots/production/reference.png
+evaluation/screenshots/production/speech.png
+evaluation/screenshots/production/upload.png
+evaluation/screenshots/production/written.png
+evaluation/test_results.json
+webapp/tests/activation_live.py

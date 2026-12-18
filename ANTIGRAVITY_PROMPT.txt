@@ -1,67 +1,29 @@
-Resume ExamLens AI on private main in /workspace/ExamLens_AI, https://github.com/ahm3draz4/ExamLens_AI. Read AGENTS.md, PROJECT_STATE.md and ANTIGRAVITY_HANDOVER.md first, inspect git status and git log -1 and continue at the latest recorded milestone. Verify production https://examlens-ai.vercel.app. Preserve the latest working Vercel settings and rollback. Never copy the stale mongodb vault binding over MONGODB_URI. No personal credentials in chat, logs or Git. Obtain secrets only through authorized private bindings. Never retrain, spend money, expose student data, publish GitHub or submit the form. Complete free-tier provider testing with consent and limits, evidence-based topic analysis, grounded StudyLens Professor, secure owner-only configuration, analytics, moderation, audit and CMS. Never infer owner from an administrator or publicly registered identity. No readiness index or revision planner. Run targeted tests, build, deploy working increments only, verify the live flows and record real outcomes. Update all three handover files at each milestone. Reuse the report and recording and correct outdated content. Commit and push only before 18 Dec 2026 15:00 UTC. Return concise evidence, limitations, links and the next action.
+Resume ExamLens AI at /workspace/ExamLens_AI on main, https://github.com/ahm3draz4/ExamLens_AI. Read AGENTS.md, PROJECT_STATE.md, BLOCKERS.md, docs/operations.md and ANTIGRAVITY_HANDOVER.md. Inspect git status, git rev-parse HEAD and the last verification entry. Preserve production https://examlens-ai.vercel.app, the private inference service and rollback deployment. GitHub was already public at the latest unauthenticated check. Do not change visibility. Never commit after 18 December 2026 15:00 UTC (20:00 PKT), submit the form, pay for services, retrain models or share secrets. Never replace the working Vercel MONGODB_URI with the stale Vault value. Use authorized private bindings only.
 
-## 18 December 2026 · Current production checkpoint
-Web release 45d392f7df7397eed64d07a484ac739e92ab72e0 READY at https://examlens-ai.vercel.app. Git main also contains evidence and handover changes. Use git rev-parse HEAD to resolve the latest documentation revision. Both logins HTTP 200. Latest 17/17 live checks in evaluation/professional_checks.json cover access denial, topic priority, retrieval and source-linked questions. Earlier 30/30 production regression checks on a3b03b6, 21 StudyLens/CMS checks on the prior CMS release and 17 hosted worker checks are separate. No retraining. Active classification-cpu-v3-1f866038-6fa536 and grading-cpu-v3-5442a3f8-6fa536, pretrained MiniLM and Whisper, extractive Professor. Production build and changed-source lint passed. Two earlier image optimization warnings remain. Local synthetic Owner and Admin browser checks passed again including save, restore, maintenance, feature enforcement, contrast, audit and denial. Fixture-only adapter contract passed for consent, unsupported quote rejection, fallback, usage, cache and quota refusal.
+The live web source is ec4ac5b83216861e0ad17da7f5734a736fb0c0ca. Reuse feedback moderation, academic disputes, weighted analysis, StudyLens, study files, browser A4 print, notifications, optional staff TOTP, analytics and the existing login framework. Review evaluation/activation_checks.json and evaluation/production_journey.json before testing. Local fixture tests and successful public production requests are separate evidence.
 
-Remaining work in order
-1. Verify account ownership privately before enabling /owner. Test actual Owner login, CMS rollback, limits, role administration, audit and maintenance safely in isolation. Account listing capped at 1,000 and events at 2,000 per query. Limited theme and content controls. No complete provider billing or storage dashboard.
-2. Resolve official provider access and free-only credentials. Benchmark academic correctness, reasoning, citations, JSON, latency and quota, then select primary/fallback. No live token, provider failure, quota concurrency or external teaching claims. Local retrieval and templates depend on explicit text. Semantic links use existing embeddings. Dependency cues, suggested marks and difficulty are heuristics. Out-of-domain teaching, derivation support, unit checking and personalized feedback remain limited.
-3. Preserve private GitHub until explicit approval. Final report, slides and demo updated in docs/submission/rendered. Keep the form worksheet outside Git. Verify required student details and outstanding human evidence, arrange instructor repository access and manually share only report and demo on Drive. No automated form submission.
-First run git status and git rev-parse HEAD. Ask the holder to bind the verified non-evaluator UUID privately as OWNER_ACCOUNT_ID at Vercel, then redeploy and verify. Review BLOCKERS.md and docs/operations.md. The next agent must preserve this handover, separate fixture from live evidence and use only authorized credentials. Originals are in docs/submission/rendered and private working outputs in ../artifacts/submission.
-
-## 2026-12-18T06:53:33Z · Add optional Google identity, transactional verification, recovery and staff TOTP
-Base main 438b46f919980b3f3a2e9eced25972c3eea2338e. TypeScript and local isolated test passed including cooldown, five tries, expiry, one-use grant, old password and session denial, TOTP replay and recovery codes with simulated Brevo transport. Vercel production bindings missing. Google RS256 state nonce PKCE callback /api/auth/google/callback needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET. No email-only linking. EMAIL_FROM and BREVO_API_KEY or RESEND_API_KEY enable codes and verification collection. Without them original registration remains active. Staff use Settings for optional enrollment. Production remains 45d392f. GitHub observed public independently. Official pricing hosts for email and console blocked. No personal browser session or owner ID. Next add review workflows.
-webapp/app/api/[...route]/route.ts
-webapp/components/Access.tsx
-webapp/components/Auth.tsx
-webapp/components/Owner.tsx
-webapp/components/Workspace.tsx
-webapp/components/client.ts
-webapp/lib/auth.ts
-webapp/lib/control.ts
-webapp/lib/core.ts
-webapp/lib/factor.ts
-webapp/lib/identity.ts
-webapp/lib/policy.ts
-webapp/tests/identity.test.mjs
-
-## 2026-12-18T06:55:42Z · Collect visitor feedback and route academic disputes to owner review
-Base main 3b445f0984e092e49824a319911cf7a371a92eb6. GET and POST /api/owner/reviews, POST /api/reviews and /api/dispute. MongoDB reviews holds consent, moderation, issue pointers and test exclusions. Local tests passed for duplicate rejection, consent, authorization, correction and notification. Awaiting rollout. Next integrate workspace exports, inbox and grade safeguards.
-webapp/app/api/[...route]/route.ts
-webapp/app/globals.css
-webapp/app/layout.tsx
-webapp/app/page.tsx
-webapp/components/Owner.tsx
-webapp/components/Questions.tsx
-webapp/components/Reviews.tsx
-webapp/components/Study.tsx
-webapp/lib/categories.ts
-webapp/lib/reviews.ts
-webapp/tests/identity.test.mjs
-
-## 2026-12-18T06:59:30Z · Add study files, A4 export, notifications, analytics and grading checks
-Base main b78f27cf58876b2ca966fdf95cfae4571602d5ad. Route /files, POST /api/organize for account embedded bookmarks, categories and notes, POST /api/visit for tab counts in events. Browser print to PDF. Build, TypeScript, 4 fixture tests and local Chromium owner moderation, maintenance and restore passed. Lint zero errors and three warnings. Deployment and production checks next. Rollback saved outside Git.
-webapp/app/api/[...route]/route.ts
-webapp/app/globals.css
-webapp/app/layout.tsx
-webapp/app/privacy/page.tsx
-webapp/components/Auth.tsx
-webapp/components/Owner.tsx
-webapp/components/Questions.tsx
-webapp/components/StudyFiles.tsx
-webapp/components/Visit.tsx
-webapp/components/Workspace.tsx
-webapp/components/client.ts
-webapp/lib/auth.ts
-webapp/lib/control.ts
-webapp/lib/core.ts
-webapp/lib/identity.ts
-webapp/lib/organize.ts
-webapp/lib/papers.ts
-webapp/lib/policy.ts
-webapp/lib/practice.ts
-webapp/lib/reviews.ts
-webapp/lib/safeguards.ts
-webapp/lib/study.ts
-webapp/tests/identity.test.mjs
-Production 758fc18 login checks passed. MongoDB serializes missing anonymous actor as null. Corrected synthetic receipt comparison and deferred feedback fields until needed. Local tests and build passed. Verify production again.
+First verify the holder’s personal account privately through /api/profile. Never infer the owner from a name, email, evaluator or admin. Privately bind the verified UUID as OWNER_ACCOUNT_ID in Vercel and redeploy. Verify /owner, role boundaries, audit, email settings, review moderation, notifications and safe rollback. Use disposable isolated accounts for destructive actions and MFA tests.
+Then verify Google OAuth with GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET using https://examlens-ai.vercel.app/api/auth/google/callback. Confirm new verified student sign-in and no privilege escalation or automatic email linking. Configure one verified free sender with EMAIL_FROM plus BREVO_API_KEY or RESEND_API_KEY. Verify actual delivery to a dedicated authorized non-owner mailbox, code expiry, resend cooldown, five attempts, one-time reset grant, old password rejection and session invalidation. Never alter evaluator passwords. Registration currently remains available without mail verification until the sender is configured.
+Only after verifying account-specific free eligibility, set GEMINI_API_KEY with GEMINI_FREE_CONFIRMED or GROQ_API_KEY with GROQ_FREE_CONFIRMED privately. Check current official model availability. Compare both with synthetic academic questions for grounding, reasoning, JSON, latency and quota before selecting a winner. Verify token counts, fallback, consent and concurrent limits. Keep the CPU baseline, MiniLM, Whisper and extractive fallback. Do not claim gains without held-out evidence. No PWA, backup system, readiness index or planner.
+Use cd webapp && npm run check && node --test tests/identity.test.mjs tests/professor.test.mjs && npm run build. Follow docs/operations.md for live checks. Preserve user records, keep test reviews excluded, document limitations and update all three handover files at every milestone. Use docs/submission/rendered and ../artifacts/submission. Keep the private worksheet outside Git. Report only actual results, exact commit, URLs, deliverables and essential manual actions.
+Final production results 30/30 regression and 15/15 activation checks. Live service bindings remain pending. Refer to PROJECT_STATE.md for scope. Updated delivery paths follow.
+BLOCKERS.md
+README.md
+docs/REQUIREMENTS_TRACEABILITY.md
+docs/operations.md
+evaluation/activation_checks.json
+evaluation/deployment_status.json
+evaluation/production_journey.json
+evaluation/screenshots/production/admin.png
+evaluation/screenshots/production/analysis.png
+evaluation/screenshots/production/dashboard.png
+evaluation/screenshots/production/history-mobile.png
+evaluation/screenshots/production/history.png
+evaluation/screenshots/production/home.png
+evaluation/screenshots/production/mobile.png
+evaluation/screenshots/production/reference.png
+evaluation/screenshots/production/speech.png
+evaluation/screenshots/production/upload.png
+evaluation/screenshots/production/written.png
+evaluation/test_results.json
+webapp/tests/activation_live.py

@@ -1,0 +1,77 @@
+[
+  {
+    "check": "Recovery screen and provider gating",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:43.077827+00:00"
+  },
+  {
+    "check": "anonymous synthetic feedback insert and database readback",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:43.772665+00:00"
+  },
+  {
+    "check": "visitor cannot read owner feedback",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:44.080867+00:00"
+  },
+  {
+    "check": "admin login",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:47.400116+00:00"
+  },
+  {
+    "check": "admin cannot manage reviews",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:47.622595+00:00"
+  },
+  {
+    "check": "student login",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:50.276232+00:00"
+  },
+  {
+    "check": "notifications visible",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:50.474401+00:00"
+  },
+  {
+    "check": "student synthetic feedback insert and database readback",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:50.880513+00:00"
+  },
+  {
+    "check": "student denied owner reviews and staff MFA",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:51.403211+00:00"
+  },
+  {
+    "check": "topic evidence and saved grades",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:51.657240+00:00"
+  },
+  {
+    "check": "cross-account bookmark denied",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:51.886893+00:00"
+  },
+  {
+    "check": "bookmark persists after navigation",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:02:53.605833+00:00"
+  },
+  {
+    "check": "A4 mock PDF with marks and without answer labels",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:04:15.434922+00:00"
+  },
+  {
+    "check": "StudyLens cited Q&A",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:04:15.660204+00:00"
+  },
+  {
+    "check": "academic issue test persisted",
+    "status": "pass",
+    "timestamp": "2026-12-18T07:04:15.976503+00:00"
+  }
+]

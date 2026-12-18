@@ -158,3 +158,9 @@ The server uses bcrypt cost 12, HTTP-only session cookies, expiry and revocation
 Ahmed Raza is the sole student. He supplied the project direction, source package and cloud configuration. ChatGPT and Codex contributed substantially to implementation, ML workflows, testing, debugging and writing. The demo uses synthetic speech. See the [AI-tool disclosure](docs/ai_declaration.md), [research protocol](docs/research.md), [proposal](docs/proposal.pdf) and [project guide mapping](docs/PROJECT_REQUIREMENTS.md). No interviews, student observations or instructor approvals have been invented.
 
 Future priorities include a five-student usability study, richer subject rubrics, evaluation with multiple expert references and technical speech error measurement. Credits include the cited data authors, scikit-learn, Hugging Face, DistilBERT, MiniLM, Whisper, PDFium, Next.js, FastAPI, Lucide, DM Sans, Fraunces and IEEEtran.
+
+## Account security, feedback and exports
+
+Select **Study files** to save semester notes, organize documents, bookmark questions and export an A4 study guide, mock exam, answer key or practice history. Use **Feedback** on public and student pages. Report a specific question or assessment from the study bank or feedback panel. The Owner can review corrections and respond through notifications.
+
+Provider-dependent sign-in and email features require verified server settings. Existing password login remains available. See [activation steps and security limits](docs/operations.md). Run the isolated recovery and review checks from webapp with `node --test tests/identity.test.mjs`.

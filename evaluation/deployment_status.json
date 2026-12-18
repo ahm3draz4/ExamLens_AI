@@ -1,5 +1,5 @@
 {
-  "web_revision": "45d392f7df7397eed64d07a484ac739e92ab72e0",
+  "web_revision": "ec4ac5b83216861e0ad17da7f5734a736fb0c0ca",
   "worker_revision": "9738db098224887408d2726ba0c4f7bccf726cd8",
   "live": "https://examlens-ai.vercel.app",
   "inference": "https://examlens-ai-grader.vercel.app",
@@ -11,8 +11,8 @@
   "registration": "HTTP 201",
   "atlas": "Authenticated. Live writes, edits, reads, new-session retrieval and test record deletion passed.",
   "cloudinary": "Live authenticated PDF upload 201, fresh-session byte match, cross-user denial 404 and temporary paper removal passed.",
-  "github": "private",
-  "last_probe": "2026-12-18T06:37:25.425080+00:00",
+  "github": "public (observed without credentials)",
+  "last_probe": "2026-12-18T07:05:05.555980+00:00",
   "evaluator_login_probes": {
     "student": 200,
     "admin": 200,
@@ -20,6 +20,11 @@
   },
   "web_redeploy": "READY",
   "models_endpoint": "HTTP 200, matches W02",
-  "regression_revision": "a3b03b6bccf47f4280008dead49b87a688de1a40",
-  "upgrade_checks": "17/17 professional_checks.json"
+  "regression_revision": "ec4ac5b83216861e0ad17da7f5734a736fb0c0ca",
+  "upgrade_checks": "17/17 professional_checks.json on 45d392f",
+  "activation": "15/15 activation_checks.json",
+  "owner": "unbound. Local tests only",
+  "google": false,
+  "mail": false,
+  "external_generation": false
 }

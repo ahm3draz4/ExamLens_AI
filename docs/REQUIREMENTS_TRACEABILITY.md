@@ -63,3 +63,14 @@ Web API paths are relative to /api. Model paths refer to the private worker. All
 |Privacy|reviewed|webapp/app/privacy/page.tsx|/privacy|—|R1|Privacy page exists|webapp/app/privacy/page.tsx|Privacy copy and deletion controls|
 |Version control|partial|PROJECT_STATE.md|—|—|R2|Private main read back|PROJECT_STATE.md|Private per owner, instructor access required|
 |Academic report, video and viva|partial|docs/ai_declaration.md|—|—|R3|Materials rendered|PROJECT_STATE.md|Separate submission package and student review required|
+
+## Final access and study checks
+
+| Feature | Source and endpoint | Evidence |
+|---|---|---|
+| Visitor and student feedback | webapp/lib/reviews.ts · POST /api/reviews | Synthetic submissions and MongoDB readback in evaluation/activation_checks.json. Test records excluded. |
+| Academic disputes | webapp/components/Reviews.tsx · POST /api/dispute | Live synthetic report saved. Owner review and correction verified only locally. |
+| Personal study files | webapp/components/StudyFiles.tsx · POST /api/organize | Live bookmark readback, cross-account denial, A4 mock export and inbox visibility |
+| Google and email | webapp/lib/identity.ts · GET /api/auth/options | Live disabled state. Simulated recovery test in webapp/tests/identity.test.mjs. Live provider delivery and Google identity unverified. |
+| Staff security | webapp/lib/factor.ts · POST /api/factor | Local replay and single-use backup checks. Student enrollment denied live. |
+| Assessment safeguards | webapp/lib/safeguards.ts · POST /api/grade | Local numeric, unit, formula and polarity probes. No change to the reported trained-model metrics. |
