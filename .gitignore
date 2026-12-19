@@ -29,3 +29,16 @@ artifacts/trained_models/
 *.rar
 *.parquet
 .npm/
+
+# Private workspace records and obsolete draft exports
+AGENTS.md
+ANTIGRAVITY_*
+/PROJECT_STATE.md
+/BLOCKERS.md
+/ENVIRONMENT_STATUS.md
+/TASKS.md
+/examlens_fixes.patch
+/ExamLens_AI_Final_Submission/
+/docs/screens/
+/docs/presentation.pdf
+/docs/project_report.pdf

@@ -1,6 +1,6 @@
 # Recovery and deployment
 
-Read PROJECT_STATE.md, check the active branch and inspect remote job state. Source /workspace/.examlens/activate-examlens to map Kaggle, Huggingface, mongodb and vercel to KAGGLE_API_TOKEN, HF_TOKEN, MONGODB_URI and VERCEL_TOKEN. Cloudinary names are unchanged. Keep shell tracing off. Production secrets are separate from the ignored local files.
+Check the active branch and inspect remote job state. Source /workspace/.examlens/activate-examlens to map Kaggle, Huggingface, mongodb and vercel to KAGGLE_API_TOKEN, HF_TOKEN, MONGODB_URI and VERCEL_TOKEN. Cloudinary names are unchanged. Keep shell tracing off. Production secrets are separate from the ignored local files.
 
 ## CPU artifacts
 
@@ -67,7 +67,7 @@ Run python webapp/tests/public_pages.py with system Chromium and Playwright Fire
 
 Run node --test tests/professor.test.mjs in webapp for synthetic provider contracts. Test privileged settings on an isolated disposable SQLite development instance only. Bind EXAMLENS_LOCAL=1 and distinct OWNER_ACCOUNT_ID and ADMIN_ACCOUNT_ID to two synthetic accounts. Start npm run dev -- -H 127.0.0.1 -p 3160 there. Supply TEST_OWNER_EMAIL, TEST_OWNER_PASSWORD, TEST_ADMIN_EMAIL and TEST_ADMIN_PASSWORD privately to python tests/owner_local.py with EXAMLENS_LOCAL=1. This changes and restores policy. Check audit and current settings after an interruption. Never run maintenance tests against active learners.
 
-The production opt-in tests in webapp/tests/professional_live.py use dedicated synthetic accounts and the retained deadlock material from study_live.py. These tests invalidate existing evaluator sessions. Run sequentially. See ANTIGRAVITY_HANDOVER.md for the service binding and deployment procedure.
+The production opt-in tests in webapp/tests/professional_live.py use dedicated synthetic accounts and the retained deadlock material from study_live.py. These tests invalidate existing evaluator sessions. Run sequentially.
 
 ## Access and review rollout
 

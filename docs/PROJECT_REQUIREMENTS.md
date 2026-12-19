@@ -2,7 +2,7 @@
 
 **Review date** 16 December 2026 · **Source** *From Idea to Live AI App*, 36 pages, including Appendices A–C. Page references use the printed page numbers.
 
-**Current evidence** See the [test record](testing_report.md), [model cards](model_cards.md), [deployment notes](operations.md) and [open dependencies](../BLOCKERS.md). Production acceptance and participant evidence remain pending.
+**Current evidence** See the [test record](testing_report.md), [model cards](model_cards.md), [deployment notes](operations.md) and [known limitations](../evaluation/known_limitations.md). Production acceptance and participant evidence remain pending.
 
 ## Proposal and approval
 
@@ -56,4 +56,4 @@ All submission items below remain pending. Pages 27–31 and 35 specify what the
 
 ## Current evidence
 
-The tables above are the dated initial plan. Consult [the updated implementation matrix](REQUIREMENTS_TRACEABILITY.md), [service verification](../ENVIRONMENT_STATUS.md) and [run records](../evaluation/test_results.json) for the latest evidence and failures.
+The tables above are the dated initial plan. Consult [the updated implementation matrix](REQUIREMENTS_TRACEABILITY.md), [service verification](testing_report.md) and [run records](../evaluation/test_results.json) for the latest evidence and failures.

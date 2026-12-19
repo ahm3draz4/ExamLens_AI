@@ -1,2 +1,0 @@
-# Resume ExamLens
-Read PROJECT_STATE.md, BLOCKERS.md and docs/operations.md before working. Inspect local changes and remote job state. Never recreate a training job solely because a session ended. Update PROJECT_STATE.md after each milestone. Keep original data out of Git. Never print or commit credentials. Limit model optimization to training and validation. Preserve evaluation holdouts. Document observed results and unresolved checks separately. Use supported free resources only.

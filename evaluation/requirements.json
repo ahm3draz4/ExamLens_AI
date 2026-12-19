@@ -408,14 +408,14 @@
   },
   {
     "requirement": "Version control",
-    "source": "PROJECT_STATE.md",
+    "source": "README.md",
     "route": "—",
     "api": "—",
     "test": "R2",
-    "limitations": "Private per owner, instructor access required",
+    "limitations": "Deadline revision 97fad32 preserved",
     "status": "partial",
-    "actual": "Private main read back",
-    "evidence": "PROJECT_STATE.md"
+    "actual": "Public main read back",
+    "evidence": "README.md"
   },
   {
     "requirement": "Academic report, video and viva",
@@ -426,6 +426,6 @@
     "limitations": "Separate submission package and student review required",
     "status": "partial",
     "actual": "Materials rendered",
-    "evidence": "PROJECT_STATE.md"
+    "evidence": "docs/submission/README.md"
   }
 ]

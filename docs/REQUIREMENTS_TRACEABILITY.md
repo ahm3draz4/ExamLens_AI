@@ -61,8 +61,8 @@ Web API paths are relative to /api. Model paths refer to the private worker. All
 |Model evaluation|evaluated|ml/scripts/train_cpu.py|/analysis|POST grade|EL-1|14/21 raw classes matched|docs/evaluation/results.md|Frozen 21-case subset|
 |Five-user study|pending|docs/research.md|/|—|H1|No participants|docs/research.md|No genuine observations|
 |Privacy|reviewed|webapp/app/privacy/page.tsx|/privacy|—|R1|Privacy page exists|webapp/app/privacy/page.tsx|Privacy copy and deletion controls|
-|Version control|partial|PROJECT_STATE.md|—|—|R2|Private main read back|PROJECT_STATE.md|Private per owner, instructor access required|
-|Academic report, video and viva|partial|docs/ai_declaration.md|—|—|R3|Materials rendered|PROJECT_STATE.md|Separate submission package and student review required|
+|Version control|partial|README.md|—|—|R2|Public main read back|README.md|Deadline revision 97fad32 preserved|
+|Academic report, video and viva|partial|docs/ai_declaration.md|—|—|R3|Materials rendered|docs/submission/README.md|Separate submission package and student review required|
 
 ## Final access and study checks
 

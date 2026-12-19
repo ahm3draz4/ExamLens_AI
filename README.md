@@ -1,8 +1,5 @@
 # ExamLens AI
 
-**Current access** The Owner and one new private student account have access following the 18 December reset. Registration is paused and all previous evaluator credentials are invalid. Earlier test evidence predates this reset.
-
-
 [Live application](https://examlens-ai.vercel.app) · [Source repository](https://github.com/ahm3draz4/ExamLens_AI) · [Evidence index](evaluation/README.md) · [Guide compliance](docs/REQUIREMENTS_TRACEABILITY.md) · [Walkthrough](evaluation/evaluator_walkthrough.md)
 
 **AI-Powered Past-Paper Analysis and Adaptive Viva Preparation System**
@@ -21,7 +18,7 @@ The 4:46 demo combines live StudyLens and CMS footage with a labeled local workf
 
 Upload permitted PDFs in StudyLens. Teach Me retrieves passages across the subject. Prepare Me makes source-linked questions, Test Me opens practice exams and Improve Me revisits earlier errors. Read the citations before relying on a response. Suggested marks indicate answer depth. They are separate from the practice item count. Coverage depends on text extraction and explicit evidence. The classifier was trained on computer science topics.
 
-The [Owner Control Center](https://examlens-ai.vercel.app/owner) requires a privately verified account UUID in the server setting `OWNER_ACCOUNT_ID`. Never assign a shared evaluator account. See [operations and handover](ANTIGRAVITY_HANDOVER.md). StudyLens uses local retrieval unless a learner consents. On production, Groq GPT-OSS 120B handles tutoring and advisory grading. Qwen 3.8 27B handles topic patterns and exam preparation. See [live checks](evaluation/coaching_checks.json) and [synthetic benchmark](evaluation/free_benchmark.json). OpenRouter is configured for zero-price fallback with z-ai/glm-5.3:free. See [Owner portal checks](evaluation/portal_checks.json).
+The [Owner Control Center](https://examlens-ai.vercel.app/owner) requires a privately verified account UUID in the server setting `OWNER_ACCOUNT_ID`. Never assign a shared evaluator account. See [operations](docs/operations.md). StudyLens uses local retrieval unless a learner consents. On production, Groq GPT-OSS 120B handles tutoring and advisory grading. Qwen 3.8 27B handles topic patterns and exam preparation. See [live checks](evaluation/coaching_checks.json) and [synthetic benchmark](evaluation/free_benchmark.json). OpenRouter is configured for zero-price fallback with z-ai/glm-5.3:free. See [Owner portal checks](evaluation/portal_checks.json).
 
 Authenticated routes include GET /api/stats, GET /api/study and POST /api/teach (material ID, query, level, action and consent). GET /api/owner and POST /api/owner are Owner-only. Configuration saves require the current revision and confirmation. See [StudyLens checks](evaluation/study_checks.json) and [upgrade evidence](evaluation/professional_checks.json). Run `cd webapp && node --test tests/professor.test.mjs` for isolated provider contracts.
 
@@ -44,6 +41,8 @@ Students often have multiple documents and limited time to turn them into practi
 [Dashboard](evaluation/screenshots/production/dashboard.png) · [Mobile history](evaluation/screenshots/production/history-mobile.png) · [Transcript](evaluation/screenshots/production/speech.png) · [Administration](evaluation/screenshots/production/admin.png)
 
 ## System design
+
+[Engineering decisions](docs/decisions.md)
 
 ~~~mermaid
 flowchart LR
@@ -93,7 +92,7 @@ The reviewed decision rule changed validation macro F1 from 50.35% to 50.47% whi
 
 [Topic matrix](evaluation/confusion_matrices/topic_classifier_confusion_test.png) · [Grading matrix](evaluation/confusion_matrices/answer_grader_confusion_test.png) · [Domain matrix](evaluation/confusion_matrices/answer_grader_confusion_test_unseen_domains.png) · [Full metrics and latency](evaluation/model_metrics.json) · [Model cards](docs/model_cards.md)
 
-The [DistilBERT notebook](ml/notebooks/04_train_answer_grader.ipynb) uses the private training and validation partitions only. [Project state](PROJECT_STATE.md) records job status and checkpoint recovery. Kaggle supplied a CPU runtime. The second epoch achieved **46.65% validation macro F1** against 50.35% for the baseline on identical rows. See the [comparison](ml/results/answer_grader/transformer_comparison.json) and [validation confusion matrix](evaluation/confusion_matrices/distilbert_validation.png). An independent reload reproduced eight saved logits within 0.000002. A separate [multi-reference MiniLM candidate](ml/results/answer_grader/semantic_validation.json) achieved 50.33% on the same validation cohort. The stronger CPU baseline remains deployed.
+The [DistilBERT notebook](ml/notebooks/04_train_answer_grader.ipynb) uses the private training and validation partitions only. [Operations](docs/operations.md) covers checkpoint recovery. Kaggle supplied a CPU runtime. The second epoch achieved **46.65% validation macro F1** against 50.35% for the baseline on identical rows. See the [comparison](ml/results/answer_grader/transformer_comparison.json) and [validation confusion matrix](evaluation/confusion_matrices/distilbert_validation.png). An independent reload reproduced eight saved logits within 0.000002. A separate [multi-reference MiniLM candidate](ml/results/answer_grader/semantic_validation.json) achieved 50.33% on the same validation cohort. The stronger CPU baseline remains deployed.
 
 ## Local installation
 
@@ -116,7 +115,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1 --port 3160
 ~~~
 
-The helper creates an ignored local settings file with fresh secrets and selects local SQLite and files. Production disables the development adapter. The [web settings template](webapp/.env.example) and [inference template](inference/production/.env.example) contain names only. Production requires MONGODB_URI, AUTH_SECRET, INFERENCE_URL, INFERENCE_TOKEN and the three CLOUDINARY settings. ADMIN_ACCOUNT_ID is a verified account identifier supplied only on the server. Each worker has its own token. The grader uses VOICE_URL and VOICE_TOKEN to reach speech. The [environment record](ENVIRONMENT_STATUS.md) documents vault mappings. Never commit an environment file with values.
+The helper creates an ignored local settings file with fresh secrets and selects local SQLite and files. Production disables the development adapter. The [web settings template](webapp/.env.example) and [inference template](inference/production/.env.example) contain names only. Production requires MONGODB_URI, AUTH_SECRET, INFERENCE_URL, INFERENCE_TOKEN and the three CLOUDINARY settings. ADMIN_ACCOUNT_ID is a verified account identifier supplied only on the server. Each worker has its own token. The grader uses VOICE_URL and VOICE_TOKEN to reach speech. The [operations guide](docs/operations.md) documents vault mappings. Never commit an environment file with values.
 
 ### Reproduction and tests
 
