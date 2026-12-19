@@ -1,168 +1,191 @@
 # ExamLens AI
 
-[Live application](https://examlens-ai.vercel.app) · [Source repository](https://github.com/ahm3draz4/ExamLens_AI) · [Evidence index](evaluation/README.md) · [Guide compliance](docs/REQUIREMENTS_TRACEABILITY.md) · [Walkthrough](evaluation/evaluator_walkthrough.md)
+**[Open ExamLens AI on Vercel](https://examlens-ai.vercel.app)** · [Try the sample paper](evaluation/sample.pdf) · [Model results](#model-results) · [Local setup](#local-setup)
 
-**AI-Powered Past-Paper Analysis and Adaptive Viva Preparation System**
+ExamLens AI helps computer science students find recurring concepts in past papers, practise written or spoken answers and check feedback against a reference.
 
-ExamLens helps computer science students turn permitted past papers into a revision plan. A student can find recurring concepts across differently worded questions, check a source, give a written or spoken answer and revisit the feedback.
+![ExamLens AI homepage with Get started, Log in and practice modes](docs/interface/home.png)
 
-**Production verified on 18 December 2026 PKT.** All 30 live web checks and 17 hosted inference checks passed. Separate evaluator sessions confirmed role separation, Cloudinary document retrieval and MongoDB history. See [live results](evaluation/production_journey.json), [account checks](evaluation/evaluator_checks.json) and [limitations](evaluation/known_limitations.md). The updated paper and video document the recovery.
+## From a past paper to a practice session
 
-![Production home page](evaluation/screenshots/production/home.png)
+Exam questions often revisit a concept with different wording. Counting keywords can miss those connections. ExamLens groups related questions, keeps a link to the source and saves attempts so students can decide what to practise next. A topic’s frequency describes the uploaded papers. It cannot predict the next exam.
 
-[IEEE-format report](docs/submission/rendered/ExamLens_IEEE_Report.pdf) · [Presentation](docs/submission/rendered/ExamLens_Presentation.pdf) · [Narrated demo](docs/submission/rendered/ExamLens_Narrated_Demo.mp4) · [Disclosure](docs/ai_declaration.md)
+| Overview | Past papers |
+| --- | --- |
+| [![Overview with subject and question counts and recent activity](docs/interface/dashboard.png)](docs/interface/dashboard.png) | [![Past papers with PDF upload, text input, Topics and Questions tabs](docs/interface/papers.png)](docs/interface/papers.png) |
+| **StudyLens AI** | **Practice** |
+| [![StudyLens library with Teach Me, Prepare Me and Improve Me](docs/interface/studylens.png)](docs/interface/studylens.png) | [![Viva practice with subject, topic and difficulty filters](docs/interface/viva.png)](docs/interface/viva.png) |
 
-The 4:46 demo combines live StudyLens and CMS footage with a labeled local workflow. It uses synthetic English narration and synthetic records.
+These screenshots show the **live interface** with a disposable student account. The [academic snapshot](https://github.com/ahm3draz4/ExamLens_AI/tree/97fad32) predates later interface, authentication and grading changes. Running that revision locally can produce different menus and results.
 
-## StudyLens and administration
+1. **Overview and Subjects** — Create a subject, then check the dashboard for saved papers, questions and recent attempts.
+2. **Past papers** — Upload the [five-question worksheet](evaluation/sample.pdf) or paste numbered questions. Inspect the extracted text in **Questions** and review recurring concepts in **Topics**. For example, the worksheet asks about deadlock twice. Compare the two source questions before choosing what to revise.
+3. **StudyLens AI** — Add permitted course materials. Use **Teach Me** for a source-based explanation, **Prepare Me** for questions and model answers, or **Improve Me** to revisit mistakes. Check the cited passages.
+4. **Practice** — Choose **Written** or **Viva**, select a topic and use a question with a checked reference. Correct any speech transcription errors before submitting. Compare the feedback with the reference and reopen the attempt in **History**.
 
-Upload permitted PDFs in StudyLens. Teach Me retrieves passages across the subject. Prepare Me makes source-linked questions, Test Me opens practice exams and Improve Me revisits earlier errors. Read the citations before relying on a response. Suggested marks indicate answer depth. They are separate from the practice item count. Coverage depends on text extraction and explicit evidence. The classifier was trained on computer science topics.
+## Access and roles
 
-The [Owner Control Center](https://examlens-ai.vercel.app/owner) requires a privately verified account UUID in the server setting `OWNER_ACCOUNT_ID`. Never assign a shared evaluator account. See [operations](docs/operations.md). StudyLens uses local retrieval unless a learner consents. On production, Groq GPT-OSS 120B handles tutoring and advisory grading. Qwen 3.8 27B handles topic patterns and exam preparation. See [live checks](evaluation/coaching_checks.json) and [synthetic benchmark](evaluation/free_benchmark.json). OpenRouter is configured for zero-price fallback with z-ai/glm-5.3:free. See [Owner portal checks](evaluation/portal_checks.json).
+[Sign in](https://examlens-ai.vercel.app/login) · [Create a student account](https://examlens-ai.vercel.app/register) · [View the sign-in screen](docs/interface/login.png) · [Privacy](https://examlens-ai.vercel.app/privacy)
 
-Authenticated routes include GET /api/stats, GET /api/study and POST /api/teach (material ID, query, level, action and consent). GET /api/owner and POST /api/owner are Owner-only. Configuration saves require the current revision and confirmation. See [StudyLens checks](evaluation/study_checks.json) and [upgrade evidence](evaluation/professional_checks.json). Run `cd webapp && node --test tests/professor.test.mjs` for isolated provider contracts.
+The repository is public. The live app supports email verification, password recovery and Google Sign-In. New accounts start as students. Linking Google to an existing password account requires confirming ownership. The live Settings screen includes session controls.
 
-## The study workflow
+| Role | Scope |
+| --- | --- |
+| Student | Own study materials, practice, bookmarks, revision notes, history, feedback and printable exports |
+| Administrator | Shared questions, references, topic management and aggregate usage |
+| Owner | Separate control center for analytics, AI models, token usage, service health, website settings, security and audit events |
 
-Students often have multiple documents and limited time to turn them into practice. A repeated question can be a useful revision signal even when its wording changes. ExamLens keeps the evidence behind each suggestion.
+**Evaluator access.** Request the seeded student login from the author through the approved private course channel. The student workspace was checked with three subjects. Staff access requires separate authorization. Passwords, OAuth secrets and Owner credentials are excluded from this public repository.
 
-1. Add a subject and optional syllabus topics. Upload the original [five-item worksheet](evaluation/sample.pdf) or paste numbered questions. Edit mistakes against the original page.
-2. Inspect predicted topics and related questions. Review the available signals behind each priority. A high frequency cannot predict the next exam.
-3. Attach a checked answer or use the cited question bank. Choose a written response or viva. Optional English speech recognition produces an editable draft. Typed responses always work in the study flow.
-4. Compare the response with the reference and review the proposed class. Rate feedback, select another eligible question or finish a session. History records attempts and supports search.
-5. Administrators maintain additional shared topics, questions, citations and references. They can inspect aggregate activity, rating totals and service versions. Personal records and documents remain owner-scoped.
-
-**Access.** Dedicated evaluator credentials belong in the private official university submission form. Both roles were verified. The student workspace contains a five-question demo and two attempts. No passwords are published here. The repository is private by owner request. Arrange instructor access before submission.
-
-| Live topic analysis | Live answer review |
-|---|---|
-| ![Frequency analysis](evaluation/screenshots/production/analysis.png) | ![Written practice](evaluation/screenshots/production/written.png) |
-
-[Dashboard](evaluation/screenshots/production/dashboard.png) · [Mobile history](evaluation/screenshots/production/history-mobile.png) · [Transcript](evaluation/screenshots/production/speech.png) · [Administration](evaluation/screenshots/production/admin.png)
-
-## System design
-
-[Engineering decisions](docs/decisions.md)
+## Architecture and technology
 
 ~~~mermaid
-flowchart LR
-  B[React student and admin views] --> N[Next.js Node API]
-  N --> M[(MongoDB Atlas)]
-  N --> C[Cloudinary authenticated raw PDFs]
-  N --> F[Private FastAPI grader]
-  F --> P[PDFium and topic classifier]
-  F --> S[MiniLM embedding similarity]
-  F --> G[Answer model and review rules]
-  F --> W[Private Whisper worker]
-  G --> N
-  N --> B
+flowchart TD
+  UI["Next.js and React interface"] -->|HTTPS| API["Node.js API and business logic"]
+  API --> DB["MongoDB Atlas · user workspaces"]
+  API --> PDF["Cloudinary · private documents"]
+  API --> ID["Google OAuth and Brevo email"]
+  API -->|Authenticated inference| ML["FastAPI · PDF extraction, topics, similarity and grading"]
+  ML --> Voice["Speech service · faster-whisper"]
+  API -->|Optional generation with consent| LLM["Groq or eligible free OpenRouter model"]
 ~~~
 
-The Node.js server owns authentication, authorization, rate limits, data access and Zod validation. The worker validates Pydantic schemas and loads trusted model artifacts. It runs without a browser token or persistent notebook. Three Vercel Hobby deployments separate the website, grader and speech runtime. Splitting speech resolved a function package size failure. [Operations](docs/operations.md) describes packaging and setup.
+| Layer | Implementation |
+| --- | --- |
+| [Web interface](webapp/components) | Next.js App Router, React, TypeScript, CSS, Lucide icons, DM Sans and Fraunces |
+| [Server](webapp/lib) | Node.js route handlers, Zod validation, bcryptjs, HTTP-only session cookies and server-side authorization |
+| [Persistence](webapp/lib/store.ts) | MongoDB Atlas through Mongoose, revision checks on workspace updates, Cloudinary file storage. Local development uses SQLite and local files. |
+| [Account services](webapp/lib/identity.ts) | Google OAuth, Brevo transactional email and [authenticator support](webapp/lib/factor.ts) |
+| [Inference](inference) | Python, FastAPI, Uvicorn, Pydantic, PDFium, Pillow, scikit-learn, ONNX Runtime, MiniLM and Whisper |
+| [Training and evaluation](ml) | NumPy, SciPy, scikit-learn, joblib, Matplotlib, Hugging Face models and a Kaggle DistilBERT experiment |
+| Hosting and QA | Vercel web, grading and speech services, GitHub and [GitHub Actions](.github/workflows/webapp-ci.yml), Node test runner, Python unittest, Playwright, ESLint and TypeScript |
 
-MongoDB stores one versioned user workspace. Subjects contain paper associations. Each question points to a paper and may link to similar questions. An attempt stores the question and reference at submission time, response, class, review flag, version, time, mode and optional rating. Private PDFs use opaque server-assigned IDs. Only shared additions project into another account's practice bank. An expiring usage collection supports throttling. A unique email index and revision-checked writes guard consistency. See the [schema, wireframes and endpoint table](docs/design.md).
+A subject groups papers. Each question retains its source and can have a checked reference. An attempt records the submitted answer, reference, label, review flag and model version. Node checks ownership before accessing private data or calling inference. See the [schema, wireframes and route inventory](docs/design.md), [engineering decisions](docs/decisions.md), [worker OpenAPI](evaluation/openapi.json) and [API examples](evaluation/api_examples.json).
 
-## AI and data
+## How the AI works
 
-The [V3 audit](datasets/audit/dataset_report.md) records 20,767 rows. The 18,988 ASAG records matched across CSV and Parquet. V3 excluded 13 potential question overlaps, 115 training records with overlapping reference material and 607 DigiKlausur rows awaiting clearance. Grading families are grouped by question. Selection uses training and validation only. This recovery preserved the existing independent evaluations.
+1. **Extract and classify.** [PDF processing](inference/documents.py) extracts text. The [topic classifier](inference/classifier.py) combines word and character TF–IDF with multinomial Naive Bayes across eight broad categories. Low-confidence text can return **Unknown**.
+2. **Find related questions.** [MiniLM](inference/similarity.py) compares sentence embeddings using cosine similarity. The app can fall back to text matching. Students can inspect the original wording and correct labels.
+3. **Listen and review.** [Whisper Base English](inference/speech.py) produces an editable transcript. The [CPU grader](inference/grader.py) uses a class-balanced gradient boosting model with lexical and semantic features. [Reference checks](inference/evaluation.py) flag selected conflicts for review. The output is **incorrect**, **partial** or **correct**.
+4. **Coach with sources.** [StudyLens prompts and retrieval](webapp/lib/professor.ts) assemble the task, selected passages and citation requirements. [Policy defaults](webapp/lib/policy.ts) define model choices, rubric and topic and question instructions. [Provider routing](webapp/lib/providers.ts) handles generation and fallback. [Contract tests](webapp/tests/professor.test.mjs) exercise those controls.
 
-| Source | Scope and licence | Train | Validation | Test | Extra domain test |
-|---|---|---:|---:|---:|---:|
-| GATE CSE | Eight topics, listing declares CC0 | 1,630 | 327 | 329 | — |
-| Mendeley course queries | Separate 27-topic task, CC BY 4.0 | 2,213 | 442 | 443 | — |
-| SemEval and SAF English | CC BY-SA 3.0 and CC BY 4.0 | 7,659 | 1,614 | 1,882 | 4,228 |
+The configured Groq models are `openai/gpt-oss-120b` and `qwen/qwen3.8-27b`. The previously verified OpenRouter fallback was `z-ai/glm-5.3:free`. Availability changes with quotas and model listings. Only eligible zero-price routes are allowed. Without consent or when providers fail, local retrieval can still return relevant material. External generation, pretrained MiniLM and Whisper are separate from the two project-trained CPU models.
 
-Read the [original sources, changes and restrictions](datasets/audit/licence_report.md) and [split counts and label distributions](evaluation/dataset_summary.json). Raw answers, original papers and private weights are omitted. Underlying exam rights remain uncertain. Do not redistribute the corpus.
+## Model results
 
-- **Topics.** The selected scikit-learn pipeline combines word and character TF–IDF with multinomial naive Bayes. Logistic regression and linear SVM candidates were evaluated on validation. Below 0.60 or without letters, the API returns Unknown. Out-of-domain topics may still be assigned high confidence.
-- **Similarity.** Mean-pooled all-MiniLM-L6-v2 ONNX embeddings link candidates at cosine 0.82 over at most 100 questions. Lexical or exact checks are fallbacks. Each link needs inspection.
-- **Grading.** Balanced histogram gradient boosting compares question, reference and response using overlap, TF–IDF and latent semantic features. Confidence is temperature-scaled. [Review rules](inference/evaluation.py) handle selected short forms, negation and conflicting order descriptions. Explicit overrides have no numeric confidence and require manual review. Ratings are stored separately. The trained grader does not generate answers or award examination marks.
-- **Speech.** Whisper Base English runs on the private voice service. The student corrects the transcript before grading. Errors in technical English are possible.
-- **Adaptation.** The normalized priority uses 30% distinct-paper recurrence, 20% detected marks, 20% syllabus alignment, 15% dependency cues and 15% weakness by default. Missing signals drop out. Reviewed answers do not count as performance evidence. Session selection excludes prior items and favors less-practiced questions.
+Frozen test results from [saved evaluation metrics](evaluation/model_metrics.json). Accuracy measures the proportion of correct labels. Macro F1 gives each class equal weight.
 
-### Frozen CPU results
+| Task | Test rows | Accuracy | Macro F1 | Confusion matrix |
+| --- | ---: | ---: | ---: | --- |
+| Topic classification | 329 | 89.36% | 89.15% | [Topics](evaluation/confusion_matrices/topic_classifier_confusion_test.png) |
+| Answer grading on unseen questions | 1,882 | 46.28% | 45.97% | [Questions](evaluation/confusion_matrices/answer_grader_confusion_test.png) |
+| Answer grading on unseen domains | 4,228 | 58.25% | 54.95% | [Domains](evaluation/confusion_matrices/answer_grader_confusion_test_unseen_domains.png) |
 
-| Cohort | Accuracy | Macro precision | Macro recall | Macro F1 | Weighted F1 |
-|---|---:|---:|---:|---:|---:|
-| Broad topics | 89.36% | 89.30% | 89.38% | 89.15% | 89.14% |
-| Grading on unseen questions | 46.28% | 45.92% | 46.13% | 45.97% | 46.36% |
-| Grading on unseen domains | 58.25% | 55.31% | 54.87% | 54.95% | 57.91% |
+**Use grading for practice only.** The original grader marked 140 incorrect answers as correct on the unseen-question test. Check the reference before relying on feedback. Later live safeguards have no new independent test score. The [21-case analysis](docs/evaluation/results.md) matched 14 labels on a subset of the same test.
 
-The reviewed decision rule changed validation macro F1 from 50.35% to 50.47% while accuracy fell from 51.36% to 50.99%. This is exploratory. On the original full test, 140 incorrect answers received the correct class. Never grade an examination with this model. The separate [21-item case study](docs/evaluation/results.md) matched 14 labels and is part of that same test.
+On the same 1,614 **validation** examples, CPU grading reached 50.35% macro F1, [MiniLM enrichment](ml/results/answer_grader/semantic_validation.json) reached 50.33% and [fine-tuned DistilBERT](ml/results/answer_grader/transformer_comparison.json) reached 46.65%. The CPU model was retained. See the [model cards](docs/model_cards.md), [training scripts](ml/scripts) and [experiment notebook](ml/notebooks/04_train_answer_grader.ipynb).
 
-[Topic matrix](evaluation/confusion_matrices/topic_classifier_confusion_test.png) · [Grading matrix](evaluation/confusion_matrices/answer_grader_confusion_test.png) · [Domain matrix](evaluation/confusion_matrices/answer_grader_confusion_test_unseen_domains.png) · [Full metrics and latency](evaluation/model_metrics.json) · [Model cards](docs/model_cards.md)
+[Free-provider benchmark](evaluation/free_benchmark.json) · [AI workflow evidence](evaluation/coaching_checks.json)
 
-The [DistilBERT notebook](ml/notebooks/04_train_answer_grader.ipynb) uses the private training and validation partitions only. [Operations](docs/operations.md) covers checkpoint recovery. Kaggle supplied a CPU runtime. The second epoch achieved **46.65% validation macro F1** against 50.35% for the baseline on identical rows. See the [comparison](ml/results/answer_grader/transformer_comparison.json) and [validation confusion matrix](evaluation/confusion_matrices/distilbert_validation.png). An independent reload reproduced eight saved logits within 0.000002. A separate [multi-reference MiniLM candidate](ml/results/answer_grader/semantic_validation.json) achieved 50.33% on the same validation cohort. The stronger CPU baseline remains deployed.
+### Data and attribution
 
-## Local installation
+| Source | Use | Train / validation / test |
+| --- | --- | --- |
+| GATE CSE | Eight-topic classifier | 1,630 / 327 / 329 |
+| Mendeley Computer Science Course Queries | Separate 27-topic dataset | 2,213 / 442 / 443 |
+| SemEval 2013 Task 7 and SAF English | Short-answer grading | 7,659 / 1,614 / 1,882, plus 4,228 unseen-domain cases |
 
-Use Node 24, npm 11, Python 3.12, FFmpeg and optionally English Tesseract. Mount trusted CPU exports at ml/models/topic_classifier and ml/models/answer_grader, each with model.joblib and model.sha256. Independently check those digests against the tracked metrics before loading joblib. Private weights require authorized access or regeneration using approved data.
+The [V3 audit](datasets/audit/dataset_report.md) documents grouping, overlap checks and exclusions. The [licence register](datasets/audit/licence_report.md) credits the original authors and records redistribution restrictions. Raw student answers, private papers and model weights are excluded.
 
-~~~sh
-python -m venv .venv
-.venv/bin/python -m pip install -r inference/requirements.txt
+## Local setup
+
+Use Node.js 24, npm 11, Python 3.12 and FFmpeg. English Tesseract is optional for local OCR. The web interface and Python worker run in separate terminals.
+
+**Before starting inference**, obtain trusted CPU exports from the maintainer. Put `model.joblib` and `model.sha256` in each of `ml/models/topic_classifier/` and `ml/models/answer_grader/`. Verify their digests against [the recorded metrics](evaluation/model_metrics.json). Never load an untrusted joblib file. The public download command below fetches pretrained assets only.
+
+**Terminal 1** · Run from a new checkout in a POSIX shell.
+
+~~~bash
+git clone https://github.com/ahm3draz4/ExamLens_AI.git
+cd ExamLens_AI
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r inference/requirements.txt
 python scripts/dev_settings.py
 export PRETRAINED_DIR="$PWD/.local-models"
-.venv/bin/python -m inference.download
-.venv/bin/python -m inference.local
+python -m inference.download
+python -m inference.local
 ~~~
 
-In a second terminal run the web application.
+Run `scripts/dev_settings.py` once. It creates a private `webapp/.env.local` with fresh local secrets and refuses to overwrite an existing file. The worker listens on port 7860.
 
-~~~sh
+**Terminal 2** · Start from the repository root.
+
+~~~bash
 cd webapp
 npm ci
 npm run dev -- --hostname 127.0.0.1 --port 3160
 ~~~
 
-The helper creates an ignored local settings file with fresh secrets and selects local SQLite and files. Production disables the development adapter. The [web settings template](webapp/.env.example) and [inference template](inference/production/.env.example) contain names only. Production requires MONGODB_URI, AUTH_SECRET, INFERENCE_URL, INFERENCE_TOKEN and the three CLOUDINARY settings. ADMIN_ACCOUNT_ID is a verified account identifier supplied only on the server. Each worker has its own token. The grader uses VOICE_URL and VOICE_TOKEN to reach speech. The [operations guide](docs/operations.md) documents vault mappings. Never commit an environment file with values.
+Open [localhost:3160](http://127.0.0.1:3160). Local mode does not require production database credentials.
 
-### Reproduction and tests
+### Configuration and deployment
 
-Use the private inputs in the layout in the [audit](datasets/audit/dataset_report.md). The data checks need PyArrow. Run training commands only for a fresh reproduction after model choices are frozen. They include a final evaluation. Do not tune on test data or overwrite the verified models in a recovery checkout.
+Use [web settings](webapp/.env.example) and [worker settings](inference/production/.env.example) as templates. Keep values in server-side secret storage.
 
-~~~sh
-python scripts/check_prepared.py /workspace/ExamLens_AI_inputs/extracted
-python scripts/prepare_v3.py /workspace/ExamLens_AI_inputs
-DATA=/workspace/ExamLens_AI_inputs/ExamLens_Prepared_v3
-python ml/scripts/train_topic_classifier.py --splits "$DATA/splits"
-python ml/scripts/train_answer_grader.py --splits "$DATA/splits"
-python ml/scripts/validation_review.py "$DATA"
-~~~
+| Purpose | Settings |
+| --- | --- |
+| Local development only | `EXAMLENS_LOCAL` |
+| Web and database | `AUTH_SECRET`, `MONGODB_URI`, `INFERENCE_URL`, `INFERENCE_TOKEN` |
+| Cloudinary | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` |
+| Worker and speech | `MODEL_DIR`, `PRETRAINED_DIR`, `FETCH_MODELS`, `VOICE_URL`, `VOICE_TOKEN` |
+| Google and Brevo | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `BREVO_API_KEY`, `EMAIL_FROM` |
+| Optional tutoring | `GROQ_API_KEY`, `GROQ_FREE_CONFIRMED`, `GROQ_VERIFIED_MODEL`, `OPENROUTER_API_KEY`, `OPENROUTER_VERIFIED_MODEL` |
+| Restricted roles | `ADMIN_ACCOUNT_ID`, `OWNER_ACCOUNT_ID` |
 
-With both services running, install ReportLab, Python Playwright and system Chromium for acceptance tests. Supply authorized test credentials through a private process environment as described in [operations](docs/operations.md).
+1. Deploy the protected speech and inference services with trusted artifacts. Configure the worker tokens and HTTPS endpoints using the [operations guide](docs/operations.md).
+2. Use `webapp/` as the Next.js project root in Vercel. Configure Atlas, Cloudinary and server secrets. Leave local mode disabled.
+3. For Google Sign-In, register `https://examlens-ai.vercel.app/api/auth/google/callback` for this deployment. A different domain requires a matching callback in the [identity module](webapp/lib/identity.ts) and Google console. Verify the Brevo sender before testing delivery.
+4. Check authorization, document retrieval, a saved attempt after sign-in and logout. Monitor free quotas. Never enable paid routing to recover from a provider outage.
 
-~~~sh
-python -m unittest inference.test_api ml.tests.test_cpu_models
-python webapp/tests/journey.py
-cd webapp
-TEST_ORIGIN=http://127.0.0.1:3160 TEST_INFERENCE=1 npm test
+## Testing and evidence
+
+From `webapp/`, run the isolated identity and provider tests after installing dependencies.
+
+~~~bash
+node --test tests/identity.test.mjs tests/professor.test.mjs
 npm run check
 npx eslint app components lib
 ~~~
 
-Stop the development server before running npm run build in the same directory. The deployed worker suite runs with python scripts/verify_worker.py and an operator-supplied INFERENCE_TOKEN. No credentials belong in browser code.
+With both local services running and a disposable workspace, run the API suite from `webapp/`.
 
-### API and verification
-
-A signed-in client sends a JSON body such as the following to POST /api/grade. The server looks up the bank reference.
-
-~~~json
-{"questionId":"bank-3","mode":"viva","answer":"LIFO"}
+~~~bash
+TEST_ORIGIN=http://127.0.0.1:3160 TEST_INFERENCE=1 npm test
 ~~~
 
-The response includes the question and a saved attempt with label, review flag, feedback, timestamp and model version. See [actual inference responses](evaluation/api_examples.json), [worker OpenAPI](evaluation/openapi.json), [test results](evaluation/test_results.json) and [traceability](docs/REQUIREMENTS_TRACEABILITY.md). Local checks passed for 12 Python tests, three Node API suites, 30 browser and API cases, lint and a production build. Check the [known limits](evaluation/known_limitations.md) before relying on the site.
+From the repository root with the Python environment activated and CPU artifacts mounted, run the model and worker checks.
 
-## Security and ownership
+~~~bash
+python -m pip install reportlab
+python -m unittest inference.test_api ml.tests.test_cpu_models
+~~~
 
-The server uses bcrypt cost 12, HTTP-only session cookies, expiry and revocation, origin checks, owner-scoped lookups, validated payloads and a 50-operation daily AI allowance. Uploaded PDFs are untrusted inputs. No document instruction is executed. Student records and ratings remain separate from training data. See [privacy](webapp/app/privacy/page.tsx).
+Stop the development server before running `npm run build` from `webapp/`. The [test record](docs/testing_report.md), [browser checks](evaluation/browser_checks.json), [hosted workflow evidence](evaluation/production_journey.json) and [worker tests](evaluation/worker_results.json) describe specific test runs. They do not establish continuous availability.
 
-Ahmed Raza is the sole student. He supplied the project direction, source package and cloud configuration. ChatGPT and Codex contributed substantially to implementation, ML workflows, testing, debugging and writing. The demo uses synthetic speech. See the [AI-tool disclosure](docs/ai_declaration.md), [research protocol](docs/research.md), [proposal](docs/proposal.pdf) and [project guide mapping](docs/PROJECT_REQUIREMENTS.md). No interviews, student observations or instructor approvals have been invented.
+## Limitations and next steps
 
-Future priorities include a five-student usability study, richer subject rubrics, evaluation with multiple expert references and technical speech error measurement. Credits include the cited data authors, scikit-learn, Hugging Face, DistilBERT, MiniLM, Whisper, PDFium, Next.js, FastAPI, Lucide, DM Sans, Fraunces and IEEEtran.
+- Upload searchable PDFs. Scans may need OCR first. Diagrams, equations and uncommon technical terms can be misread.
+- Check source passages and correct transcripts. Question frequency and automatic feedback are imperfect revision signals.
+- Free services can throttle requests. Generated explanations may be unavailable even while stored materials and CPU models remain usable.
+- Planned work includes an [observed five-student study](docs/research.md), subject-specific rubrics, multiple expert references and measurement of speech errors on technical vocabulary. No learning gains are claimed.
 
-## Account security, feedback and exports
+## Academic materials and credits
 
-Select **Study files** to save semester notes, organize documents, bookmark questions and export an A4 study guide, mock exam, answer key or practice history. Use **Feedback** on public and student pages. Report a specific question or assessment from the study bank or feedback panel. The Owner can review corrections and respond through notifications.
+[IEEE report](docs/submission/rendered/ExamLens_IEEE_Report.pdf) · [Presentation](docs/submission/rendered/ExamLens_Presentation.pdf) · [Narrated demo](docs/submission/rendered/ExamLens_Narrated_Demo.mp4) · [Proposal](docs/proposal.pdf) · [Guide mapping](docs/PROJECT_REQUIREMENTS.md)
 
-Provider-dependent sign-in and email features require verified server settings. Existing password login remains available. See [activation steps and security limits](docs/operations.md). Run the isolated recovery and review checks from webapp with `node --test tests/identity.test.mjs`.
+The 4:46 demo combines live StudyLens and administration footage with a labelled local workflow. It uses synthetic English narration and sample data. The report and recording document the earlier academic release.
+
+**Ahmed Raza** is the sole student contributor. He supplied the project direction, source package and cloud configuration. ChatGPT and Codex assisted substantially with design, implementation, training workflows, testing, troubleshooting and documentation. See the [AI-tool disclosure](docs/ai_declaration.md).
+
+Credits include the dataset authors listed above, the maintainers of Next.js, FastAPI and scikit-learn, Hugging Face, the MiniLM and Whisper teams, PDFium, Lucide, DM Sans, Fraunces and IEEEtran.
